@@ -2,25 +2,26 @@
 
 Course terms follow docs/COURSE_REFERENCE.md (UX1 to UX5 from Lecture 3, the seven design principles from Lecture 2, ISO 25010 terms from Lecture 1). Each record has the seven required fields. Evidence is split into three kinds: **screenshot** (captured by Khaled on his iPhone, stored outside the repository for now), **manually confirmed** (Khaled reported the result, no screenshot) and **automated** (a script on the computer, not a phone). Details are in docs/TEST_RESULTS.md. Where a field says Pending, no evidence exists.
 
-Written so far (Phases 3 to 5): D2, D3, D4, D5, D6, D9, D12, E1, and the parts of D1, D8, D10 and D13 that the built screens cover. The other records will be written when their features are built.
+Written so far (Phases 3 to 6): D2, D3, D4, D5, D6, D7, D9, D11, D12, E1, E2, E3, and the parts of D1, D8, D10 and D13 that the built screens cover. D4 still needs its measured comparison (Phase 8). The other records will be written when their features are built.
 
 | Record | Status |
 |---|---|
-| D1 Navigation | Partly written (Phase 5): bottom tabs Search and Saved (labels are words), detail and Comfort View on a stack above the tabs. Settings tab comes in Phase 6. Evidence pending |
+| D1 Navigation | Written (Phases 5 and 6): three bottom tabs Search, Saved and Settings (labels are words), detail and Comfort View on a stack above the tabs. Evidence pending for the Settings tab |
 | D2 Search timing | Written, evidence pending |
 | D3 Results layout | Written, evidence pending |
 | D4 Page size and loading more (comparison decision) | Written, comparison not yet measured |
 | D5 Detail hierarchy and missing data | Written, evidence pending |
 | D6 Save, remove, Undo | Written, tested on iPhone (VoiceOver deferred, crash recovery not tested) |
-| D7 | Not written |
+| D7 Theme and High Contrast | Written, tested on iPhone (largest font and VoiceOver not yet) |
 | D8 Feedback | Started (Search screen only) |
 | D9 Errors | Written for search, evidence pending |
 | D10 Accessibility | Started (Search screen only) |
-| D11 | Not written |
+| D11 Settings and defaults | Written, tested on iPhone |
 | D12 Data storage | Written, tested on iPhone |
 | D13 Architecture | Started |
 | E1 Comfort View | Written, evidence pending |
-| E2, E3 | Not written |
+| E2 Data Saver | Written, tested on iPhone (VoiceOver not yet) |
+| E3 Continue last search | Written, tested on iPhone |
 
 ---
 
@@ -165,12 +166,12 @@ The fixed Save bar from the sketch was added in Phase 5 (see D6).
 | Choice | Option B, with SQLite (expo-sqlite) and Drizzle ORM. One table, `saved_artworks`; the primary key is the museum's artwork id, so the same work cannot be saved twice. Only the picture's **file name** is stored (not the full path, because the app folder path can change). Pictures are files in the app's document folder (`saved-images`), written with the modern Expo FileSystem API. A saved work opens from its local copy and sends **no network request**. Migrations: numbered steps, the number kept in `PRAGMA user_version`, each step in one transaction. A step may only add things and never deletes user data. A database from a newer app version is not changed. After the database is open, files in the picture folder without a row (and temp files) are deleted. This runs in the same mutex as saving, so it cannot delete a download in progress. In CAP terms the app chooses availability on the phone: the saved copy may be older than the museum's current data, and is not updated. |
 | Why | Reliability (availability: saved works open offline; recoverability: leftovers are cleaned). Functional Suitability (correctness: the stored facts are exactly what the museum sent). Performance Efficiency (no request for a saved work). Maintainability: schema and SQL are checked against each other by a test. |
 | Cost | Saving uses data (one picture, about 100 to 300 KB) and phone storage. A saved copy never updates. A crash between the database delete and the file delete can leave a file until the next start. Table changes in future versions need a new numbered migration. |
-| Code | `src/db/schema.ts`, `src/db/migrations.ts`, `src/db/database.ts`, `src/db/mappers.ts`, `src/db/repositories/savedArtworks.ts`, `src/services/imageStore.ts`, `src/services/savedArtworksService.ts`, `src/services/appServices.ts`. |
+| Code | `src/db/schema.ts`, `src/db/migrations.ts`, `src/db/database.ts`, `src/db/mappers.ts`, `src/db/repositories/savedArtworks.ts`, `src/db/repositories/settings.ts`, `src/services/imageStore.ts`, `src/services/savedArtworksService.ts`, `src/services/appServices.ts`. |
 | Evidence | Screenshots: `12-saved-artworks.png` (saved list), `13-offline-artwork.jpeg` (a saved work opened in airplane mode). Manually confirmed on iPhone (no screenshot): the work survives force-closing the app, saving without internet gives a plain message and saves nothing. Automated (computer only, `npm test`): migrations on a real SQLite database, schema.ts and the SQL match, duplicate id rejected. |
 
 ### ER diagram
 
-There is one table, so there are no relations yet. Settings (Phase 6) will add a second, separate table.
+Two tables, with no relation between them. `saved_artworks` was created by migration 1 (Phase 5). `app_settings` was added by migration 2 (Phase 6), which only adds the table and does not touch saved artworks (a test checks that a version 1 database keeps its saved works).
 
 ```mermaid
 erDiagram
@@ -194,4 +195,64 @@ erDiagram
         real aspect_ratio
         integer saved_at "required, milliseconds"
     }
+    APP_SETTINGS {
+        text key PK "high_contrast, data_saver, last_query"
+        text value "required, 1 or 0 for switches"
+    }
 ```
+
+## D7: Visual theme and High Contrast
+
+| Field | Content |
+|---|---|
+| Need | Raili has low vision and reads in changing light (scenario S3). The normal theme is calm, but a stronger option must exist. Requirement C5: control, state and style. |
+| Options | A) Follow the phone's dark mode only. B) One theme only. C) A normal theme and a separate High Contrast theme, switched by an in-app setting. |
+| Choice | Option C. Control: a switch row in Settings. State: shown in words ("On"/"Off") and announced. Style: High Contrast uses black text on white, black borders and a dark green accent. All colours come from one place (`src/theme/theme.ts`), and every screen gets them through `useColors()`, so the theme changes everywhere at once and cannot be forgotten on one screen. The saved value is read before the first screen is drawn, so the theme is right from the first frame after a restart. Comfort View stays dark in both themes, as approved in E1. The Undo bar is always dark with white text. |
+| Why | Design principles Contrast and Repetition (the same colour roles on every screen), UX2 (consistency). ISO 25010 **Interaction Capability: inclusivity**. The setting is explicit because the system cannot know the user's need for contrast. |
+| Cost | Every component builds its styles from the palette, which is more code than fixed colours. High Contrast is a second look to maintain. The phone's own dark mode is not followed. |
+| Code | `src/theme/theme.ts`, `src/theme/useColors.ts`, `src/utils/contrast.ts`, `src/components/SettingToggle.tsx`, all components and screens (`createStyles(colors)`). |
+| Evidence | Screenshot: `16-high-contrast.jpeg`. Manually confirmed on iPhone: High Contrast applies across the screens, returns to normal when turned off, and stays after restarting Expo Go. Automated (computer only): `tests/unit/theme.test.mts` calculates every pair of both themes. Not tested: largest font with High Contrast (P6-13), VoiceOver (Phase 7). |
+
+## D11: Settings and defaults
+
+| Field | Content |
+|---|---|
+| Need | Two persona-specific options must be easy to find and must stay set. Mikko and Raili should not set them again after every start. |
+| Options | A) Settings in a gear icon in the header. B) A third bottom tab, "Settings". C) Settings inside the Search screen. |
+| Choice | Option B, a tab with the word "Settings" (approved in the navigation design; the gear icon was rejected because an icon without a word is hard to find). Defaults: both settings are off, so a new user sees the normal app. Settings are stored in the `app_settings` table (key and value as text) and read before the first screen. A stored value counts as on only if it is exactly "1"; anything missing or damaged means off. A change is stored first, and the screen changes only when storing worked, so the screen never shows a setting that would be lost at restart. If storing fails, a plain message says so. If the database cannot be read at start, the defaults are used and the Settings screen says that changes may not be kept. |
+| Why | UX2 (the same place and style for every setting), UX3 (feedback: the state in words, an announcement, an error message). ISO 25010 **Interaction Capability: learnability and operability** and **Reliability**. |
+| Cost | Three tabs use more of the bottom bar. The Settings screen has only two items for now. |
+| Code | `src/screens/SettingsScreen.tsx`, `src/components/SettingToggle.tsx`, `src/context/SettingsProvider.tsx`, `src/services/settingsService.ts`, `src/db/repositories/settings.ts`, migration 2 in `src/db/migrations.ts`. |
+| Evidence | Screenshot: `15-settings.png`. Manually confirmed on iPhone: settings persist after restarting Expo Go. Automated: settings stored and restored, damaged values mean off, a failed write throws. The failed-write message was not tested on a device. |
+
+## E2: Data Saver (Mikko)
+
+| Field | Content |
+|---|---|
+| Need | Mikko is on a bad or limited mobile connection (scenario S2). Pictures are the heaviest part of the app. |
+| Options | A) Always load pictures. B) Load smaller pictures automatically. C) A setting: with Data Saver on, no picture loads until the user asks for it. |
+| Choice | Option C. With Data Saver on, search result cards show a grey box with the words "Picture not loaded. Data Saver is on." and a separate "Load picture" button under the card (not inside it, because a button inside the card button cannot be reached by a screen reader). On the detail screen the same button loads the picture; "View full screen" appears when the picture is shown. The pictures that were asked for stay loaded while the app is open. Saved artworks always show their picture, because it is a file on the phone and costs no data. Saving an artwork still downloads its picture, because that is an explicit action and offline use needs it. The web-size picture is used in all cases. |
+| Why | UX2 (customisation) and UX3 (the state is visible in words). ISO 25010 **Performance Efficiency: resource utilisation** (fewer bytes) and **Interaction Capability** (the user stays in control of data use). Space principle: boxes keep the layout stable. |
+| Cost | One more tap per picture. Titles and artists still load, so Data Saver saves picture data only, not all data. The user cannot see what a work looks like before loading it. |
+| Code | `src/components/ArtworkImage.tsx` (`held`), `src/components/ArtworkCard.tsx` (`imageHeld`), `src/screens/SearchScreen.tsx`, `src/screens/ArtworkDetailScreen.tsx`, `src/context/SettingsProvider.tsx`. |
+| Evidence | Screenshot: `17-data-saver.png`. Manually confirmed on iPhone: individual pictures load on request, an unsaved artwork's picture loads on request, saved artworks keep their local picture, pictures load automatically again after Data Saver is turned off, the setting persists. Not tested: VoiceOver on "Load picture" (Phase 7), data use was not measured. |
+
+## E3: Continue the last search (Mikko)
+
+| Field | Content |
+|---|---|
+| Need | Mikko returns to the app often and wants to continue where he was (scenario S2, test X1). |
+| Options | A) Start empty each time. B) Store the last query and run it again at start. C) Store the whole result list. |
+| Choice | Option B. When the user submits a search, the normalised query is stored (typing alone does not store anything, and neither does "Try again"). After the app starts, the search box contains that query and the search runs once by itself. Only the query is stored, not the results, so the results need the network. With no connection the box still holds the query and the normal error message with "Try again" appears. A storing failure is ignored, because the search itself still works. |
+| Why | UX2 (the app is where the user left it), UX3. ISO 25010 **Reliability: recoverability**. Storing the query is small and needs no extra storage. This is a trade-off in the CAP sense: the app favours availability of the query over fresh results. |
+| Cost | The app sends a search request at every start, which uses data. This also happens when Data Saver is on, but Data Saver still prevents pictures from loading. The restored search may show different results from last time. Results are not stored for offline use. |
+| Code | `src/screens/SearchScreen.tsx` (restore once after start, `rememberQuery`), `src/context/SettingsProvider.tsx`, `src/services/settingsService.ts` (`saveLastQuery`, `load`). |
+| Evidence | Manually confirmed on iPhone (no screenshot): the last submitted search is restored after a restart, and the offline error is handled. Not reported: "Try again" after reconnecting, typing without submitting (P6-11). Automated: query stored trimmed, replaced, cleared. |
+
+## Updates to earlier records in Phase 6
+
+- **D1 Navigation:** the Settings tab was added (three tabs). A tab label is a word, with an accessibility label such as "Settings tab".
+- **D8 Feedback:** a setting shows its state in words and announces the change. A failed save of a setting shows an error message and the setting does not change. A restored search shows the normal loading state.
+- **D10 Accessibility:** each setting row is one switch control with a name, a hint and an on/off state, at least 48 dp high. In Data Saver the "Load picture" button has a label with the artwork title. High Contrast raises every text pair to at least 7:1 by calculation. VoiceOver is still untested and is planned for Phase 7.
+- **D12 Data storage:** migration 2 adds `app_settings`. The migration tests check that schema.ts and the SQL agree for both tables and that saved artworks of a version 1 database survive.
+- **D13 Code structure:** settings follow the same layers as saved artworks: `SettingsProvider` (context), `settingsService` (rules, no SQLite), `db/repositories/settings.ts` (storage). Colours reach components only through `useColors()`.

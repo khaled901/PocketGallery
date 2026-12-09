@@ -4,9 +4,10 @@
 // and reacts to taps. The loading is done by useArtworkDetail.
 // The page scrolls as one piece, so nothing is hidden behind a fixed bar at large font sizes.
 
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { FeedbackBar } from "../components/FeedbackBar";
 import { SaveBar } from "../components/SaveBar";
+import { useSettings } from "../context/SettingsProvider";
 import { useSavedArtworks } from "../context/SavedArtworksProvider";
 import { shouldScrollWithContent } from "../utils/bottomBar";
 import { Linking, ScrollView, StyleSheet, Text, useWindowDimensions, View } from "react-native";
@@ -16,7 +17,8 @@ import { ArtworkImage } from "../components/ArtworkImage";
 import { ErrorState } from "../components/ErrorState";
 import { LoadingState } from "../components/LoadingState";
 import { useArtworkDetail } from "../hooks/useArtworkDetail";
-import { colors, spacing, typography } from "../theme/theme";
+import { spacing, typography, type Palette } from "../theme/theme";
+import { useColors } from "../theme/useColors";
 import type { ArtworkDetail } from "../types/artwork";
 import { buildFacts, describeArtwork, errorMessage } from "../utils/text";
 
@@ -27,11 +29,19 @@ type Props = {
 };
 
 export default function ArtworkDetailScreen({ id, onBack, onViewFullScreen }: Props) {
+  const colors = useColors();
+  const styles = useMemo(() => createStyles(colors), [colors]);
   const saved = useSavedArtworks();
   // A saved artwork opens from its local copy (no request). Taken once, when the screen opens.
   const [savedCopy] = useState(() => saved.getSaved(id));
   const { state, retry } = useArtworkDetail(id, savedCopy);
   const [barHeight, setBarHeight] = useState(0);
+  // Data Saver: the picture of a work that is not saved waits until the user asks for it.
+  // A saved picture is a file on the phone, so it costs no data and always shows.
+  const { settings } = useSettings();
+  const [pictureRequested, setPictureRequested] = useState(false);
+  const pictureIsLocal = !!savedCopy?.imageFile;
+  const pictureHeld = settings.dataSaver && !pictureIsLocal && !pictureRequested;
   const { width, height: windowHeight } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const [linkFailed, setLinkFailed] = useState(false);
@@ -81,8 +91,16 @@ export default function ArtworkDetailScreen({ id, onBack, onViewFullScreen }: Pr
           uri={pictureUri(artwork)}
           label={`Picture of the artwork: ${describeArtwork(artwork)}`}
           height={imageHeight(artwork)}
+          held={pictureHeld && artwork.imageUrl !== null}
         />
-        {pictureUri(artwork) ? (
+        {pictureHeld && artwork.imageUrl !== null ? (
+          <AccessibleButton
+            label="Load picture"
+            onPress={() => setPictureRequested(true)}
+            accessibilityHint="Loads the picture. Data Saver is on, so it is not loaded by itself"
+          />
+        ) : null}
+        {pictureUri(artwork) && !pictureHeld ? (
           <AccessibleButton
             label="View full screen"
             variant="secondary"
@@ -187,27 +205,28 @@ export default function ArtworkDetailScreen({ id, onBack, onViewFullScreen }: Pr
   );
 }
 
-const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.background },
-  content: { padding: spacing.lg, gap: spacing.md },
-  fixedBar: {
-    backgroundColor: colors.surface,
-    borderTopColor: colors.border,
-    borderTopWidth: 1,
-    paddingHorizontal: spacing.lg,
-    paddingTop: spacing.md,
-  },
-  bottomArea: { gap: spacing.md },
-  backRow: { alignItems: "flex-start" },
-  titleBlock: { gap: spacing.xs },
-  title: { fontSize: typography.title - 4, fontWeight: "bold", color: colors.text },
-  creator: { fontSize: typography.heading - 2, color: colors.textMuted },
-  facts: { gap: spacing.sm },
-  fact: { fontSize: typography.body, color: colors.text },
-  factLabel: { fontWeight: "bold" },
-  section: { gap: spacing.sm },
-  sectionTitle: { fontSize: typography.heading, fontWeight: "bold", color: colors.text },
-  body: { fontSize: typography.body, color: colors.text, lineHeight: typography.body * 1.4 },
-  linkFailed: { fontSize: typography.body, color: colors.error },
-  source: { fontSize: typography.small, color: colors.textMuted, paddingTop: spacing.sm },
-});
+const createStyles = (colors: Palette) =>
+  StyleSheet.create({
+    screen: { flex: 1, backgroundColor: colors.background },
+    content: { padding: spacing.lg, gap: spacing.md },
+    fixedBar: {
+      backgroundColor: colors.surface,
+      borderTopColor: colors.border,
+      borderTopWidth: 1,
+      paddingHorizontal: spacing.lg,
+      paddingTop: spacing.md,
+    },
+    bottomArea: { gap: spacing.md },
+    backRow: { alignItems: "flex-start" },
+    titleBlock: { gap: spacing.xs },
+    title: { fontSize: typography.title - 4, fontWeight: "bold", color: colors.text },
+    creator: { fontSize: typography.heading - 2, color: colors.textMuted },
+    facts: { gap: spacing.sm },
+    fact: { fontSize: typography.body, color: colors.text },
+    factLabel: { fontWeight: "bold" },
+    section: { gap: spacing.sm },
+    sectionTitle: { fontSize: typography.heading, fontWeight: "bold", color: colors.text },
+    body: { fontSize: typography.body, color: colors.text, lineHeight: typography.body * 1.4 },
+    linkFailed: { fontSize: typography.body, color: colors.error },
+    source: { fontSize: typography.small, color: colors.textMuted, paddingTop: spacing.sm },
+  });

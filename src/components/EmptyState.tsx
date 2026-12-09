@@ -2,8 +2,10 @@
 // Shown when there is nothing to list: before the first search, or when nothing was found.
 // It always says what to do next.
 
+import { useMemo } from "react";
 import { StyleSheet, Text, View } from "react-native";
-import { colors, spacing, typography } from "../theme/theme";
+import { spacing, typography, type Palette } from "../theme/theme";
+import { useColors } from "../theme/useColors";
 import { AccessibleButton } from "./AccessibleButton";
 
 type Props = {
@@ -14,6 +16,8 @@ type Props = {
 };
 
 export function EmptyState({ title, hint, actionLabel, onAction }: Props) {
+  const colors = useColors();
+  const styles = useMemo(() => createStyles(colors), [colors]);
   return (
     <View style={styles.container}>
       <View accessible accessibilityLiveRegion="polite" style={styles.texts}>
@@ -25,9 +29,10 @@ export function EmptyState({ title, hint, actionLabel, onAction }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
-  container: { gap: spacing.lg, padding: spacing.lg },
-  texts: { gap: spacing.sm },
-  title: { fontSize: typography.heading, fontWeight: "bold", color: colors.text },
-  hint: { fontSize: typography.body, color: colors.textMuted },
-});
+const createStyles = (colors: Palette) =>
+  StyleSheet.create({
+    container: { gap: spacing.lg, padding: spacing.lg },
+    texts: { gap: spacing.sm },
+    title: { fontSize: typography.heading, fontWeight: "bold", color: colors.text },
+    hint: { fontSize: typography.body, color: colors.textMuted },
+  });

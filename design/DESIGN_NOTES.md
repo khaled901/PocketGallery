@@ -66,7 +66,22 @@ Status: built and tested on iPhone (phase 5), except VoiceOver (Phase 7) and cra
 | Border #8A8576 on background | 3.45:1 |
 | Border #8A8576 on white card | 3.69:1 |
 
-How these were obtained: a small script applied the WCAG relative-luminance formula to the hex colours, on 2026-12-08. These are **calculated values for the design colours**. They have **not** been checked on a real screen, and a phone's brightness and display settings change what the user sees. The WCAG AA targets we use as a practical reference are 4.5:1 for normal text and 3:1 for large text and control borders. By calculation all pairs above meet them, with the muted-on-placeholder pair the closest at 4.90:1. A separate High Contrast theme will be designed and calculated in Phase 6.
+How these were obtained: a small script applied the WCAG relative-luminance formula to the hex colours, on 2026-12-08. These are **calculated values for the design colours**. They have **not** been checked on a real screen, and a phone's brightness and display settings change what the user sees. The WCAG AA targets we use as a practical reference are 4.5:1 for normal text and 3:1 for large text and control borders. By calculation all pairs above meet them, with the muted-on-placeholder pair the closest at 4.90:1. 
+
+**High Contrast theme (Phase 6).** Calculated with the same formula (src/utils/contrast.ts, checked by tests/unit/theme.test.mts). Calculated, not checked on a real screen.
+
+| Pair | Calculated contrast ratio |
+|---|---|
+| Text #000000 on background #FFFFFF | 21.00:1 |
+| Muted text #2B2B2B on background | 14.16:1 |
+| Muted text on image placeholder #E8E8E8 | 11.56:1 |
+| White text on green #00461F | 11.08:1 |
+| Green on background | 11.08:1 |
+| Green on image placeholder | 9.04:1 |
+| Error #8A0000 on background | 10.09:1 |
+| Border #000000 on background | 21.00:1 |
+
+All pairs are above 7:1 (WCAG AAA for normal text).
 
 Typography starting values (title 28, card title 19, body 15 to 17) are in scalable units. Spacing: a 4 dp base, 16 dp page margin, 10 dp between cards.
 

@@ -24,3 +24,9 @@ export const savedArtworks = sqliteTable("saved_artworks", {
   aspectRatio: real("aspect_ratio"),
   savedAt: integer("saved_at").notNull(),
 });
+
+// Settings and the last search, one row each (key and value as text). Added in migration 2.
+export const appSettings = sqliteTable("app_settings", {
+  key: text("key").primaryKey(),
+  value: text("value").notNull(),
+});

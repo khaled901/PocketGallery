@@ -1,4 +1,4 @@
-# Test results
+| P6-12 | undefined | Pass | Manually confirmed ("preservation of existing saved artworks after migration 2"). No screenshot || P6-10 | undefined | Pass (error handling) | Manually confirmed ("offline search error handling"). Khaled did not say whether "Try again" was tested after reconnecting, so that part is not claimed. No screenshot || P6-9 | undefined | Pass | Manually confirmed. No screenshot || P6-8 | undefined | Pass | Manually confirmed (same report as P6-3). No screenshot || P6-7 | undefined | Pass | Manually confirmed ("local pictures remaining available for saved artworks"). Airplane mode was not mentioned, so the offline part is not claimed || P6-6 | undefined | Pass | Manually confirmed. No screenshot || P6-5 | undefined | Pass | Manually confirmed ("manual loading of individual pictures"). No screenshot || P6-4 | undefined | Pass | Screenshot `17-data-saver.png` || P6-3 | undefined | Pass | Manually confirmed. Khaled reported "settings persistence after restarting Expo Go" without naming each setting; recorded for both settings (see P6-8) || P6-2 | undefined | Pass | Screenshot `16-high-contrast.jpeg`. Returning to normal mode manually confirmed (no screenshot) || P6-1 | undefined | Pass | Screenshot `15-settings.png` |# Test results
 
 Only real results are recorded here. "Pending" or "Not tested" means no evidence exists yet.
 
@@ -94,3 +94,29 @@ Tested by Khaled on his iPhone (Expo Go). He reported 12 of the 13 checks as don
 Automated checks for Phase 5 (computer only): `npm test` 67 passed (migrations, schema/SQL match, reducer, mutex, save/remove/cleanup rules), TypeScript and ESLint clean, iOS bundle export succeeds. These do not prove anything about the phone: real SQLite on the phone, real file downloads and the tab layout are only checked by the iPhone test.
 
 Dependency checks: `npx expo-doctor` 19 of 20 passed. The failing check is older version drift of expo, expo-router, react-native, react-native-screens, @expo/ui and expo-status-bar, not caused by the three new packages. Not upgraded without approval. `npm audit` shows 5 moderate findings (minimatch/uuid in Expo and ngrok tooling), none from the new packages.
+
+## Phase 6: settings and search continuity, planned iPhone checks
+
+Tested by Khaled on his iPhone (Expo Go). He reported that all 12 checks of his own practical checklist passed. His list did not use these IDs, so the results are mapped by description. Checks he did not report stay Not tested: P6-11, P6-13 (largest font) and P6-14 (VoiceOver, Phase 7). Screenshots: 15, 16, 17. Everything else is manually confirmed. Khaled approved Phase 6 and the current UI design.
+
+| ID | Check | Result | Evidence |
+|---|---|---|---|
+| P6-1 | The Settings tab shows High Contrast and Data Saver, both off on a first start, each with "Off" in words | Not tested | Screenshot 15 planned |
+| P6-2 | Turn on High Contrast: every tab (Search, Saved, Settings) and the detail screen change to black on white at once | Not tested | Screenshot 16 planned |
+| P6-3 | Force-close Expo Go and reopen: High Contrast is still on from the first screen | Not tested | None |
+| P6-4 | Turn on Data Saver, search: cards show grey boxes with "Picture not loaded. Data Saver is on." and a "Load picture" button | Not tested | Screenshot 17 planned |
+| P6-5 | Tap "Load picture" on one card: only that picture loads | Not tested | None |
+| P6-6 | With Data Saver on, open an unsaved artwork: no picture until "Load picture" is tapped | Not tested | None |
+| P6-7 | With Data Saver on, a saved artwork shows its picture without a button (also in airplane mode) | Not tested | None |
+| P6-8 | Force-close and reopen: Data Saver is still on | Not tested | None |
+| P6-9 | Search "cat", force-close, reopen: the box holds "cat" and the results appear without typing (test X1) | Not tested | None |
+| P6-10 | Same, but with airplane mode on before reopening: the box holds "cat" and a plain message with "Try again" shows. After reconnecting, "Try again" works | Not tested | None |
+| P6-11 | Typing without pressing Search does not change the restored search | Not tested | None |
+| P6-12 | An update from the Phase 5 build keeps saved artworks (the app was already installed with saved works) | Not tested | None |
+| P6-13 | Both settings at the largest system font | Not tested | None |
+| P6-14 | VoiceOver on the switches and "Load picture" | Not tested | Deferred to Phase 7 |
+| P6-15 | Added by Khaled's report: after turning Data Saver off, pictures load automatically again | Pass | Manually confirmed. No screenshot |
+
+Automated checks for Phase 6 (computer only): see PROJECT_PROGRESS.md for the latest counts. They cover: settings and last search stored and restored in a new service, damaged values, failed writes, migration 2 on a version 1 database keeping saved artworks, schema and SQL agreement for both tables, calculated contrast of both themes. They do not prove anything about the phone.
+
+`npx expo install --check` (run, nothing upgraded): six packages differ slightly from the versions expected for this SDK: @expo/ui 58.1.0 (expected ~58.1.1), expo 58.1.1 (~58.1.2), expo-router 58.0.34 (~58.0.35), expo-status-bar 58.0.5 (~58.0.6), react-native 0.88.1 (0.88.2), react-native-screens 4.30.1 (~4.31.0). These are patch or minor steps. Upgrading needs Khaled's approval.

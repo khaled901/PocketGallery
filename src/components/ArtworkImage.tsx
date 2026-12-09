@@ -3,9 +3,10 @@
 // so it is never cropped or stretched. Handles the cases: loading, missing picture,
 // and a picture that fails to load.
 
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { ActivityIndicator, DimensionValue, Image, StyleSheet, Text, View } from "react-native";
-import { colors, radius, spacing, typography } from "../theme/theme";
+import { radius, spacing, typography, type Palette } from "../theme/theme";
+import { useColors } from "../theme/useColors";
 import { AccessibleButton } from "./AccessibleButton";
 
 type Props = {
@@ -14,9 +15,12 @@ type Props = {
   height?: DimensionValue; // a number in dp, or "100%" to fill the space
   retryable?: boolean; // show a "try again" button when the picture fails (default yes)
   dark?: boolean; // for the dark Comfort View background
+  held?: boolean; // Data Saver: do not load the picture now (the parent offers a Load button)
 };
 
-export function ArtworkImage({ uri, label, height = 240, retryable = true, dark = false }: Props) {
+export function ArtworkImage({ uri, label, height = 240, retryable = true, dark = false, held = false }: Props) {
+  const colors = useColors();
+  const styles = useMemo(() => createStyles(colors), [colors]);
   const [loading, setLoading] = useState(true);
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0); // changing it makes the picture load again
@@ -25,6 +29,16 @@ export function ArtworkImage({ uri, label, height = 240, retryable = true, dark 
   const textColor = dark ? colors.onAccent : colors.textMuted;
   // A message box grows with the text, so it uses a minimum height when the height is a number.
   const messageSize = typeof height === "number" ? { minHeight: height } : { height };
+
+  if (held) {
+    return (
+      <View style={[styles.box, styles.message, messageSize, { backgroundColor: boxColor }]}>
+        <Text style={[styles.messageText, { color: textColor }]} accessibilityLabel={`${label}. Picture not loaded, Data Saver is on.`}>
+          Picture not loaded. Data Saver is on.
+        </Text>
+      </View>
+    );
+  }
 
   if (!uri) {
     return (
@@ -75,18 +89,19 @@ export function ArtworkImage({ uri, label, height = 240, retryable = true, dark 
   );
 }
 
-const styles = StyleSheet.create({
-  box: {
-    width: "100%",
-    borderRadius: radius.sm,
-    overflow: "hidden",
-  },
-  image: { width: "100%", height: "100%" },
-  message: {
-    alignItems: "center",
-    justifyContent: "center",
-    padding: spacing.sm,
-    gap: spacing.sm,
-  },
-  messageText: { fontSize: typography.small, textAlign: "center" },
-});
+const createStyles = (colors: Palette) =>
+  StyleSheet.create({
+    box: {
+      width: "100%",
+      borderRadius: radius.sm,
+      overflow: "hidden",
+    },
+    image: { width: "100%", height: "100%" },
+    message: {
+      alignItems: "center",
+      justifyContent: "center",
+      padding: spacing.sm,
+      gap: spacing.sm,
+    },
+    messageText: { fontSize: typography.small, textAlign: "center" },
+  });

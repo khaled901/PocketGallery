@@ -2,8 +2,10 @@
 // The bar on the detail screen with the one main action: save, or remove from saved.
 // It shows clear feedback: "Saving..." while working, and "Saved on this phone" afterwards.
 
+import { useMemo } from "react";
 import { StyleSheet, Text, View } from "react-native";
-import { colors, spacing, typography } from "../theme/theme";
+import { spacing, typography, type Palette } from "../theme/theme";
+import { useColors } from "../theme/useColors";
 import { AccessibleButton } from "./AccessibleButton";
 
 type Props = {
@@ -14,6 +16,8 @@ type Props = {
 };
 
 export function SaveBar({ saved, saving, onSave, onRemove }: Props) {
+  const colors = useColors();
+  const styles = useMemo(() => createStyles(colors), [colors]);
   return (
     <View style={styles.bar}>
       {saved ? (
@@ -35,7 +39,8 @@ export function SaveBar({ saved, saving, onSave, onRemove }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
-  bar: { gap: spacing.sm },
-  status: { fontSize: typography.body, fontWeight: "bold", color: colors.accent },
-});
+const createStyles = (colors: Palette) =>
+  StyleSheet.create({
+    bar: { gap: spacing.sm },
+    status: { fontSize: typography.body, fontWeight: "bold", color: colors.accent },
+  });

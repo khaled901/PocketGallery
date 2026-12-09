@@ -5,13 +5,16 @@
 //    If a screen reader is on, it does not go away by itself: the user taps Undo or Dismiss.
 //  - The text is announced when it appears. Buttons are words, at least 48 dp high.
 
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { AccessibilityInfo, StyleSheet, Text, View } from "react-native";
 import { UNDO_SECONDS, useSavedArtworks } from "../context/SavedArtworksProvider";
-import { colors, radius, spacing, typography } from "../theme/theme";
+import { radius, spacing, typography, type Palette } from "../theme/theme";
+import { useColors } from "../theme/useColors";
 import { AccessibleButton } from "./AccessibleButton";
 
 export function FeedbackBar() {
+  const colors = useColors();
+  const styles = useMemo(() => createStyles(colors), [colors]);
   const { state, notice, screenReaderOn, undo, finishPending, clearNotice } = useSavedArtworks();
   const pending = state.pending;
 
@@ -42,15 +45,16 @@ export function FeedbackBar() {
   );
 }
 
-const styles = StyleSheet.create({
-  bar: {
-    backgroundColor: "#2B2F2C", // 13.59:1 with white text (design/DESIGN_NOTES.md)
-    borderRadius: radius.lg,
-    padding: spacing.md,
-    gap: spacing.md,
-  },
-  errorBar: { borderColor: colors.error, borderWidth: 2 },
-  text: { fontSize: typography.body, color: "#FFFFFF" },
-  buttons: { gap: spacing.sm },
-  small: { fontSize: typography.small, color: "#FFFFFF" },
-});
+const createStyles = (colors: Palette) =>
+  StyleSheet.create({
+    bar: {
+      backgroundColor: "#2B2F2C", // 13.59:1 with white text (design/DESIGN_NOTES.md)
+      borderRadius: radius.lg,
+      padding: spacing.md,
+      gap: spacing.md,
+    },
+    errorBar: { borderColor: colors.error, borderWidth: 2 },
+    text: { fontSize: typography.body, color: "#FFFFFF" },
+    buttons: { gap: spacing.sm },
+    small: { fontSize: typography.small, color: "#FFFFFF" },
+  });

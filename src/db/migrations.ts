@@ -36,6 +36,16 @@ export const MIGRATIONS: Migration[] = [
       )`,
     ],
   },
+  {
+    // Phase 6: settings and the last search. Adds a table only; saved artworks are not touched.
+    version: 2,
+    statements: [
+      `CREATE TABLE IF NOT EXISTS app_settings (
+        key TEXT PRIMARY KEY NOT NULL,
+        value TEXT NOT NULL
+      )`,
+    ],
+  },
 ];
 
 // The smallest thing the runner needs from a database. expo-sqlite is wrapped to match it

@@ -3,6 +3,7 @@
 // facts are in the database and the pictures are files on the phone.
 // It only shows things and reacts to taps. The rules live in SavedArtworksProvider.
 
+import { useMemo } from "react";
 import { FlatList, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { AccessibleButton } from "../components/AccessibleButton";
@@ -12,7 +13,8 @@ import { ErrorState } from "../components/ErrorState";
 import { FeedbackBar } from "../components/FeedbackBar";
 import { LoadingState } from "../components/LoadingState";
 import { useSavedArtworks } from "../context/SavedArtworksProvider";
-import { colors, spacing, typography } from "../theme/theme";
+import { spacing, typography, type Palette } from "../theme/theme";
+import { useColors } from "../theme/useColors";
 import type { Artwork } from "../types/artwork";
 import { countLabel } from "../utils/text";
 
@@ -21,6 +23,8 @@ type Props = {
 };
 
 export default function SavedScreen({ onOpenArtwork }: Props) {
+  const colors = useColors();
+  const styles = useMemo(() => createStyles(colors), [colors]);
   const { state, imageUri, requestRemove, reload } = useSavedArtworks();
 
   const header = (
@@ -78,12 +82,13 @@ export default function SavedScreen({ onOpenArtwork }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.background },
-  content: { padding: spacing.lg, gap: spacing.lg },
-  header: { gap: spacing.md },
-  title: { fontSize: typography.title, fontWeight: "bold", color: colors.text },
-  count: { fontSize: typography.body, fontWeight: "bold", color: colors.text },
-  item: { gap: spacing.sm },
-  feedback: { paddingHorizontal: spacing.lg, paddingBottom: spacing.sm },
-});
+const createStyles = (colors: Palette) =>
+  StyleSheet.create({
+    screen: { flex: 1, backgroundColor: colors.background },
+    content: { padding: spacing.lg, gap: spacing.lg },
+    header: { gap: spacing.md },
+    title: { fontSize: typography.title, fontWeight: "bold", color: colors.text },
+    count: { fontSize: typography.body, fontWeight: "bold", color: colors.text },
+    item: { gap: spacing.sm },
+    feedback: { paddingHorizontal: spacing.lg, paddingBottom: spacing.sm },
+  });

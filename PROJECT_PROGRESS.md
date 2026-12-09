@@ -59,6 +59,12 @@ Automated (computer only): 37 deterministic tests and 5 live API checks pass, Ty
 
 Implemented: SQLite and Drizzle, numbered migrations, local picture files, Saved tab, Save bar, Undo bar (10 seconds, no auto-dismiss with a screen reader), one mutex for save/remove/cleanup, cleanup after database start, saved works open without a network request. Automated checks pass (67 tests, TypeScript, ESLint, iOS export). Khaled tested 12 of 13 checks on his iPhone (screenshots 12 to 14, the rest manually confirmed). VoiceOver is deferred to Phase 7. Force-closing during the Undo time finishes the removal (accepted, design revised); crash recovery is not tested. Decision records D6 and D12 (with ER diagram) written. See docs/TEST_RESULTS.md (P5-1 to P5-13).
 
+## Phase 6: settings and search continuity: tested on iPhone and approved
+
+Implemented: Settings tab, persistent High Contrast (theme palette through useColors), persistent Data Saver (grey boxes and "Load picture" on cards and the detail screen; saved artworks always show their picture), the last submitted search restored after a restart, SQLite migration 2 (adds app_settings, keeps saved artworks). Decision records D7, D11, E2, E3 written, D1, D8, D10, D12, D13 updated. Automated checks pass (80 deterministic tests, 5 live, TypeScript, ESLint, iOS export). Khaled tested on his iPhone: all 12 checks of his practical list passed (screenshots 15 to 17, the rest manually confirmed) and the UI design is approved. Not tested: P6-11, largest font (P6-13), VoiceOver (P6-14). See docs/TEST_RESULTS.md.
+
+Phase 5 was committed as 7b3f7d0 ("feat: add persistent offline favourites with SQLite and Undo") and a follow-up fix f3cdce4 (typed route path). Both are pushed.
+
 ## Tests
 
 All tests are planned. None has been run. See docs/USER_ANALYSIS.md (TT1 to TT3, X1) and the planned break-it tests in the master prompt (T1 to T5).
@@ -68,6 +74,6 @@ All tests are planned. None has been run. See docs/USER_ANALYSIS.md (TT1 to TT3,
 - Savonia report template (Khaled will provide).
 - Khaled to rewrite personas and scenarios in his own words.
 - Database migration approach: decided (numbered steps with PRAGMA user_version), built in Phase 5.
-- expo-doctor: 19 of 20. Older package versions differ from the SDK (not from Phase 5). Decide whether to run npx expo install --check.
+- Package versions: `npx expo install --check` lists six packages slightly behind the expected SDK versions (expo, expo-router, react-native, react-native-screens, @expo/ui, expo-status-bar). Not upgraded. Needs Khaled's approval.
 - D4 comparison (Load more versus endless scrolling): measure under comparable conditions later. No results yet.
 - npm audit: 3 moderate findings, not yet reviewed (Phase 7).

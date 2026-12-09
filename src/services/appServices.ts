@@ -1,23 +1,30 @@
 // src/services/appServices.ts
-// Puts the real database, the real file store and the service together, once.
+// Puts the real database, the real file store and the services together, once.
 
 import { openDatabase } from "../db/database";
 import { createSavedArtworksRepository } from "../db/repositories/savedArtworks";
+import { createSettingsRepository } from "../db/repositories/settings";
 import { createMutex } from "../utils/mutex";
 import { createImageStore } from "./imageStore";
 import { createSavedArtworksService, type SavedArtworksService } from "./savedArtworksService";
+import { createSettingsService, type SettingsService } from "./settingsService";
 
-let service: SavedArtworksService | null = null;
+let savedService: SavedArtworksService | null = null;
+let settingsService: SettingsService | null = null;
 
-// Throws if the database cannot be opened. The caller shows an error and may try again.
+// Both throw if the database cannot be opened. The caller shows a message and may try again.
 export function getSavedArtworksService(): SavedArtworksService {
-  if (!service) {
-    const database = openDatabase();
-    service = createSavedArtworksService({
-      repository: createSavedArtworksRepository(database),
+  if (!savedService) {
+    savedService = createSavedArtworksService({
+      repository: createSavedArtworksRepository(openDatabase()),
       images: createImageStore(),
       mutex: createMutex(),
     });
   }
-  return service;
+  return savedService;
+}
+
+export function getSettingsService(): SettingsService {
+  if (!settingsService) settingsService = createSettingsService(createSettingsRepository(openDatabase()));
+  return settingsService;
 }

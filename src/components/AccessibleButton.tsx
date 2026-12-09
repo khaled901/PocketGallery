@@ -3,8 +3,10 @@
 // At least 48 dp high and wide, grows with the system font size, and tells
 // the screen reader its role and state.
 
+import { useMemo } from "react";
 import { ActivityIndicator, Pressable, StyleSheet, Text } from "react-native";
-import { colors, radius, spacing, touchTarget, typography } from "../theme/theme";
+import { radius, spacing, touchTarget, typography, type Palette } from "../theme/theme";
+import { useColors } from "../theme/useColors";
 
 type Props = {
   label: string;
@@ -25,6 +27,8 @@ export function AccessibleButton({
   accessibilityHint,
   accessibilityLabel,
 }: Props) {
+  const colors = useColors();
+  const styles = useMemo(() => createStyles(colors), [colors]);
   const primary = variant === "primary";
   const inactive = disabled || busy;
   const textColor = primary ? colors.onAccent : colors.accent;
@@ -49,23 +53,24 @@ export function AccessibleButton({
   );
 }
 
-const styles = StyleSheet.create({
-  base: {
-    minHeight: touchTarget, // grows when the text is larger
-    minWidth: touchTarget,
-    paddingVertical: spacing.md,
-    paddingHorizontal: spacing.lg,
-    borderRadius: radius.md,
-    borderWidth: 2,
-    borderColor: colors.accent,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  primary: { backgroundColor: colors.accent },
-  secondary: { backgroundColor: colors.background },
-  pressed: { opacity: 0.75 }, // feedback: the button reacts to a tap
-  disabled: { opacity: 0.5 },
-  spinner: { marginRight: spacing.sm },
-  text: { fontSize: typography.body + 2, fontWeight: "bold", textAlign: "center", flexShrink: 1 },
-});
+const createStyles = (colors: Palette) =>
+  StyleSheet.create({
+    base: {
+      minHeight: touchTarget, // grows when the text is larger
+      minWidth: touchTarget,
+      paddingVertical: spacing.md,
+      paddingHorizontal: spacing.lg,
+      borderRadius: radius.md,
+      borderWidth: 2,
+      borderColor: colors.accent,
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "center",
+    },
+    primary: { backgroundColor: colors.accent },
+    secondary: { backgroundColor: colors.background },
+    pressed: { opacity: 0.75 }, // feedback: the button reacts to a tap
+    disabled: { opacity: 0.5 },
+    spinner: { marginRight: spacing.sm },
+    text: { fontSize: typography.body + 2, fontWeight: "bold", textAlign: "center", flexShrink: 1 },
+  });

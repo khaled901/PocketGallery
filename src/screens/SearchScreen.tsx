@@ -3,7 +3,7 @@
 // The search rules live in useArtworkSearch, and the museum calls live in api/museum.ts.
 // The whole screen is one list, so at the largest font size nothing is hidden behind a fixed bar.
 
-import { ComponentRef, useEffect, useRef, useState } from "react";
+import { ComponentRef, useEffect, useRef, useState, useMemo } from "react";
 import { AccessibilityInfo, FlatList, Keyboard, StyleSheet, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { AccessibleButton } from "../components/AccessibleButton";
@@ -11,21 +11,37 @@ import { ArtworkCard } from "../components/ArtworkCard";
 import { EmptyState } from "../components/EmptyState";
 import { ErrorState } from "../components/ErrorState";
 import { LoadingState } from "../components/LoadingState";
+import { useSettings } from "../context/SettingsProvider";
 import { useArtworkSearch } from "../hooks/useArtworkSearch";
-import { colors, radius, spacing, touchTarget, typography } from "../theme/theme";
+import { radius, spacing, touchTarget, typography, type Palette } from "../theme/theme";
+import { useColors } from "../theme/useColors";
 import type { Artwork } from "../types/artwork";
-import { countLabel, errorMessage } from "../utils/text";
+import { countLabel, errorMessage, normalizeQuery } from "../utils/text";
 
 type Props = {
   onOpenArtwork: (artwork: Artwork) => void; // the route file decides where this goes
 };
 
 export default function SearchScreen({ onOpenArtwork }: Props) {
+  const colors = useColors();
+  const styles = useMemo(() => createStyles(colors), [colors]);
   const { state, canLoadMore, search, retry, loadMore } = useArtworkSearch();
-  const [text, setText] = useState("");
+  const { settings, initialQuery, rememberQuery } = useSettings();
+  // The box starts with the search from last time (decision E3).
+  const [text, setText] = useState(initialQuery ?? "");
+  // Data Saver: pictures the user asked for with "Load picture". Kept while the app is open.
+  const [loadedIds, setLoadedIds] = useState<ReadonlySet<number>>(new Set());
   const [needsText, setNeedsText] = useState(false); // the user pressed Search with an empty box
   const listRef = useRef<FlatList<Artwork>>(null);
   const inputRef = useRef<ComponentRef<typeof TextInput>>(null);
+
+  // Right after the app starts, search again for the last submitted search. Only once.
+  const restored = useRef(false);
+  useEffect(() => {
+    if (restored.current) return;
+    restored.current = true;
+    if (initialQuery) search(initialQuery);
+  }, [initialQuery, search]);
 
   // Tell screen reader users what happened (VoiceOver does not read changes by itself).
   useEffect(() => {
@@ -41,6 +57,7 @@ export default function SearchScreen({ onOpenArtwork }: Props) {
   function handleSearch() {
     Keyboard.dismiss();
     if (search(text)) {
+      rememberQuery(normalizeQuery(text));
       setNeedsText(false);
       listRef.current?.scrollToOffset({ offset: 0, animated: false });
     } else {
@@ -150,7 +167,23 @@ export default function SearchScreen({ onOpenArtwork }: Props) {
         ref={listRef}
         data={state.status === "success" ? state.items : []}
         keyExtractor={(item) => String(item.id)}
-        renderItem={({ item }) => <ArtworkCard artwork={item} onPress={onOpenArtwork} />}
+        renderItem={({ item }) => {
+          const held = settings.dataSaver && !loadedIds.has(item.id) && item.imageUrl !== null;
+          return (
+            <View style={styles.item}>
+              <ArtworkCard artwork={item} onPress={onOpenArtwork} imageHeld={held} />
+              {/* A separate button, because a button inside the card button cannot be reached by a screen reader. */}
+              {held ? (
+                <AccessibleButton
+                  label="Load picture"
+                  variant="secondary"
+                  accessibilityLabel={`Load the picture of ${item.title}`}
+                  onPress={() => setLoadedIds((ids) => new Set(ids).add(item.id))}
+                />
+              ) : null}
+            </View>
+          );
+        }}
         ListHeaderComponent={header}
         ListFooterComponent={footer}
         contentContainerStyle={styles.content}
@@ -161,25 +194,27 @@ export default function SearchScreen({ onOpenArtwork }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.background },
-  content: { padding: spacing.lg, gap: spacing.md },
-  header: { gap: spacing.md },
-  title: { fontSize: typography.title, fontWeight: "bold", color: colors.text },
-  input: {
-    minHeight: touchTarget + 4,
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.md,
-    fontSize: typography.body,
-    color: colors.text,
-    backgroundColor: colors.surface,
-    borderColor: colors.border,
-    borderWidth: 2,
-    borderRadius: radius.md,
-  },
-  needsText: { fontSize: typography.body, color: colors.error },
-  count: { fontSize: typography.body, fontWeight: "bold", color: colors.text },
-  footer: { gap: spacing.md, paddingTop: spacing.sm, paddingBottom: spacing.xl },
-  shown: { fontSize: typography.body, color: colors.textMuted },
-  source: { fontSize: typography.small, color: colors.textMuted },
-});
+const createStyles = (colors: Palette) =>
+  StyleSheet.create({
+    screen: { flex: 1, backgroundColor: colors.background },
+    content: { padding: spacing.lg, gap: spacing.md },
+    header: { gap: spacing.md },
+    item: { gap: spacing.sm },
+    title: { fontSize: typography.title, fontWeight: "bold", color: colors.text },
+    input: {
+      minHeight: touchTarget + 4,
+      paddingHorizontal: spacing.md,
+      paddingVertical: spacing.md,
+      fontSize: typography.body,
+      color: colors.text,
+      backgroundColor: colors.surface,
+      borderColor: colors.border,
+      borderWidth: 2,
+      borderRadius: radius.md,
+    },
+    needsText: { fontSize: typography.body, color: colors.error },
+    count: { fontSize: typography.body, fontWeight: "bold", color: colors.text },
+    footer: { gap: spacing.md, paddingTop: spacing.sm, paddingBottom: spacing.xl },
+    shown: { fontSize: typography.body, color: colors.textMuted },
+    source: { fontSize: typography.small, color: colors.textMuted },
+  });
