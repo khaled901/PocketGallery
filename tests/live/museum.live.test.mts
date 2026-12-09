@@ -29,3 +29,21 @@ test("live: a search with no matches gives an empty list", async () => {
   assert.equal(result.items.length, 0);
   assert.equal(result.total, 0);
 });
+
+// ---- detail by id ----
+
+import { getArtwork, MuseumApiError } from "../../src/api/museum.ts";
+
+test("live: one artwork can be loaded by id with its facts", async () => {
+  const artwork = await getArtwork(152829); // Cat and Butterfly
+  assert.equal(artwork.title, "Cat and Butterfly");
+  assert.ok(artwork.creator?.includes("Min Zhen"));
+  assert.ok(artwork.imageUrl?.includes("_web."));
+  assert.ok(artwork.aspectRatio && artwork.aspectRatio > 0 && artwork.aspectRatio < 1); // a portrait picture
+  assert.equal(artwork.date, "1788");
+  assert.ok(artwork.museumUrl?.startsWith("https://clevelandart.org/"));
+});
+
+test("live: an id that does not exist gives notFound", async () => {
+  await assert.rejects(getArtwork(99999999999), (e: unknown) => e instanceof MuseumApiError && e.kind === "notFound");
+});

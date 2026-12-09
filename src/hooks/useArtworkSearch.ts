@@ -4,8 +4,17 @@
 
 import { useCallback, useEffect, useReducer, useRef } from "react";
 import { MuseumApiError, PAGE_SIZE, searchArtworks } from "../api/museum";
+import type { SearchErrorKind } from "../types/artwork";
 import { normalizeQuery } from "../utils/text";
 import { hasMore, initialSearchState, searchReducer } from "./searchReducer";
+
+// Turns any failure into one of the reasons the search screen can explain.
+function toSearchError(error: unknown): SearchErrorKind {
+  if (error instanceof MuseumApiError && error.kind !== "cancelled" && error.kind !== "notFound") {
+    return error.kind;
+  }
+  return "unexpected";
+}
 
 export function useArtworkSearch() {
   const [state, dispatch] = useReducer(searchReducer, initialSearchState);
@@ -34,7 +43,7 @@ export function useArtworkSearch() {
       dispatch({ type: "searchSucceeded", requestId, page });
     } catch (error) {
       if (error instanceof MuseumApiError && error.kind === "cancelled") return; // on purpose, say nothing
-      const kind = error instanceof MuseumApiError && error.kind !== "cancelled" ? error.kind : "unexpected";
+      const kind = toSearchError(error);
       dispatch({ type: "searchFailed", requestId, error: kind });
     } finally {
       if (requestId === requestCounter.current) searchInFlight.current = null;
@@ -74,7 +83,7 @@ export function useArtworkSearch() {
       dispatch({ type: "moreSucceeded", requestId, page });
     } catch (error) {
       if (error instanceof MuseumApiError && error.kind === "cancelled") return;
-      const kind = error instanceof MuseumApiError && error.kind !== "cancelled" ? error.kind : "unexpected";
+      const kind = toSearchError(error);
       dispatch({ type: "moreFailed", requestId, error: kind });
     } finally {
       if (requestId === requestCounter.current) moreInFlight.current = false;

@@ -109,3 +109,104 @@ test("missing and odd data is cleaned up", async () => {
   assert.equal(result.items[2].aspectRatio, 0.5);
   assert.equal(result.items[2].creator, "Artist (X)");
 });
+
+// ---- getArtwork (detail screen) ----
+
+import { getArtwork } from "../../src/api/museum.ts";
+
+test("getArtwork asks for one artwork by id with only the fields the screen needs", async () => {
+  let address = "";
+  fakeFetch(async (url) => {
+    address = url;
+    return answer({ data: { id: 152829, title: "Cat and Butterfly" } });
+  });
+  const artwork = await getArtwork(152829);
+  assert.ok(address.includes("/api/artworks/152829?fields="));
+  assert.ok(address.includes("creation_date") && address.includes("images") && address.includes("tombstone"));
+  assert.equal(artwork.title, "Cat and Butterfly");
+});
+
+test("getArtwork leaves missing facts as null", async () => {
+  fakeFetch(async () => answer({ data: { id: 5, title: "Plain", creators: [], images: null, culture: [], current_location: null, creation_date: "  " } }));
+  const artwork = await getArtwork(5);
+  assert.equal(artwork.creator, null);
+  assert.equal(artwork.imageUrl, null);
+  assert.equal(artwork.aspectRatio, null);
+  assert.equal(artwork.date, null);
+  assert.equal(artwork.culture, null);
+  assert.equal(artwork.location, null);
+  assert.equal(artwork.description, null);
+  assert.equal(artwork.museumUrl, null);
+});
+
+test("getArtwork fills the facts, joins culture and turns text into numbers for the picture", async () => {
+  fakeFetch(async () =>
+    answer({
+      data: {
+        id: 7,
+        title: "Cat and Butterfly",
+        creators: [{ description: "Min Zhen (Chinese, 1730-after 1788)" }],
+        images: { web: { url: "https://u/w.jpg", width: "572", height: "893" } },
+        creation_date: "1788",
+        type: "Painting",
+        technique: "album leaf, ink on paper",
+        culture: ["China", "Qing dynasty"],
+        department: "Chinese Art",
+        measurements: "Sheet: 29 x 18.4 cm",
+        current_location: "107 Egyptian",
+        creditline: "John L. Severance Fund",
+        tombstone: "A caption",
+        url: "https://clevelandart.org/art/1985.71.5",
+      },
+    })
+  );
+  const artwork = await getArtwork(7);
+  assert.equal(artwork.culture, "China, Qing dynasty");
+  assert.equal(artwork.location, "107 Egyptian");
+  assert.equal(artwork.creditLine, "John L. Severance Fund");
+  assert.equal(artwork.caption, "A caption");
+  assert.ok(Math.abs((artwork.aspectRatio as number) - 572 / 893) < 1e-9);
+});
+
+test("getArtwork keeps only the plain text of a description with HTML", async () => {
+  fakeFetch(async () => answer({ data: { id: 8, title: "T", description: "<p>First &amp; best.</p><p>Second<br/>line</p>" } }));
+  const artwork = await getArtwork(8);
+  assert.equal(artwork.description, "First & best.\n\nSecond\nline");
+});
+
+test("getArtwork gives the notFound error for HTTP 404", async () => {
+  fakeFetch(async () => answer({ detail: "Artwork not found" }, 404));
+  await assert.rejects(getArtwork(99999999), (e: unknown) => (e as MuseumApiError).kind === "notFound");
+});
+
+test("getArtwork gives notFound for a bad id without sending a request", async () => {
+  let called = false;
+  fakeFetch(async () => {
+    called = true;
+    return answer({});
+  });
+  await assert.rejects(getArtwork(Number("abc")), (e: unknown) => (e as MuseumApiError).kind === "notFound");
+  await assert.rejects(getArtwork(-3), (e: unknown) => (e as MuseumApiError).kind === "notFound");
+  assert.equal(called, false);
+});
+
+test("getArtwork gives the unexpected error when the answer has no artwork", async () => {
+  fakeFetch(async () => answer({ data: null }));
+  await assert.rejects(getArtwork(1), (e: unknown) => (e as MuseumApiError).kind === "unexpected");
+});
+
+test("getArtwork gives the network, server and timeout errors", async () => {
+  fakeFetch(async () => {
+    throw new TypeError("Network request failed");
+  });
+  await assert.rejects(getArtwork(1), (e: unknown) => (e as MuseumApiError).kind === "network");
+  fakeFetch(async () => answer({}, 500));
+  await assert.rejects(getArtwork(1), (e: unknown) => (e as MuseumApiError).kind === "server");
+  fakeFetch(hangingFetch);
+  await assert.rejects(getArtwork(1, { timeoutMs: 30 }), (e: unknown) => (e as MuseumApiError).kind === "timeout");
+});
+
+test("a search treats HTTP 404 as a server problem, not notFound", async () => {
+  fakeFetch(async () => answer({}, 404));
+  await assert.rejects(searchArtworks("cat", 0), (e: unknown) => (e as MuseumApiError).kind === "server");
+});

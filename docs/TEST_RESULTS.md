@@ -31,7 +31,7 @@ Issues found by Khaled during these checks, and what was done:
 
 | Issue | Fix | Retest |
 |---|---|---|
-| Portrait artwork pictures were hard to see in the 180 dp picture box | Picture box raised to 240 dp. The picture is still shown whole, never cropped or stretched | Pending iPhone retest |
+| Portrait artwork pictures were hard to see in the 180 dp picture box | Picture box raised to 240 dp. The picture is still shown whole, never cropped or stretched | Not separately retested. Khaled tested the later Phase 4 screens, which use the same card, but did not report on these three fixes |
 | After an empty search, the old "no results" message was shown together with the "type a word" reminder | The old message is hidden while the reminder is shown, and the reminder disappears when the user types | Pending iPhone retest |
 | Cards with no artist showed no artist line | Search cards now show "Artist unknown", as in the approved sketch (the detail screen leaves missing facts out) | Pending iPhone retest |
 
@@ -43,3 +43,28 @@ Issues found by Khaled during these checks, and what was done:
 | `npm run test:live` | 3 live checks against the real museum API: two pages of 20 different artworks, web-size picture addresses, a search with no matches | 3 passed. Needs internet and can change if the museum changes its data |
 | `npx tsc --noEmit` | TypeScript types | No errors |
 | `npx expo lint` | ESLint | No problems |
+
+## Phase 4: detail screen and Comfort View, manual checks on iPhone (Expo Go)
+
+Device: Khaled's iPhone, Expo Go over a tunnel. Khaled reported that the nine checks that do not need VoiceOver passed. He did not give per-check detail, so the table below only records what he reported.
+
+Screenshots captured by Khaled (stored outside the repository for now): `08-detail-portrait.jpeg`, `09-detail-landscape.jpeg`, `10-comfort-view.png`, `11-detail-artwork-facts.jpeg`.
+
+| ID | Check | Result | Evidence |
+|---|---|---|---|
+| P4-1 | Tap a search card: the detail screen opens with picture, title, artist and facts | Pass | Manually confirmed. Screenshots 08, 09 and 11 show detail screens |
+| P4-2 | A portrait and a landscape picture both keep their shape (not cropped, not stretched) | Pass | Manually confirmed. Screenshots 08 (portrait) and 09 (landscape) |
+| P4-3 | An artwork with missing facts shows no empty rows | Pass | Manually confirmed. No screenshot recorded for this check |
+| P4-4 | "Back" returns to the search results | Pass | Manually confirmed. No screenshot recorded |
+| P4-5 | "View full screen" opens Comfort View, "Close" returns | Pass | Manually confirmed. Screenshot 10 shows Comfort View |
+| P4-6 | Detail screen and Comfort View at the largest system font size | Pass | Manually confirmed. No screenshot recorded |
+| P4-7 | Airplane mode before opening an artwork: plain message, Try again works after reconnecting | Pass | Manually confirmed. No screenshot recorded |
+| P4-8 | Source line shown. "Open on the museum website" opens the browser | Pass | Manually confirmed. No screenshot recorded |
+| P4-9 | VoiceOver on the card, detail screen, Back, View full screen and Close | Not tested | None |
+| P4-10 | Real artwork with a very long title | Pass | Manually confirmed. Khaled did not say which artwork or how it was reached, so this is not recorded in detail |
+
+Observation: the Back button scrolls with the page, because the detail screen is one scrolling page. In a screenshot it was partly scrolled out of view. Khaled confirmed this is normal scrolling and not a layout problem. A user who has scrolled down has to scroll up to find Back (the Android back button and iPhone swipe-back also work). This is a trade-off, noted in D10.
+
+Automated checks for Phase 4 (computer only): `npm test` 37 passed, `npm run test:live` 5 passed, TypeScript and ESLint clean, iOS bundle export succeeds.
+
+Design approval: Khaled approved the detail screen and Comfort View design after testing.

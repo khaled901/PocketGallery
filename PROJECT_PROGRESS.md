@@ -4,15 +4,15 @@
 |---|---|
 | 1. Environment and empty project | Complete. Commits f79af87 and bb7f938 pushed. Initial API demonstration is part of Phase 3 |
 | 2. User analysis and design | Design approved by Khaled and committed. Personas and scenarios remain DRAFT until Khaled rewrites them |
-| 3. API and search | Initial API demonstration done and tested on iPhone (see below). Search screen tested on iPhone, small fixes made. Details and Comfort View in progress |
-| 4. Artwork details | Not started |
+| 3. API and search | Initial API demonstration done and tested on iPhone (see below). Search screen tested on iPhone, small fixes made. Phase 3 committed and pushed (39e779e) |
+| 4. Artwork details | Complete. Tested on iPhone (VoiceOver not tested), design approved by Khaled |
 | 5. Database and offline favourites | Not started |
 | 6. Settings and continuity | Not started |
 | 7. Accessibility and reliability | Not started |
 | 8. Formal testing | Not started |
 | 9. Final documentation | Not started |
 
-Estimated completion: about 25 percent.
+Estimated completion: about 45 percent.
 
 ## Initial API demonstration (Step 1): tested on iPhone
 
@@ -41,6 +41,20 @@ Built: search box and button, result cards, result count, 20 per page with a Loa
 
 **Automated (computer only):** `npm test` (25 deterministic tests), `npm run test:live` (3 live museum API checks), TypeScript and ESLint all pass. Details in docs/TEST_RESULTS.md.
 
+## Phase 4: detail screen and Comfort View: tested on iPhone
+
+Built: navigation from a search card to the detail screen, loading one artwork by id, large picture with its own aspect ratio, facts (missing ones left out), museum source line, text Back button, Comfort View with a Close button, loading, error and retry states, "artwork not found" state. No SQLite or favourites yet.
+
+**Screenshot evidence** (captured by Khaled, stored outside the repository for now): `08-detail-portrait.jpeg`, `09-detail-landscape.jpeg`, `10-comfort-view.png`, `11-detail-artwork-facts.jpeg`.
+
+**Manually confirmed by Khaled** (no screenshot recorded): all non-VoiceOver checks P4-1 to P4-8 and P4-10 passed (tap card opens detail, shapes kept, missing facts hidden, Back, Comfort View and Close, largest font, airplane mode and retry, source line and website button, long title).
+
+**Not tested:** VoiceOver, Android, TalkBack, the "not found" state on a device.
+
+**Note:** the Back button scrolls with the page. Khaled confirmed the partly visible Back button in a screenshot is normal scrolling.
+
+Automated (computer only): 37 deterministic tests and 5 live API checks pass, TypeScript, ESLint and an iOS bundle export are clean.
+
 ## Tests
 
 All tests are planned. None has been run. See docs/USER_ANALYSIS.md (TT1 to TT3, X1) and the planned break-it tests in the master prompt (T1 to T5).
@@ -51,5 +65,4 @@ All tests are planned. None has been run. See docs/USER_ANALYSIS.md (TT1 to TT3,
 - Khaled to rewrite personas and scenarios in his own words.
 - Database migration approach: proposal only, decide before Phase 5.
 - D4 comparison (Load more versus endless scrolling): measure under comparable conditions later. No results yet.
-- Step 1 screenshot of the first artworks on the iPhone: pending the API demonstration.
 - npm audit: 3 moderate findings, not yet reviewed (Phase 7).

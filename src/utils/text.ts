@@ -1,7 +1,7 @@
 // src/utils/text.ts
 // Small helper functions with no React code: text in, result out.
 
-import type { Artwork, SearchErrorKind } from "../types/artwork";
+import type { Artwork, ArtworkDetail, DetailErrorKind } from "../types/artwork";
 
 // Removes extra spaces so "  cat   " and "cat" are the same search.
 export function normalizeQuery(text: string): string {
@@ -20,8 +20,13 @@ export function countLabel(total: number): string {
 }
 
 // Plain-language messages for failed requests. Never shows technical text (C4, D9).
-export function errorMessage(kind: SearchErrorKind): { title: string; hint: string } {
+export function errorMessage(kind: DetailErrorKind): { title: string; hint: string } {
   switch (kind) {
+    case "notFound":
+      return {
+        title: "This artwork could not be found",
+        hint: "The museum may have removed it. Go back and choose another artwork.",
+      };
     case "network":
       return {
         title: "No connection to the museum",
@@ -43,4 +48,22 @@ export function errorMessage(kind: SearchErrorKind): { title: string; hint: stri
         hint: "This is not your fault. Try again.",
       };
   }
+}
+
+export type Fact = { label: string; value: string };
+
+// The facts shown on the detail screen, in order of importance (decision D5).
+// A fact the museum does not have is left out, never shown as empty or "unknown".
+export function buildFacts(detail: ArtworkDetail): Fact[] {
+  const candidates: [string, string | null][] = [
+    ["Date", detail.date],
+    ["Type", detail.type],
+    ["Materials", detail.technique],
+    ["Culture", detail.culture],
+    ["Size", detail.measurements],
+    ["Department", detail.department],
+    ["Gallery", detail.location],
+    ["Credit", detail.creditLine],
+  ];
+  return candidates.flatMap(([label, value]) => (value ? [{ label, value }] : []));
 }

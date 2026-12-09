@@ -32,3 +32,31 @@ test("error messages are plain language with no technical words", () => {
     assert.doesNotMatch(title + " " + hint, /error|exception|status|fetch|json|http/i);
   }
 });
+
+// ---- facts for the detail screen ----
+
+import { buildFacts } from "../../src/utils/text.ts";
+
+const emptyDetail = {
+  id: 1, title: "T", creator: null, imageUrl: null, aspectRatio: null,
+  date: null, type: null, technique: null, culture: null, department: null,
+  measurements: null, location: null, creditLine: null, caption: null, description: null, museumUrl: null,
+};
+
+test("buildFacts leaves out every fact the museum does not have", () => {
+  assert.deepEqual(buildFacts(emptyDetail), []);
+});
+
+test("buildFacts keeps the order and only the facts that exist", () => {
+  const facts = buildFacts({ ...emptyDetail, location: "107 Egyptian", date: "1788", type: "Painting" });
+  assert.deepEqual(facts, [
+    { label: "Date", value: "1788" },
+    { label: "Type", value: "Painting" },
+    { label: "Gallery", value: "107 Egyptian" },
+  ]);
+});
+
+test("the not-found message is plain language", () => {
+  const { title, hint } = errorMessage("notFound");
+  assert.doesNotMatch(title + " " + hint, /error|404|status|http/i);
+});

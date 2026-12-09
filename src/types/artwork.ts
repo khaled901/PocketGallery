@@ -12,3 +12,22 @@ export type Artwork = {
 
 // What the user can be told when a request fails. Cancelled requests are never shown.
 export type SearchErrorKind = "network" | "timeout" | "server" | "unexpected";
+
+// Everything the detail screen can show. Facts the museum does not have are null
+// and are left out of the screen (decision D5).
+export type ArtworkDetail = Artwork & {
+  date: string | null; // for example "1788" or "664-30 BCE"
+  type: string | null; // for example "Painting"
+  technique: string | null; // materials and method
+  culture: string | null;
+  department: string | null;
+  measurements: string | null;
+  location: string | null; // the gallery in the museum, empty for many works
+  creditLine: string | null;
+  caption: string | null; // the museum's ready-made caption (called "tombstone" in the API)
+  description: string | null; // longer text about the work
+  museumUrl: string | null; // the artwork's page on clevelandart.org
+};
+
+// The detail screen has one more reason for failure: the artwork does not exist.
+export type DetailErrorKind = SearchErrorKind | "notFound";

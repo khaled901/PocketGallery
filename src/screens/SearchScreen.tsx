@@ -16,7 +16,11 @@ import { colors, radius, spacing, touchTarget, typography } from "../theme/theme
 import type { Artwork } from "../types/artwork";
 import { countLabel, errorMessage } from "../utils/text";
 
-export default function SearchScreen() {
+type Props = {
+  onOpenArtwork: (artwork: Artwork) => void; // the route file decides where this goes
+};
+
+export default function SearchScreen({ onOpenArtwork }: Props) {
   const { state, canLoadMore, search, retry, loadMore } = useArtworkSearch();
   const [text, setText] = useState("");
   const [needsText, setNeedsText] = useState(false); // the user pressed Search with an empty box
@@ -146,7 +150,7 @@ export default function SearchScreen() {
         ref={listRef}
         data={state.status === "success" ? state.items : []}
         keyExtractor={(item) => String(item.id)}
-        renderItem={({ item }) => <ArtworkCard artwork={item} />}
+        renderItem={({ item }) => <ArtworkCard artwork={item} onPress={onOpenArtwork} />}
         ListHeaderComponent={header}
         ListFooterComponent={footer}
         contentContainerStyle={styles.content}
