@@ -6,14 +6,14 @@ Source: the assignment slides (`Graded_UI_Exercise.pptx`, kept outside this repo
 
 | ID | Requirement | Planned file(s) | Evidence | Status |
 |---|---|---|---|---|
-| C1 | Search with picture, title, artist; load more | api/museum.ts, hooks/useArtworkSearch.ts, screens/SearchScreen.tsx | Initial demo: real pictures, titles and artists shown on iPhone (Khaled, Expo Go, 4G). Load more not tested | In progress |
+| C1 | Search with picture, title, artist; load more | api/museum.ts, hooks/useArtworkSearch.ts, screens/SearchScreen.tsx | Initial demo shown on iPhone by Khaled. Search screen tested on iPhone: results, titles, artists, 84 total, Load more (manually confirmed); search results screenshot. See docs/TEST_RESULTS.md | Implemented. iPhone checks passed. VoiceOver not tested |
 | C2 | Detail: big picture, all facts, missing facts hidden | screens/ArtworkDetailScreen.tsx | | Not started |
 | C3 | Save/remove in SQLite with Drizzle; survives restart; opens offline | db/, services/offlineImages.ts, hooks/useSavedArtworks.ts | | Not started |
-| C4 | Loading, empty, error, success for everything; no raw errors; no crashes | components/LoadingState, EmptyState, ErrorState | | Not started |
+| C4 | Loading, empty, error, success for everything; no raw errors; no crashes | components/LoadingState, EmptyState, ErrorState | Search states: empty, validation and network error screenshots; retry after reconnecting and success confirmed manually. Detail and saved states not built yet | Partly implemented (search only). Search states passed on iPhone |
 | C5 | High Contrast and Data Saver: control, state, style; saved in DB | hooks/useSettings.ts, theme/, db/ | | Not started |
 | C6 | Folders: screens, components, hooks, api, db; no fetch or SQL in screens | whole src/ | | Not started |
 | C7 | Labels, button sizes, contrast, largest font | all screens, theme/ | | Not started |
-| C8 | Page size; search on button; cancel old requests; show data source | api/museum.ts, hooks/useArtworkSearch.ts | | Not started |
+| C8 | Page size; search on button; cancel old requests; show data source | api/museum.ts, hooks/useArtworkSearch.ts | Page size 20, button search, AbortController, timeout, source line built. Rapid Load more taps handled (manually confirmed). Cancellation and timeout checked by automated tests only, not seen on a phone | Implemented. Partly tested on iPhone |
 | P1 | Raili's features: Comfort View, High Contrast, works at largest font and with screen reader | | | Not started |
 | P2 | Mikko's features: Data Saver, Continue last search | | | Not started |
 | X1 | Packages work in Expo Go; no AI features | package.json | | Not started |

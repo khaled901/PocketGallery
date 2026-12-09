@@ -4,7 +4,7 @@
 |---|---|
 | 1. Environment and empty project | Complete. Commits f79af87 and bb7f938 pushed. Initial API demonstration is part of Phase 3 |
 | 2. User analysis and design | Design approved by Khaled and committed. Personas and scenarios remain DRAFT until Khaled rewrites them |
-| 3. API and search | Initial API demonstration done and tested on iPhone (see below). Search screen in progress |
+| 3. API and search | Initial API demonstration done and tested on iPhone (see below). Search screen tested on iPhone, small fixes made. Details and Comfort View in progress |
 | 4. Artwork details | Not started |
 | 5. Database and offline favourites | Not started |
 | 6. Settings and continuity | Not started |
@@ -12,7 +12,7 @@
 | 8. Formal testing | Not started |
 | 9. Final documentation | Not started |
 
-Estimated completion: about 12 percent.
+Estimated completion: about 25 percent.
 
 ## Initial API demonstration (Step 1): tested on iPhone
 
@@ -28,6 +28,18 @@ Khaled captured three screenshots as evidence. They are stored outside the repos
 Development note: the first tunnel connection showed a 502 error. It was fixed by restarting with `npx expo start --tunnel --clear`. This was a development connectivity problem, not an application API error.
 
 Not tested in this demonstration: slow or failing networks inside the app (offline message and Try again), request cancellation, pagination, screen reader, largest font size, Android.
+
+## Search screen: tested on iPhone (Phase 3)
+
+Built: search box and button, result cards, result count, 20 per page with a Load more button, loading, empty, error and success states, Try again, cancellation of outdated requests, request timeout, source line.
+
+**Screenshot evidence** (captured by Khaled, stored outside the repository for now): search results, empty state, empty input validation, network error state.
+
+**Manually confirmed by Khaled** (no screenshot recorded): "cat" gives 84 total results, artwork images, titles and artists, Load more, retry after the connection came back, largest system font size, rapid repeated Load more taps.
+
+**Not tested:** VoiceOver, Android, TalkBack, a very slow network, the request timeout message, and the three small fixes made after testing (240 dp picture box, validation message no longer shown with the old empty message, "Artist unknown" on cards).
+
+**Automated (computer only):** `npm test` (25 deterministic tests), `npm run test:live` (3 live museum API checks), TypeScript and ESLint all pass. Details in docs/TEST_RESULTS.md.
 
 ## Tests
 
