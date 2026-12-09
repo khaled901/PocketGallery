@@ -6,7 +6,7 @@ Source: the assignment slides (`Graded_UI_Exercise.pptx`, kept outside this repo
 
 | ID | Requirement | Planned file(s) | Evidence | Status |
 |---|---|---|---|---|
-| C1 | Search with picture, title, artist; load more | api/museum.ts, hooks/useArtworkSearch.ts, screens/SearchScreen.tsx | | Not started |
+| C1 | Search with picture, title, artist; load more | api/museum.ts, hooks/useArtworkSearch.ts, screens/SearchScreen.tsx | Initial demo: real pictures, titles and artists shown on iPhone (Khaled, Expo Go, 4G). Load more not tested | In progress |
 | C2 | Detail: big picture, all facts, missing facts hidden | screens/ArtworkDetailScreen.tsx | | Not started |
 | C3 | Save/remove in SQLite with Drizzle; survives restart; opens offline | db/, services/offlineImages.ts, hooks/useSavedArtworks.ts | | Not started |
 | C4 | Loading, empty, error, success for everything; no raw errors; no crashes | components/LoadingState, EmptyState, ErrorState | | Not started |
@@ -51,7 +51,7 @@ Source: the assignment slides (`Graded_UI_Exercise.pptx`, kept outside this repo
 | No fetch and no SQL in screen files | Not started |
 | 16 decision records with all 7 fields | Not started |
 | All 7 design principles and 5 UX rules used | Not started |
-| Step 1 screenshot of the first artworks on the phone | Not done |
+| Step 1 screenshot of the first artworks on the phone | Done by Khaled: three screenshots captured on iPhone. Still outside the repo; location to be decided |
 | PDF report, at most 15 pages without appendices, GitHub link on page 1 | Not started |
 | Khaled can explain every part of the code and report | Ongoing |
 

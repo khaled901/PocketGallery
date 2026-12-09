@@ -4,7 +4,7 @@
 |---|---|
 | 1. Environment and empty project | Complete. Commits f79af87 and bb7f938 pushed. Initial API demonstration is part of Phase 3 |
 | 2. User analysis and design | Design approved by Khaled and committed. Personas and scenarios remain DRAFT until Khaled rewrites them |
-| 3. API and search | Started: initial API demonstration in progress, not yet tested by Khaled |
+| 3. API and search | Initial API demonstration done and tested on iPhone (see below). Search screen in progress |
 | 4. Artwork details | Not started |
 | 5. Database and offline favourites | Not started |
 | 6. Settings and continuity | Not started |
@@ -13,6 +13,21 @@
 | 9. Final documentation | Not started |
 
 Estimated completion: about 12 percent.
+
+## Initial API demonstration (Step 1): tested on iPhone
+
+Tested by Khaled on his iPhone with Expo Go over a 4G connection. Khaled confirmed by looking at the screen:
+
+- Real artwork images are displayed.
+- Artwork titles are displayed.
+- Artist information is displayed when available.
+- The list scrolls.
+
+Khaled captured three screenshots as evidence. They are stored outside the repository for now. Their final location and names are still to be decided.
+
+Development note: the first tunnel connection showed a 502 error. It was fixed by restarting with `npx expo start --tunnel --clear`. This was a development connectivity problem, not an application API error.
+
+Not tested in this demonstration: slow or failing networks inside the app (offline message and Try again), request cancellation, pagination, screen reader, largest font size, Android.
 
 ## Tests
 
