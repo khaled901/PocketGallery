@@ -31,7 +31,7 @@ export default function ComfortViewScreen({ imageUrl, title, creator, onClose }:
         />
       </View>
       <View style={styles.closeRow}>
-        <AccessibleButton label="Close" onPress={onClose} accessibilityHint="Closes the full screen view" />
+        <AccessibleButton label="Close" onDark onPress={onClose} accessibilityHint="Closes the full screen view" />
       </View>
     </SafeAreaView>
   );

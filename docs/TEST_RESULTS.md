@@ -25,7 +25,7 @@ Device: Khaled's iPhone, Expo Go, development build served over a tunnel. Person
 | P3-7 | Connection restored, then Try again | Pass | Manually confirmed |
 | P3-8 | Largest system font size | Pass | Manually confirmed (no screenshot recorded) |
 | P3-9 | Tap Load more rapidly many times | Pass | Manually confirmed (no screenshot recorded) |
-| P3-10 | VoiceOver on the Search screen | Not tested | None |
+| P3-10 | VoiceOver on the Search screen | Pass (covered by P7-1) | Manually confirmed in the Phase 7 round (P7-1). No screenshot |
 
 Issues found by Khaled during these checks, and what was done:
 
@@ -60,7 +60,7 @@ Screenshots captured by Khaled (stored outside the repository for now): `08-deta
 | P4-6 | Detail screen and Comfort View at the largest system font size | Pass | Manually confirmed. No screenshot recorded |
 | P4-7 | Airplane mode before opening an artwork: plain message, Try again works after reconnecting | Pass | Manually confirmed. No screenshot recorded |
 | P4-8 | Source line shown. "Open on the museum website" opens the browser | Pass | Manually confirmed. No screenshot recorded |
-| P4-9 | VoiceOver on the card, detail screen, Back, View full screen and Close | Not tested | None |
+| P4-9 | VoiceOver on the card, detail screen, Back, View full screen and Close | Pass (covered by P7-1, P7-2, P7-5) | Manually confirmed in the Phase 7 round: cards (P7-1), detail, Back and View full screen (P7-2), Close (P7-5). No screenshot |
 | P4-10 | Real artwork with a very long title | Pass | Manually confirmed. Khaled did not say which artwork or how it was reached, so this is not recorded in detail |
 
 Observation: the Back button scrolls with the page, because the detail screen is one scrolling page. In a screenshot it was partly scrolled out of view. Khaled confirmed this is normal scrolling and not a layout problem. A user who has scrolled down has to scroll up to find Back (the Android back button and iPhone swipe-back also work). This is a trade-off, noted in D10.
@@ -86,7 +86,7 @@ Tested by Khaled on his iPhone (Expo Go). He reported 12 of the 13 checks as don
 | P5-9 | Tap Save twice quickly: one saved work only | Pass | Manually confirmed. No screenshot |
 | P5-10 | Save in airplane mode: plain message, nothing saved, saving works after reconnecting | Pass | Manually confirmed. No screenshot |
 | P5-11 | Largest system font: Save bar and Undo bar do not hide content (bar scrolls with the page when it is too big) | Pass | Manually confirmed. No screenshot (screenshot 15 was planned, not taken) |
-| P5-12 | VoiceOver: Save, Remove, Undo announced, Undo bar stays until Undo or Dismiss | Not tested (deferred to Phase 7) | None |
+| P5-12 | VoiceOver: Save, Remove, Undo announced, Undo bar stays until Undo or Dismiss | Pass (covered by P7-2, P7-3) | Manually confirmed in the Phase 7 round: Save (P7-2), Remove and Undo (P7-3). No screenshot |
 | P5-13 | Empty Saved tab shows an explanation | Pass | Manually confirmed. No screenshot |
 
 **P5-7 note (honest record).** Expected result when the test was written: force-closing the app within the 10 seconds brings the work back at the next start. Actual result: Khaled removed a work, force-closed the app within 10 seconds, and after reopening the work was permanently removed. Reason: the app finishes a pending removal as soon as it leaves the foreground (the design rule "the app goes to the background finishes the removal", and the same rule the code follows). A force-close from the app switcher first sends the app to the background, so the removal was finished before the app was closed. The original expectation of the test was wrong for this case, not the code. Khaled accepted the behaviour, so the design is revised: a normal close (leaving the app, force-closing it from the switcher) finishes the removal. A real crash or power loss while the work is hidden (before the background step) would leave the row in the database, so it would reappear, but this **has not been tested** and crash recovery is not claimed to work.
@@ -110,13 +110,38 @@ Tested by Khaled on his iPhone (Expo Go). He reported that all 12 checks of his 
 | P6-7 | With Data Saver on, a saved artwork shows its picture without a button (also in airplane mode) | Not tested | None |
 | P6-8 | Force-close and reopen: Data Saver is still on | Not tested | None |
 | P6-9 | Search "cat", force-close, reopen: the box holds "cat" and the results appear without typing (test X1) | Not tested | None |
-| P6-10 | Same, but with airplane mode on before reopening: the box holds "cat" and a plain message with "Try again" shows. After reconnecting, "Try again" works | Not tested | None |
-| P6-11 | Typing without pressing Search does not change the restored search | Not tested | None |
+| P6-10 | Same, but with airplane mode on before reopening: the box holds "cat" and a plain message with "Try again" shows. After reconnecting, "Try again" works | Pass | Manually confirmed: the error handling (Phase 6) and "Try again" after reconnecting (P7-10, Phase 7). No screenshot |
+| P6-11 | Typing without pressing Search does not change the restored search | Pass (covered by P7-11) | Manually confirmed in the Phase 7 round. No screenshot |
 | P6-12 | An update from the Phase 5 build keeps saved artworks (the app was already installed with saved works) | Not tested | None |
-| P6-13 | Both settings at the largest system font | Not tested | None |
-| P6-14 | VoiceOver on the switches and "Load picture" | Not tested | Deferred to Phase 7 |
+| P6-13 | Both settings at the largest system font | Not tested separately | The largest font was confirmed in P7-6 and P7-7 (with High Contrast), but a run with Data Saver on was not reported |
+| P6-14 | VoiceOver on the switches and "Load picture" | Not tested | Same as P7-4, not confirmed |
 | P6-15 | Added by Khaled's report: after turning Data Saver off, pictures load automatically again | Pass | Manually confirmed. No screenshot |
 
 Automated checks for Phase 6 (computer only): see PROJECT_PROGRESS.md for the latest counts. They cover: settings and last search stored and restored in a new service, damaged values, failed writes, migration 2 on a version 1 database keeping saved artworks, schema and SQL agreement for both tables, calculated contrast of both themes. They do not prove anything about the phone.
 
 `npx expo install --check` (run, nothing upgraded): six packages differ slightly from the versions expected for this SDK: @expo/ui 58.1.0 (expected ~58.1.1), expo 58.1.1 (~58.1.2), expo-router 58.0.34 (~58.0.35), expo-status-bar 58.0.5 (~58.0.6), react-native 0.88.1 (0.88.2), react-native-screens 4.30.1 (~4.31.0). These are patch or minor steps. Upgrading needs Khaled's approval.
+
+## Phase 7: accessibility and reliability, planned iPhone checks
+
+Tested by Khaled on his iPhone (Expo Go) after the package alignment (3d77d3e). He reported 11 of 12 checks as passed. P7-4 (VoiceOver on Settings and Load picture) is **not confirmed** and stays open. All passes are manually confirmed; there is **no screenshot for Phase 7**. Screenshots 18 and 19 were planned, but those files do not exist in the evidence folder (checked 2026-12-09), so they are not linked. The next free screenshot number is 18. The review behind these checks is docs/PHASE7_REVIEW.md. VoiceOver is the only screen reader available (no TalkBack).
+
+| ID | Check | Result | Evidence |
+|---|---|---|---|
+| P7-1 | VoiceOver, Search: the search box and button are named, a result card reads "Title, by Artist, button", the result count is announced | Pass | Manually confirmed by Khaled on his iPhone. No per-check detail was given. No screenshot |
+| P7-2 | VoiceOver, detail: order is Back, picture, View full screen, title, facts, text, Save. Saving announces "Saved on this phone". Can Save be reached without too much effort? | Pass | Manually confirmed by Khaled on his iPhone. No per-check detail was given, so whether "Save is too hard to reach" was a problem is not recorded. No screenshot |
+| P7-3 | VoiceOver, Saved and Undo: "Remove <title> from saved" is read, the Undo message is announced, the bar stays until Undo or Dismiss | Pass | Manually confirmed by Khaled on his iPhone. No per-check detail was given. No screenshot |
+| P7-4 | VoiceOver, Settings and Data Saver: each switch says its name and on or off, the change is announced, "Load picture" names the artwork and announces "Loading the picture" | Not confirmed | Khaled did not confirm it. Stays open (see P6-14) |
+| P7-5 | VoiceOver, Comfort View: the picture is labelled and Close works | Pass | Manually confirmed by Khaled on his iPhone. No per-check detail was given. No screenshot |
+| P7-6 | Largest system font: the three tab labels are readable, not clipped (Search, Saved, Settings). The Save bar and Undo bar do not hide content | Pass | Manually confirmed by Khaled on his iPhone. No per-check detail was given. Planned screenshot 18 does not exist in the evidence folder, so none is linked |
+| P7-7 | Largest font with High Contrast on the detail screen | Pass | Manually confirmed by Khaled on his iPhone. No per-check detail was given. Planned screenshot 19 does not exist in the evidence folder, so none is linked |
+| P7-8 | High Contrast: tab bar, Saved, Settings, detail and the Comfort View Close button (white edge) are all clear | Pass | Manually confirmed by Khaled on his iPhone. No per-check detail was given. No screenshot |
+| P7-9 | Rapid taps: Save then Remove then Undo quickly; two Search presses; Remove two works and Undo; tap Undo just as the 10 seconds end | Pass | Manually confirmed by Khaled on his iPhone. No per-check detail was given. No screenshot |
+| P7-10 | Airplane mode: Search error then "Try again" works after reconnecting (P6-10 rest); unsaved artwork error; Save fails with a plain message | Pass | Manually confirmed by Khaled on his iPhone. No per-check detail was given. No screenshot |
+| P7-11 | Typing a new word without pressing Search, then restarting: the old restored search is used (P6-11) | Pass | Manually confirmed by Khaled on his iPhone. No per-check detail was given. No screenshot |
+| P7-12 | Smoke test after the Expo package alignment (commit 3d77d3e): search, open, save, open offline. Also check that the Search, Saved and Settings tabs and the Back button still work | Pass | Manually confirmed by Khaled on his iPhone. No per-check detail was given. Run on the packages from commit 3d77d3e |
+
+Automated checks for Phase 7 (computer only), run after the Phase 7 device test: TypeScript clean, ESLint clean, 87 deterministic tests, 5 live API tests, iOS bundle export, expo-doctor 20 of 20, `npx expo install --check` up to date. They include the architecture tests (no fetch or SQL in screens, no fixed colours, 16 decision records with seven fields) and the three Undo race tests. The Undo race fix itself cannot be reproduced by hand on a phone, so it is covered by automated tests only.
+
+**Expo dependency alignment:** the six packages were aligned in a separate commit, 3d77d3e (`chore: align Expo packages with SDK 58 expected versions`), before the Phase 7 changes were restored. The Phase 7 device round (P7-12 and the others) was run on that aligned set.
+
+**Evidence folder check (2026-12-09):** the files in `Desktop\PocketGallery_Evidence` are 01 to 17. Some real names differ slightly from the names used in these documents: `16-high-contrast.jpeg.jpg` and `17-data-saver.png.png` (double extensions), and several `.jpg` files are referred to as `.jpeg` in older text. The numbers are correct. The full list is in docs/EVIDENCE_INDEX.md.

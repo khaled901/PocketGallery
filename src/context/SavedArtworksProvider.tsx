@@ -87,7 +87,10 @@ export function SavedArtworksProvider({ children }: { children: ReactNode }) {
   const finishPending = useCallback(() => {
     clearTimer();
     const item = pendingRef.current;
-    if (item) finish(item);
+    if (!item) return;
+    pendingRef.current = null; // a second call (timer and background together) finds nothing to do
+    dispatch({ type: "removeCommitting" }); // from here on there is no Undo, and a reload cannot bring it back
+    finish(item);
   }, [finish]);
 
   // The 10 second timer runs only when no screen reader is active.
@@ -115,7 +118,10 @@ export function SavedArtworksProvider({ children }: { children: ReactNode }) {
   const requestRemove = useCallback(
     (item: SavedArtwork) => {
       const previous = pendingRef.current;
-      if (previous && previous.id !== item.id) finish(previous); // only the latest can be undone
+      if (previous && previous.id !== item.id) {
+        dispatch({ type: "removeCommitting" });
+        finish(previous); // only the latest can be undone
+      }
       setNotice(null);
       dispatch({ type: "removeRequested", item });
     },

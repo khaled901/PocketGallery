@@ -10,7 +10,7 @@ import { SaveBar } from "../components/SaveBar";
 import { useSettings } from "../context/SettingsProvider";
 import { useSavedArtworks } from "../context/SavedArtworksProvider";
 import { shouldScrollWithContent } from "../utils/bottomBar";
-import { Linking, ScrollView, StyleSheet, Text, useWindowDimensions, View } from "react-native";
+import { AccessibilityInfo, Linking, ScrollView, StyleSheet, Text, useWindowDimensions, View } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { AccessibleButton } from "../components/AccessibleButton";
 import { ArtworkImage } from "../components/ArtworkImage";
@@ -96,7 +96,10 @@ export default function ArtworkDetailScreen({ id, onBack, onViewFullScreen }: Pr
         {pictureHeld && artwork.imageUrl !== null ? (
           <AccessibleButton
             label="Load picture"
-            onPress={() => setPictureRequested(true)}
+            onPress={() => {
+              AccessibilityInfo.announceForAccessibility("Loading the picture");
+              setPictureRequested(true);
+            }}
             accessibilityHint="Loads the picture. Data Saver is on, so it is not loaded by itself"
           />
         ) : null}

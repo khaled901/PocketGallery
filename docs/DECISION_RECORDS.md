@@ -2,28 +2,40 @@
 
 Course terms follow docs/COURSE_REFERENCE.md (UX1 to UX5 from Lecture 3, the seven design principles from Lecture 2, ISO 25010 terms from Lecture 1). Each record has the seven required fields. Evidence is split into three kinds: **screenshot** (captured by Khaled on his iPhone, stored outside the repository for now), **manually confirmed** (Khaled reported the result, no screenshot) and **automated** (a script on the computer, not a phone). Details are in docs/TEST_RESULTS.md. Where a field says Pending, no evidence exists.
 
-Written so far (Phases 3 to 6): D2, D3, D4, D5, D6, D7, D9, D11, D12, E1, E2, E3, and the parts of D1, D8, D10 and D13 that the built screens cover. D4 still needs its measured comparison (Phase 8). The other records will be written when their features are built.
+All 16 records (D1 to D13, E1 to E3) are written and each has the seven fields (checked by `tests/unit/architecture.test.mts`). They were reviewed against the code in Phase 7 (docs/PHASE7_REVIEW.md). D4 still needs its measured comparison (Phase 8), and evidence stays marked Pending or Not tested where no test has been done.
 
 | Record | Status |
 |---|---|
-| D1 Navigation | Written (Phases 5 and 6): three bottom tabs Search, Saved and Settings (labels are words), detail and Comfort View on a stack above the tabs. Evidence pending for the Settings tab |
+| D1 Navigation | Written, used in all device tests; tab bar at the largest font confirmed (P7-6) |
 | D2 Search timing | Written, evidence pending |
 | D3 Results layout | Written, evidence pending |
 | D4 Page size and loading more (comparison decision) | Written, comparison not yet measured |
 | D5 Detail hierarchy and missing data | Written, evidence pending |
-| D6 Save, remove, Undo | Written, tested on iPhone (VoiceOver deferred, crash recovery not tested) |
-| D7 Theme and High Contrast | Written, tested on iPhone (largest font and VoiceOver not yet) |
-| D8 Feedback | Started (Search screen only) |
-| D9 Errors | Written for search, evidence pending |
-| D10 Accessibility | Started (Search screen only) |
+| D6 Save, remove, Undo | Written, tested on iPhone including VoiceOver and rapid taps (P7-3, P7-9). Crash recovery not tested |
+| D7 Theme and High Contrast | Written, tested on iPhone including largest font. VoiceOver on the switches not confirmed |
+| D8 Feedback | Written for all screens, with the state table and state diagram (VoiceOver confirmed except Settings) |
+| D9 Errors | Written for search, detail, saving, removing, settings and the database |
+| D10 Accessibility | Written for all screens. VoiceOver confirmed except Settings (P7-4) |
 | D11 Settings and defaults | Written, tested on iPhone |
 | D12 Data storage | Written, tested on iPhone |
-| D13 Architecture | Started |
+| D13 Architecture | Written, layer rules checked by a test |
 | E1 Comfort View | Written, evidence pending |
-| E2 Data Saver | Written, tested on iPhone (VoiceOver not yet) |
+| E2 Data Saver | Written, tested on iPhone. VoiceOver on "Load picture" not confirmed |
 | E3 Continue last search | Written, tested on iPhone |
 
 ---
+
+## D1: Navigation
+
+| Field | Content |
+|---|---|
+| Need | Both personas must reach Search, Saved and Settings from anywhere with one tap. Mikko often uses one hand, so the main places should be at the bottom. Raili needs every destination named in words. |
+| Options | A) A drawer menu behind a three-line icon. B) Bottom tabs with words. C) One long screen with sections and a gear icon in the header for settings. |
+| Choice | Option B. Three tabs: Search, Saved, Settings (`src/app/(tabs)`). The artwork detail and Comfort View are pushed above the tabs on the root stack, so the fixed Save bar on the detail screen does not stack with the tab bar, and each has a text button to go back ("Back", "Close"). The Search tab stays alive when the user switches tabs, so the results and the scroll position are still there on return. All screens draw their own title, so there is no header bar. |
+| Why | UX1: no gimmick navigation (no hidden drawer, no icon-only entries). UX4: bottom tabs are the convention on phones (L7 s3), so we follow it. ISO 25010 **Interaction Capability: operability and self-descriptiveness**. Design principle: Alignment (the same place for the main destinations on every tab screen). |
+| Cost | Three tabs use the bottom of the screen at all times. At the largest font size the tab labels could be tight; the largest-font check (P7-6) passed. The tab bar is hidden on the detail screen, so the user must use "Back" to return. Settings is one tap further than a gear icon would be for a user who looks for it in the header, but it has a word. |
+| Code | `src/app/_layout.tsx` (stack and providers), `src/app/(tabs)/_layout.tsx` (tabs), `src/app/(tabs)/index.tsx`, `saved.tsx`, `settings.tsx`, `src/app/artwork/[id].tsx`, `src/app/comfort-view.tsx`. Route files own navigation, screens receive callbacks (D13). |
+| Evidence | Manually confirmed (no separate navigation test was recorded): moving between Search, Saved and Settings and opening the detail screen and Comfort View were part of the Phase 4, 5 and 6 device tests, and all passed. Tab bar at the largest font size: manually confirmed in P7-6 (no screenshot). VoiceOver on the tab bar itself was not reported separately (P7-1 to P7-3 covered the screens). |
 
 ## D2: When the search runs
 
@@ -31,7 +43,7 @@ Written so far (Phases 3 to 6): D2, D3, D4, D5, D6, D7, D9, D11, D12, E1, E2, E3
 |---|---|
 | Need | Mikko has a small data plan and a bad connection, so every request costs him. Raili reads slowly, so results that change while she types are confusing. Journey step: "Type a word and press Search". |
 | Options | 1) Search after the user pauses typing (debounce). 2) Search only when the user presses a Search button or the keyboard Search key. 3) Search on every key press. |
-| Choice | Option 2. `SearchScreen.tsx` calls `search(text)` from `onSubmitEditing` and from the Search button. Nothing is sent while typing. An empty box shows "Type a word to search for" and sends nothing. |
+| Choice | Option 2. `SearchScreen.tsx` calls `search(text)` from `onSubmitEditing` and from the Search button. Nothing is sent while typing. An empty box shows "Type a word to search for" and sends nothing. One exception, by decision E3: after the app starts, the last submitted search runs once by itself. |
 | Why | Course: UX3 feedback (the user starts the action and sees the response) and the design principle of Proximity (button next to the box). ISO 25010 **Performance Efficiency: resource utilization** (fewer requests and less data) and **Interaction Capability: operability** (the user stays in control). |
 | Cost | One extra tap compared with search-as-you-type. A user who forgets to press Search sees nothing happen, so the box also reacts to the keyboard Search key. |
 | Code | `src/screens/SearchScreen.tsx` (`handleSearch`, `AccessibleButton` "Search"), `src/hooks/useArtworkSearch.ts` (`search`, ignores an identical search that is already running), `src/utils/text.ts` (`normalizeQuery`). |
@@ -77,11 +89,63 @@ Khaled chose D4 as the decision to compare. No measurements exist yet and none m
 |---|---|
 | Need | Mikko hates endless spinners and unclear states. Raili needs to know what the app is doing. |
 | Options | 1) A spinner only. 2) Different messages for each state: nothing yet, loading, found, nothing found, failed. 3) Only an error pop-up. |
-| Choice | Option 2. The Search screen shows exactly one of the states in `SearchState.status`: `idle`, `loading`, `success`, `empty`, `error`, plus `loadingMore` and `loadMoreError` for the next page. Pressing Search shows a spinner on the button and a "Searching the collection..." message. A screen reader is told the result ("84 artworks found for cat"). |
+| Choice | Option 2. Every screen shows exactly one clear state at a time, in words. Search: `idle`, `loading`, `success`, `empty`, `error` plus `loadingMore` and `loadMoreError` (the full table is below). Detail: loading, success, error, not found. Saved: loading, empty, error, list. Saving shows "Saving..." on the button, then "Saved on this phone". Removing shows the Undo bar. A failed save, delete or setting shows a plain message. A screen reader is told the result of an action (search result count, "Saved on this phone", "Loading the picture", "High Contrast on", the Undo bar text). |
 | Why | UX3: every action gets a visible, timely response, and silence is the wrong kind of feedback. Design principle: Hierarchy (the state message sits between the button and the list). ISO 25010 **Interaction Capability: self-descriptiveness**. |
 | Cost | More screen states to build and test. |
-| Code | `src/hooks/searchReducer.ts` (`SearchState`), `src/components/LoadingState.tsx`, `EmptyState.tsx`, `ErrorState.tsx`, `src/screens/SearchScreen.tsx`. |
-| Evidence | Screenshots: empty state, network error state, validation message (iPhone, P3-4, P3-5, P3-6). Manually confirmed: success state and Load more (P3-1, P3-3). Automated: the reducer moves between idle, loading, success, empty and error as designed. The full application state table and state diagram will be added when all screens exist. Phase 4 adds the detail states: loading ("Loading the artwork..."), success, error with Try again, artwork not found with Go back, and the picture states (loading, missing, failed with Try loading picture again). The detail loading, success and picture states were seen on the iPhone (screenshots 08, 09, 11; manually confirmed P4-1 to P4-5). |
+| Code | `src/hooks/searchReducer.ts` (`SearchState`), `src/hooks/savedReducer.ts`, `src/components/LoadingState.tsx`, `EmptyState.tsx`, `ErrorState.tsx`, `FeedbackBar.tsx`, `SaveBar.tsx`, `src/screens/*.tsx`. |
+| Evidence | Screenshots: empty state, network error state, validation message (iPhone, P3-4, P3-5, P3-6), Undo bar (`14-remove-undo.jpeg`), Settings (`15`), High Contrast (`16`), Data Saver (`17`). Manually confirmed: search success and Load more, detail states (P4-1 to P4-7), saving and removing (P5-*), settings (P6-*). Automated: the search and saved reducers move between states as designed. VoiceOver announcements on Search, detail and Undo were confirmed in the Phase 7 round (P7-1 to P7-3, manually); Settings announcements (P7-4) were not confirmed. |
+
+### Application state table (D8)
+
+| Screen | State | What the user sees | Announced to a screen reader |
+|---|---|---|---|
+| Search | idle | "Find an artwork" with a hint | Read when focused |
+| Search | loading | Spinner on the Search button, "Searching the collection..." | The loading text |
+| Search | success | Count ("84 artworks for cat"), cards, "Showing 20 of 84", Load more | "84 artworks found for cat" |
+| Search | empty | "No artworks found for ...", "Clear and search again" | "No artworks found for ..." |
+| Search | error | Plain message and "Try again" | The error title |
+| Search | loadingMore / loadMoreError | Spinner on Load more / the results stay, "Try loading more again" | Live region "Showing n of total" |
+| Search | restoring (after start) | The last query in the box, then the same states as above | Same |
+| Detail | loading | "Loading the artwork..." | The loading text |
+| Detail | success (network) | Picture, facts, Save bar "Save to my gallery" | Read in order |
+| Detail | success (saved copy) | Same from the phone, no request; Save bar "Saved on this phone" | Read in order |
+| Detail | error / not found | Plain message and "Try again" / "Go back" | Alert |
+| Detail | picture held (Data Saver) | Grey box and "Load picture" | "Loading the picture" when tapped |
+| Detail | picture failed | "The picture could not be loaded", "Try loading picture again" | Read when focused |
+| Save | saving | Button shows "Saving..." and ignores taps | State "busy" |
+| Save | saved | "Saved on this phone. It opens without internet." and "Remove from saved" | "Saved on this phone" |
+| Save | failed | Dark message with "OK": download failed or database failed, nothing saved | The message |
+| Saved | loading / error / empty / list | "Opening your saved artworks...", error with Try again, explanation, cards with Remove | Same pattern |
+| Undo | pending | Message "... removed from saved." and Undo (10 s, or Dismiss with a screen reader) | The message |
+| Undo | finishing | The message is gone; Undo is no longer possible | None |
+| Settings | switch on / off | "On" or "Off" in words, switch | "High Contrast on" |
+| Settings | save failed | Red message, the switch does not change | The message |
+
+### State diagram: search, detail, save and Undo
+
+```mermaid
+stateDiagram-v2
+    [*] --> Idle
+    Idle --> Loading: Search pressed (query not empty)
+    Loading --> Success: results
+    Loading --> Empty: no results
+    Loading --> Error: no connection, timeout, server
+    Error --> Loading: Try again
+    Success --> LoadingMore: Load more
+    LoadingMore --> Success: next page
+    LoadingMore --> LoadMoreError: failed
+    LoadMoreError --> LoadingMore: Try loading more again
+    Success --> Detail: tap a card
+    Detail --> Saving: Save to my gallery
+    Saving --> Saved: row and picture stored
+    Saving --> SaveFailed: download or database failed
+    SaveFailed --> Detail: OK
+    Saved --> UndoPending: Remove
+    UndoPending --> Saved: Undo
+    UndoPending --> Removed: 10 s, leave screen, background, another removal
+    UndoPending --> Saved: delete failed (shown again with a message)
+    Removed --> [*]
+```
 
 ## D9: Error messages and recovery (search)
 
@@ -89,10 +153,10 @@ Khaled chose D4 as the decision to compare. No measurements exist yet and none m
 |---|---|
 | Need | Mikko's connection drops on the bus. He needs to know what happened and how to continue. |
 | Options | 1) Show the technical message from the system. 2) A plain message that depends on the cause, with a Try again button. 3) Retry silently without telling the user. |
-| Choice | Option 2. `errorMessage()` turns four causes (no connection, timeout, museum unavailable, unexpected answer) into a title and a hint. They say it is not the user's fault where that is true. `ErrorState` always shows a "Try again" button. A failed next page keeps the results already loaded and offers "Try loading more again". Raw text never reaches the screen. |
+| Choice | Option 2. `errorMessage()` turns four causes (no connection, timeout, museum unavailable, unexpected answer) plus "not found" into a title and a hint. They say it is not the user's fault where that is true. `ErrorState` always shows a button ("Try again", or "Go back" when trying again cannot help). A failed next page keeps the results already loaded. The same rule covers the later features: a failed save says nothing was saved and why (picture could not be downloaded, or the phone could not store it); a failed delete shows the work again with a message; a failed setting does not change and says so; if the database cannot be opened, the Saved tab shows an error with Try again and says nothing was deleted; a picture that fails to load offers "Try loading picture again". Raw text never reaches the screen. |
 | Why | UX5: errors are the system's problem. Say what went wrong and how to fix it in plain language. ISO 25010 **Reliability: fault tolerance and recoverability**. The lecture example (L9 s24 to 25) shows the technical message; we replace it because the assignment forbids raw error text. |
 | Cost | The message is less exact than a technical one. The wording needs testing with real people. |
-| Code | `src/api/museum.ts` (`MuseumApiError`, timeout, abort), `src/utils/text.ts` (`errorMessage`), `src/components/ErrorState.tsx`, `src/hooks/useArtworkSearch.ts` (`retry`, `loadMore`). |
+| Code | `src/api/museum.ts` (`MuseumApiError`, timeout, abort), `src/utils/text.ts` (`errorMessage`), `src/components/ErrorState.tsx`, `src/components/FeedbackBar.tsx`, `src/hooks/useArtworkSearch.ts`, `src/hooks/useArtworkDetail.ts`, `src/context/SavedArtworksProvider.tsx`, `src/context/SettingsProvider.tsx`, `src/services/savedArtworksService.ts`. |
 | Evidence | Screenshot: the network error message in airplane mode (iPhone, P3-6). Manually confirmed: Try again worked after the connection came back (P3-7). Automated with a fake network (`npm test`): no connection, HTTP 503, invalid JSON and unexpected JSON map to the right kind, a slow request times out, a cancelled request shows nothing, and messages contain no technical words. The timeout message has not been seen on a phone. The detail screen uses the same messages, plus "This artwork could not be found" (HTTP 404 or a bad id) with a Go back button, because trying again cannot help. On the iPhone, the airplane-mode message and Try again on the detail screen worked (manually confirmed, P4-7, no screenshot). The "not found" state is checked by automated tests only. |
 
 ## D10: Accessibility (started: Search screen)
@@ -101,11 +165,11 @@ Khaled chose D4 as the decision to compare. No measurements exist yet and none m
 |---|---|
 | Need | Raili uses the largest font and sometimes a screen reader. Journey steps: type, search, read results. |
 | Options | 1) Icon-only buttons and fixed-size layouts. 2) Text buttons, scalable text and flexible layouts. 3) Hide the visible text from the screen reader and read one summary per card. |
-| Choice | Option 2. Every button has a text label and is at least 48 dp high and wide (`AccessibleButton`). Text uses the system font scale and containers use minimum heights, not fixed heights. The search box and picture have labels. The picture label is built only from the title and artist: "Picture of the artwork: Cat and Butterfly, by Min Zhen (Chinese, 1730 to after 1788)". The app does not describe what the picture looks like because the museum gives no such text. The whole screen is one scrolling list, so nothing is hidden behind a fixed bar at large font sizes. Each search card is one big button for the screen reader ("Cat and Butterfly, by Min Zhen ..., button, opens the artwork details"), so a title is not read twice (changed in Phase 4). The detail screen has a text Back button; Comfort View has a text Close button. |
+| Choice | Option 2, applied to every screen. Buttons have a visible word and are at least 48 dp high (`AccessibleButton`; the switch rows, the Remove buttons and the search box are at least 48 dp too). Text uses the system font scale (no `allowFontScaling` is turned off anywhere) and containers use minimum heights. Roles: buttons are `button`, settings are `switch` with an on/off state, headings use `header`, errors use `alert`. Labels: a search card is one button reading "Title, by Artist"; "Remove" and "Load picture" have longer labels with the title for the screen reader; pictures are labelled only from the title and artist (the museum gives no description of the image, and the app does not invent one). Focus order follows the visual order: Back, picture, actions, title, facts, text, then the fixed Save bar at the end. Announcements: search result count, "Saved on this phone", "Loading the picture", the Undo message, setting changes and errors. The fixed bottom bars (Save, Undo) get space equal to their measured height, and scroll with the page when they would fill more than a third of the screen. High Contrast raises every text pair to at least 7:1 (calculated). A button on the dark Comfort View has a white edge. |
 | Why | Design principle: Contrast (colours in the theme). UX1: no mystery icons. ISO 25010 **Interaction Capability: inclusivity and user assistance**. |
-| Cost | A picture that fails to load in a search card cannot offer a retry button (a button inside a button cannot be reached by a screen reader), so the card says to open the artwork, where "Try loading picture again" exists. The header scrolls away, so the Search button is not always visible. The detail screen is one scrolling page, so the Back button scrolls out of view when the user scrolls down (seen in a screenshot, confirmed by Khaled as normal). VoiceOver reading of the cards, detail screen and Comfort View is **not tested**. |
-| Code | `src/components/AccessibleButton.tsx`, `src/components/ArtworkImage.tsx`, `src/screens/SearchScreen.tsx`, `src/utils/text.ts` (`describeArtwork`), `src/theme/theme.ts` (`touchTarget`). |
-| Evidence | Manually confirmed: the Search screen, detail screen and Comfort View worked at the largest system font size (P3-8, P4-6; no screenshots recorded). **VoiceOver: not tested.** TalkBack not available. Contrast ratios are calculated in design/DESIGN_NOTES.md, not checked on a phone. |
+| Cost | A picture that fails to load in a search card cannot offer a retry button (a button inside a button cannot be reached by a screen reader), so the card says to open the artwork. The detail screen is one scrolling page, so Back scrolls out of view (confirmed by Khaled as normal). For a screen reader the Save button is the last stop on the detail screen, so the user passes all the text first. The tab bar has a fixed height set by the navigation library. The largest-font check (P7-6) passed, so no clipping was reported; no per-label detail was given. Not every sentence is tuned for screen reader pauses. |
+| Code | `src/components/AccessibleButton.tsx`, `SettingToggle.tsx`, `ArtworkCard.tsx`, `ArtworkImage.tsx`, `FeedbackBar.tsx`, `SaveBar.tsx`, `src/screens/*.tsx`, `src/utils/text.ts` (`describeArtwork`), `src/utils/bottomBar.ts`, `src/theme/theme.ts` (`touchTarget`, `highContrastColors`), `src/utils/contrast.ts`. |
+| Evidence | Manually confirmed on iPhone: the Search, detail and Comfort View screens at the largest system font size (P3-8, P4-6; no screenshots); Phase 5 largest font check (P5-11). Screenshot 16 shows High Contrast. Automated: contrast pairs of both themes are calculated by a test; a test checks that no screen or component draws a fixed colour apart from the dark Comfort View and Undo bar. Phase 7 device round (manually confirmed by Khaled, no screenshots): VoiceOver on Search (P7-1), detail (P7-2), Saved and Undo (P7-3) and Comfort View (P7-5) passed; the largest system font (P7-6) and the largest font with High Contrast (P7-7) passed; High Contrast across screens (P7-8) passed. **VoiceOver on Settings and "Load picture" (P7-4) is not confirmed.** TalkBack is not available on the iPhone and is not claimed. |
 
 ## D13: Code structure (started)
 
@@ -113,11 +177,11 @@ Khaled chose D4 as the decision to compare. No measurements exist yet and none m
 |---|---|
 | Need | The assignment forbids fetch and SQL in screen files, and the code must be easy to explain. |
 | Options | 1) Everything in the screen file. 2) Screen, hook, API and components in separate folders (MVVM-inspired). 3) A global state library. |
-| Choice | Option 2. Model: `src/api/museum.ts` and `src/types`. View model: `src/hooks/useArtworkSearch.ts` with the pure state rules in `searchReducer.ts`. View: `src/screens/SearchScreen.tsx` and `src/components/`. Route file `src/app/index.tsx` only re-exports the screen. |
+| Choice | Option 2. Layers: **api** (`src/api/museum.ts`), **db** (`schema`, `migrations`, `database`, `repositories`), **services** (rules for saving, removing, settings; they receive the database and the file store as parameters, so they can be tested with fakes), **context** (`SavedArtworksProvider`, `SettingsProvider`: shared state), **hooks** (view models and pure reducers), **screens** (display only), **components**, **theme**, **utils**, **types**. Route files in `src/app` own navigation and pass callbacks to the screens. Screens never call fetch, SQL or the services directly. |
 | Why | Lecture 2 (MVVM, slide 13) and Lecture 8 (separation of concerns, slide 3). ISO 25010 **Maintainability: modularity, analysability and testability**. The reducer has no React code, so it could be checked in isolation. |
 | Cost | More files than a single-screen app needs. |
-| Code | As listed above. `grep fetch src/screens src/components` finds nothing. |
-| Evidence | Pending final check. Automated: `npm test` runs the reducer, API module and helper functions outside the app. A text search found no fetch calls in screens, components or hooks. |
+| Code | The folders in `src/` as listed above. `tests/unit/architecture.test.mts` checks the layer rules on every `npm test`. |
+| Evidence | Automated, repeatable: `npm test` fails if fetch, SQL, expo-sqlite, drizzle, expo-file-system or a `db/` import appears in screens, components, hooks, context or routes, or if screens and components import services or the API directly. Dependencies are given to services as parameters, which allowed the deterministic tests of save, remove, clean-up and settings with fakes. |
 
 ## D5: Detail screen: order of information and missing data
 
@@ -143,7 +207,7 @@ The fixed Save bar from the sketch was added in Phase 5 (see D6).
 | Why | UX1: a labelled button, no hidden gesture (no mystery meat navigation). Design principles: Space (nothing around the picture) and Contrast (a dark background behind the artwork). ISO 25010 **Interaction Capability: inclusivity**. |
 | Cost | The web-size picture may look soft when stretched to a large screen. There is no zoom. A dark screen differs from the light palette of the rest of the app. The Close button uses some picture height, more at the largest font size. |
 | Code | `src/screens/ComfortViewScreen.tsx`, `src/app/comfort-view.tsx` (route), `src/components/ArtworkImage.tsx` (`dark`, `height="100%"`), `src/screens/ArtworkDetailScreen.tsx` ("View full screen"). |
-| Evidence | Screenshot (iPhone): `10-comfort-view.png`. Manually confirmed: View full screen opens Comfort View, Close returns, and the detail screen and Comfort View work at the largest system font size (P4-5, P4-6; no screenshot recorded for the large font). Khaled approved the design. Formal task TT1 (taps, time and aspect ratio check on a screenshot) has not been run. |
+| Evidence | Screenshot (iPhone): `10-comfort-view.png`. Manually confirmed: View full screen opens Comfort View, Close returns, and the detail screen and Comfort View work at the largest system font size (P4-5, P4-6; no screenshot recorded for the large font). Khaled approved the design. VoiceOver on Comfort View: manually confirmed (P7-5). Formal task TT1 (taps, time and aspect ratio check on a screenshot) has not been run. |
 
 ## D6: Save, remove and Undo
 
@@ -155,7 +219,7 @@ The fixed Save bar from the sketch was added in Phase 5 (see D6).
 | Why | UX5 and UX3 (every action gets feedback: "Saving...", "Saved on this phone", the Undo bar). ISO 25010 **Interaction Capability: user error protection**, and **Reliability: fault tolerance and recoverability** (a failed save or delete never leaves a half-saved work). Fixed bar: a thumb reaches the bottom easily (Mikko); the adaptive rule protects Raili's large text. |
 | Cost | The Undo bar takes space and covers part of the bottom of the screen for 10 seconds. A removal is not final for 10 seconds, but leaving the app finishes it at once, so Undo is not possible after a force-close. A screen reader user must dismiss the bar (one more action). Only one removal can be undone. |
 | Code | `src/hooks/savedReducer.ts` (hidden/pending state), `src/context/SavedArtworksProvider.tsx` (timer, screen reader rule, background), `src/components/FeedbackBar.tsx`, `src/components/SaveBar.tsx`, `src/services/savedArtworksService.ts` (save and remove order), `src/utils/mutex.ts`, `src/utils/bottomBar.ts`. |
-| Evidence | Screenshot: `14-remove-undo.jpeg` (Undo bar on the detail screen). Manually confirmed on iPhone (no screenshot): remove and Undo on Saved, removal after 10 seconds, two quick removals, remove and Undo from detail, double tap on Save, largest font size. Test P5-7 (force-close during the Undo time) did not give the original expectation; the behaviour is accepted and the design above is revised. Crash recovery is **not tested**. VoiceOver is **not tested** (deferred to Phase 7). Automated (computer only): reducer, service and mutex tests. See P5-* in docs/TEST_RESULTS.md. |
+| Evidence | Screenshot: `14-remove-undo.jpeg` (Undo bar on the detail screen). Manually confirmed on iPhone (no screenshot): remove and Undo on Saved, removal after 10 seconds, two quick removals, remove and Undo from detail, double tap on Save, largest font size. Test P5-7 (force-close during the Undo time) did not give the original expectation; the behaviour is accepted and the design above is revised. Phase 7 round: VoiceOver on Saved and Undo (P7-3) and rapid Save, Remove and Undo taps (P7-9) passed (manually confirmed, no screenshots). Crash recovery is **not tested**. The Undo race fix of Phase 7 is covered by automated tests only. Automated (computer only): reducer, service and mutex tests. See P5-* in docs/TEST_RESULTS.md. |
 
 ## D12: Data storage (offline saved artworks)
 
@@ -165,7 +229,7 @@ The fixed Save bar from the sketch was added in Phase 5 (see D6).
 | Options | A) Store only the artwork id and fetch it again when opened. B) Store all detail fields in SQLite and the picture as a file on the phone. C) Store the picture inside the database as a blob. |
 | Choice | Option B, with SQLite (expo-sqlite) and Drizzle ORM. One table, `saved_artworks`; the primary key is the museum's artwork id, so the same work cannot be saved twice. Only the picture's **file name** is stored (not the full path, because the app folder path can change). Pictures are files in the app's document folder (`saved-images`), written with the modern Expo FileSystem API. A saved work opens from its local copy and sends **no network request**. Migrations: numbered steps, the number kept in `PRAGMA user_version`, each step in one transaction. A step may only add things and never deletes user data. A database from a newer app version is not changed. After the database is open, files in the picture folder without a row (and temp files) are deleted. This runs in the same mutex as saving, so it cannot delete a download in progress. In CAP terms the app chooses availability on the phone: the saved copy may be older than the museum's current data, and is not updated. |
 | Why | Reliability (availability: saved works open offline; recoverability: leftovers are cleaned). Functional Suitability (correctness: the stored facts are exactly what the museum sent). Performance Efficiency (no request for a saved work). Maintainability: schema and SQL are checked against each other by a test. |
-| Cost | Saving uses data (one picture, about 100 to 300 KB) and phone storage. A saved copy never updates. A crash between the database delete and the file delete can leave a file until the next start. Table changes in future versions need a new numbered migration. |
+| Cost | Saving uses data (one picture, about 100 to 300 KB) and phone storage. A saved copy never updates. A crash between the database delete and the file delete can leave a file until the next start. Table changes in future versions need a new numbered migration. If the operating system deletes a picture file while its row exists, the saved artwork opens with "The picture could not be loaded" and the app does not repair it (the facts still open). |
 | Code | `src/db/schema.ts`, `src/db/migrations.ts`, `src/db/database.ts`, `src/db/mappers.ts`, `src/db/repositories/savedArtworks.ts`, `src/db/repositories/settings.ts`, `src/services/imageStore.ts`, `src/services/savedArtworksService.ts`, `src/services/appServices.ts`. |
 | Evidence | Screenshots: `12-saved-artworks.png` (saved list), `13-offline-artwork.jpeg` (a saved work opened in airplane mode). Manually confirmed on iPhone (no screenshot): the work survives force-closing the app, saving without internet gives a plain message and saves nothing. Automated (computer only, `npm test`): migrations on a real SQLite database, schema.ts and the SQL match, duplicate id rejected. |
 
@@ -211,7 +275,7 @@ erDiagram
 | Why | Design principles Contrast and Repetition (the same colour roles on every screen), UX2 (consistency). ISO 25010 **Interaction Capability: inclusivity**. The setting is explicit because the system cannot know the user's need for contrast. |
 | Cost | Every component builds its styles from the palette, which is more code than fixed colours. High Contrast is a second look to maintain. The phone's own dark mode is not followed. |
 | Code | `src/theme/theme.ts`, `src/theme/useColors.ts`, `src/utils/contrast.ts`, `src/components/SettingToggle.tsx`, all components and screens (`createStyles(colors)`). |
-| Evidence | Screenshot: `16-high-contrast.jpeg`. Manually confirmed on iPhone: High Contrast applies across the screens, returns to normal when turned off, and stays after restarting Expo Go. Automated (computer only): `tests/unit/theme.test.mts` calculates every pair of both themes. Not tested: largest font with High Contrast (P6-13), VoiceOver (Phase 7). |
+| Evidence | Screenshot: `16-high-contrast.jpeg`. Manually confirmed on iPhone: High Contrast applies across the screens, returns to normal when turned off, and stays after restarting Expo Go. Automated (computer only): `tests/unit/theme.test.mts` calculates every pair of both themes. Largest font with High Contrast: manually confirmed (P7-7, no screenshot). VoiceOver on the Settings switches: not confirmed (P7-4). |
 
 ## D11: Settings and defaults
 
@@ -235,7 +299,7 @@ erDiagram
 | Why | UX2 (customisation) and UX3 (the state is visible in words). ISO 25010 **Performance Efficiency: resource utilisation** (fewer bytes) and **Interaction Capability** (the user stays in control of data use). Space principle: boxes keep the layout stable. |
 | Cost | One more tap per picture. Titles and artists still load, so Data Saver saves picture data only, not all data. The user cannot see what a work looks like before loading it. |
 | Code | `src/components/ArtworkImage.tsx` (`held`), `src/components/ArtworkCard.tsx` (`imageHeld`), `src/screens/SearchScreen.tsx`, `src/screens/ArtworkDetailScreen.tsx`, `src/context/SettingsProvider.tsx`. |
-| Evidence | Screenshot: `17-data-saver.png`. Manually confirmed on iPhone: individual pictures load on request, an unsaved artwork's picture loads on request, saved artworks keep their local picture, pictures load automatically again after Data Saver is turned off, the setting persists. Not tested: VoiceOver on "Load picture" (Phase 7), data use was not measured. |
+| Evidence | Screenshot: `17-data-saver.png`. Manually confirmed on iPhone: individual pictures load on request, an unsaved artwork's picture loads on request, saved artworks keep their local picture, pictures load automatically again after Data Saver is turned off, the setting persists. Not confirmed: VoiceOver on "Load picture" (P7-4). Data use was not measured. |
 
 ## E3: Continue the last search (Mikko)
 

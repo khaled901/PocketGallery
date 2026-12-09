@@ -178,7 +178,10 @@ export default function SearchScreen({ onOpenArtwork }: Props) {
                   label="Load picture"
                   variant="secondary"
                   accessibilityLabel={`Load the picture of ${item.title}`}
-                  onPress={() => setLoadedIds((ids) => new Set(ids).add(item.id))}
+                  onPress={() => {
+                    AccessibilityInfo.announceForAccessibility(`Loading the picture of ${item.title}`);
+                    setLoadedIds((ids) => new Set(ids).add(item.id));
+                  }}
                 />
               ) : null}
             </View>

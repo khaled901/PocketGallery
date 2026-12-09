@@ -5,14 +5,14 @@
 | 1. Environment and empty project | Complete. Commits f79af87 and bb7f938 pushed. Initial API demonstration is part of Phase 3 |
 | 2. User analysis and design | Design approved by Khaled and committed. Personas and scenarios remain DRAFT until Khaled rewrites them |
 | 3. API and search | Initial API demonstration done and tested on iPhone (see below). Search screen tested on iPhone, small fixes made. Phase 3 committed and pushed (39e779e) |
-| 4. Artwork details | Complete. Tested on iPhone (VoiceOver not tested), design approved by Khaled |
-| 5. Database and offline favourites | Not started |
-| 6. Settings and continuity | Not started |
-| 7. Accessibility and reliability | Not started |
-| 8. Formal testing | Not started |
+| 4. Artwork details | Complete. Tested on iPhone, VoiceOver confirmed in Phase 7. Committed (c8883fe) |
+| 5. Database and offline favourites | Complete. Tested on iPhone and approved. Committed and pushed (7b3f7d0, f3cdce4) |
+| 6. Settings and continuity | Complete. Tested on iPhone and approved. Committed and pushed (56f2bf8) |
+| 7. Accessibility and reliability | Complete except one device check: VoiceOver on Settings (P7-4) is not confirmed. Package alignment 3d77d3e (separate commit) |
+| 8. Formal testing | Plan written (docs/PHASE8_TEST_PLAN.md), not started. No before-test tag yet |
 | 9. Final documentation | Not started |
 
-Estimated completion: about 45 percent.
+Estimated completion: about 75 percent. Left: formal testing and the D4 comparison (Phase 8), README, final documentation, report, tags (Phase 9), and Khaled's own personas, scenarios and reflection.
 
 ## Initial API demonstration (Step 1): tested on iPhone
 
@@ -65,6 +65,10 @@ Implemented: Settings tab, persistent High Contrast (theme palette through useCo
 
 Phase 5 was committed as 7b3f7d0 ("feat: add persistent offline favourites with SQLite and Undo") and a follow-up fix f3cdce4 (typed route path). Both are pushed.
 
+## Phase 7: accessibility and reliability (tested on iPhone, one check not confirmed)
+
+Review document: docs/PHASE7_REVIEW.md (C1 to C8, personas, accessibility, reliability, all 16 records, package proposal). Fixes: Undo race (removal is "committing" once finished), VoiceOver announcements for save and Load picture, white edge for the Close button on the dark Comfort View. D1 written, D8 to D10 and D13 rewritten with the state table and state diagram. New automated checks: architecture and decision-record tests. Khaled tested on his iPhone: 11 of 12 checks passed (manually confirmed, no screenshots; planned screenshots 18 and 19 do not exist). **P7-4 (VoiceOver on Settings and Load picture) is not confirmed and stays open.** The six Expo package mismatches were aligned and committed alone (3d77d3e, a separate commit); expo-doctor is now 20 of 20. See docs/TEST_RESULTS.md (P7-1 to P7-12).
+
 ## Tests
 
 All tests are planned. None has been run. See docs/USER_ANALYSIS.md (TT1 to TT3, X1) and the planned break-it tests in the master prompt (T1 to T5).
@@ -74,6 +78,6 @@ All tests are planned. None has been run. See docs/USER_ANALYSIS.md (TT1 to TT3,
 - Savonia report template (Khaled will provide).
 - Khaled to rewrite personas and scenarios in his own words.
 - Database migration approach: decided (numbered steps with PRAGMA user_version), built in Phase 5.
-- Package versions: `npx expo install --check` lists six packages slightly behind the expected SDK versions (expo, expo-router, react-native, react-native-screens, @expo/ui, expo-status-bar). Not upgraded. Needs Khaled's approval.
+- Package versions: aligned with SDK 58 in commit 3d77d3e. expo-doctor 20 of 20.
 - D4 comparison (Load more versus endless scrolling): measure under comparable conditions later. No results yet.
 - npm audit: 3 moderate findings, not yet reviewed (Phase 7).

@@ -77,3 +77,34 @@ test("a reload keeps the pending work hidden", () => {
   state = savedReducer(state, { type: "loaded", items: [item(2), item(1)] });
   assert.deepEqual(ids(state), [2]);
 });
+
+test("once a removal is being finished there is no Undo, and a reload cannot bring the work back", () => {
+  let state = ready(item(2), item(1));
+  state = savedReducer(state, { type: "removeRequested", item: item(1) });
+  state = savedReducer(state, { type: "removeCommitting" });
+  assert.equal(state.pending, null);
+  state = savedReducer(state, { type: "undone" }); // a late Undo tap does nothing
+  assert.deepEqual(ids(state), [2]);
+  state = savedReducer(state, { type: "loaded", items: [item(2), item(1)] }); // the row is still stored
+  assert.deepEqual(ids(state), [2]);
+  state = savedReducer(state, { type: "removeFinished", id: 1 });
+  assert.deepEqual(state.committing, []);
+});
+
+test("a failed finish brings the work back and clears the committing mark", () => {
+  let state = ready(item(2), item(1));
+  state = savedReducer(state, { type: "removeRequested", item: item(1) });
+  state = savedReducer(state, { type: "removeCommitting" });
+  state = savedReducer(state, { type: "removeFailed", item: item(1) });
+  assert.deepEqual(ids(state), [2, 1]);
+  assert.deepEqual(state.committing, []);
+});
+
+test("removing a second work while the first is being finished keeps only the second undoable", () => {
+  let state = ready(item(3), item(2), item(1));
+  state = savedReducer(state, { type: "removeRequested", item: item(1) });
+  state = savedReducer(state, { type: "removeCommitting" });
+  state = savedReducer(state, { type: "removeRequested", item: item(2) });
+  state = savedReducer(state, { type: "undone" });
+  assert.deepEqual(ids(state), [3, 2]);
+});

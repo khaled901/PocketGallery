@@ -15,6 +15,7 @@ type Props = {
   disabled?: boolean;
   busy?: boolean; // shows a spinner and ignores taps, for example while loading
   accessibilityHint?: string;
+  onDark?: boolean; // on the dark Comfort View: a white edge, so the button stays visible
   accessibilityLabel?: string; // when a screen reader needs more than the visible word
 };
 
@@ -26,6 +27,7 @@ export function AccessibleButton({
   busy = false,
   accessibilityHint,
   accessibilityLabel,
+  onDark = false,
 }: Props) {
   const colors = useColors();
   const styles = useMemo(() => createStyles(colors), [colors]);
@@ -45,6 +47,7 @@ export function AccessibleButton({
         primary ? styles.primary : styles.secondary,
         pressed && !inactive && styles.pressed,
         disabled && styles.disabled,
+        onDark && styles.onDark,
       ]}
     >
       {busy ? <ActivityIndicator color={textColor} style={styles.spinner} /> : null}
@@ -69,6 +72,7 @@ const createStyles = (colors: Palette) =>
     },
     primary: { backgroundColor: colors.accent },
     secondary: { backgroundColor: colors.background },
+    onDark: { borderColor: "#FFFFFF" },
     pressed: { opacity: 0.75 }, // feedback: the button reacts to a tap
     disabled: { opacity: 0.5 },
     spinner: { marginRight: spacing.sm },
