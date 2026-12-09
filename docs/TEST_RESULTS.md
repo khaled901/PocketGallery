@@ -123,7 +123,7 @@ Automated checks for Phase 6 (computer only): see PROJECT_PROGRESS.md for the la
 
 ## Phase 7: accessibility and reliability, planned iPhone checks
 
-Tested by Khaled on his iPhone (Expo Go) after the package alignment (3d77d3e). He reported 11 of 12 checks as passed. P7-4 (VoiceOver on Settings and Load picture) is **not confirmed** and stays open. All passes are manually confirmed; there is **no screenshot for Phase 7**. Screenshots 18 and 19 were planned, but those files do not exist in the evidence folder (checked 2026-12-09), so they are not linked. The next free screenshot number is 18. The review behind these checks is docs/PHASE7_REVIEW.md. VoiceOver is the only screen reader available (no TalkBack).
+Tested by Khaled on his iPhone (Expo Go) after the package alignment (3d77d3e). He reported 11 of 12 checks as passed. P7-4 (VoiceOver on Settings and Load picture) is **not confirmed** and stays open. All passes are manually confirmed; there is **no screenshot for Phase 7**. Screenshots 18 and 19 now exist in the evidence folder. I viewed them: by background colour, 18 shows the High Contrast theme and 19 the standard theme, which is the reverse of their file names, and the font size cannot be seen in a screenshot. They are therefore **not linked** to P7-6 or P7-7 until Khaled says which test each belongs to (docs/EVIDENCE_INDEX.md). The next screenshot number for Phase 8 is 20. The review behind these checks is docs/PHASE7_REVIEW.md. VoiceOver is the only screen reader available (no TalkBack).
 
 | ID | Check | Result | Evidence |
 |---|---|---|---|
@@ -132,8 +132,8 @@ Tested by Khaled on his iPhone (Expo Go) after the package alignment (3d77d3e). 
 | P7-3 | VoiceOver, Saved and Undo: "Remove <title> from saved" is read, the Undo message is announced, the bar stays until Undo or Dismiss | Pass | Manually confirmed by Khaled on his iPhone. No per-check detail was given. No screenshot |
 | P7-4 | VoiceOver, Settings and Data Saver: each switch says its name and on or off, the change is announced, "Load picture" names the artwork and announces "Loading the picture" | Not confirmed | Khaled did not confirm it. Stays open (see P6-14) |
 | P7-5 | VoiceOver, Comfort View: the picture is labelled and Close works | Pass | Manually confirmed by Khaled on his iPhone. No per-check detail was given. No screenshot |
-| P7-6 | Largest system font: the three tab labels are readable, not clipped (Search, Saved, Settings). The Save bar and Undo bar do not hide content | Pass | Manually confirmed by Khaled on his iPhone. No per-check detail was given. Planned screenshot 18 does not exist in the evidence folder, so none is linked |
-| P7-7 | Largest font with High Contrast on the detail screen | Pass | Manually confirmed by Khaled on his iPhone. No per-check detail was given. Planned screenshot 19 does not exist in the evidence folder, so none is linked |
+| P7-6 | Largest system font: the three tab labels are readable, not clipped (Search, Saved, Settings). The Save bar and Undo bar do not hide content | Pass | Manually confirmed by Khaled on his iPhone. No per-check detail was given. Screenshot 18 or 19 may belong here; not linked yet (see the note above) |
+| P7-7 | Largest font with High Contrast on the detail screen | Pass | Manually confirmed by Khaled on his iPhone. No per-check detail was given. Screenshot 18 or 19 may belong here; not linked yet (see the note above) |
 | P7-8 | High Contrast: tab bar, Saved, Settings, detail and the Comfort View Close button (white edge) are all clear | Pass | Manually confirmed by Khaled on his iPhone. No per-check detail was given. No screenshot |
 | P7-9 | Rapid taps: Save then Remove then Undo quickly; two Search presses; Remove two works and Undo; tap Undo just as the 10 seconds end | Pass | Manually confirmed by Khaled on his iPhone. No per-check detail was given. No screenshot |
 | P7-10 | Airplane mode: Search error then "Try again" works after reconnecting (P6-10 rest); unsaved artwork error; Save fails with a plain message | Pass | Manually confirmed by Khaled on his iPhone. No per-check detail was given. No screenshot |
@@ -145,3 +145,7 @@ Automated checks for Phase 7 (computer only), run after the Phase 7 device test:
 **Expo dependency alignment:** the six packages were aligned in a separate commit, 3d77d3e (`chore: align Expo packages with SDK 58 expected versions`), before the Phase 7 changes were restored. The Phase 7 device round (P7-12 and the others) was run on that aligned set.
 
 **Evidence folder check (2026-12-09):** the files in `Desktop\PocketGallery_Evidence` are 01 to 17. Some real names differ slightly from the names used in these documents: `16-high-contrast.jpeg.jpg` and `17-data-saver.png.png` (double extensions), and several `.jpg` files are referred to as `.jpeg` in older text. The numbers are correct. The full list is in docs/EVIDENCE_INDEX.md.
+
+## Phase 8: formal testing
+
+**Not started.** The plan is docs/PHASE8_TEST_PLAN.md and the step-by-step device checklist is docs/DEVICE_TEST_CHECKLIST.md. Baseline: tag `before-test` (commit 3b0c8b2). The tests T1a, T1b, T2, T3, T4, T5, A1 to A14, TT1, TT2, TT3 and X1 are all **Not tested**. The result table (with actual result, issues, fixes and retest) will be written from Khaled's reported results. Screenshots from number 20.

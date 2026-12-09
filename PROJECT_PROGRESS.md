@@ -9,7 +9,7 @@
 | 5. Database and offline favourites | Complete. Tested on iPhone and approved. Committed and pushed (7b3f7d0, f3cdce4) |
 | 6. Settings and continuity | Complete. Tested on iPhone and approved. Committed and pushed (56f2bf8) |
 | 7. Accessibility and reliability | Complete except one device check: VoiceOver on Settings (P7-4) is not confirmed. Package alignment 3d77d3e (separate commit) |
-| 8. Formal testing | Plan written (docs/PHASE8_TEST_PLAN.md), not started. No before-test tag yet |
+| 8. Formal testing | Prepared, not run. Plan docs/PHASE8_TEST_PLAN.md, device checklist docs/DEVICE_TEST_CHECKLIST.md. Tag `before-test` on 3b0c8b2 (pushed). Branch `experiment/infinite-scroll` for D4 and slow-request tests (never merged). Waiting for Khaled's results |
 | 9. Final documentation | Not started |
 
 Estimated completion: about 75 percent. Left: formal testing and the D4 comparison (Phase 8), README, final documentation, report, tags (Phase 9), and Khaled's own personas, scenarios and reflection.
@@ -68,6 +68,10 @@ Phase 5 was committed as 7b3f7d0 ("feat: add persistent offline favourites with 
 ## Phase 7: accessibility and reliability (tested on iPhone, one check not confirmed)
 
 Review document: docs/PHASE7_REVIEW.md (C1 to C8, personas, accessibility, reliability, all 16 records, package proposal). Fixes: Undo race (removal is "committing" once finished), VoiceOver announcements for save and Load picture, white edge for the Close button on the dark Comfort View. D1 written, D8 to D10 and D13 rewritten with the state table and state diagram. New automated checks: architecture and decision-record tests. Khaled tested on his iPhone: 11 of 12 checks passed (manually confirmed, no screenshots; planned screenshots 18 and 19 do not exist). **P7-4 (VoiceOver on Settings and Load picture) is not confirmed and stays open.** The six Expo package mismatches were aligned and committed alone (3d77d3e, a separate commit); expo-doctor is now 20 of 20. See docs/TEST_RESULTS.md (P7-1 to P7-12).
+
+## Phase 8: formal testing (prepared, waiting for the device round)
+
+Done: tag `before-test` on commit 3b0c8b2 (clean tree, all checks passed, pushed); branch `experiment/infinite-scroll` with the infinite-scroll mode and a slow-request aid (pushed, not merged); plan and criteria locked (D4 decision rule written before any measurement); consolidated device checklist; evidence index with a privacy check of screenshots 01 to 19 and redacted repo-ready copies (not yet in the repository). Screenshots 18 and 19 exist but do not match their file names, so they are not linked. No formal test has been run and nothing is marked passed. Network Link Conditioner is probably not available without a Mac; the alternative is documented with its limits.
 
 ## Tests
 
