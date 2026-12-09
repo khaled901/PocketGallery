@@ -13,6 +13,13 @@ const BASE = "https://openaccess-api.clevelandart.org/api/artworks/";
 export const PAGE_SIZE = 20; // decision D4
 export const REQUEST_TIMEOUT_MS = 15000;
 
+// TEMPORARY test aids, only on the branch experiment/infinite-scroll (never merged into main).
+// EXPO_PUBLIC_SLOW_MS=5000 waits 5 seconds before every museum request is sent. This makes the
+// app's own handling of slow answers, cancelling and the 15 second timeout visible. It does NOT
+// simulate a slow connection: no bandwidth limit, no packet loss, and the pictures and the
+// Expo bundle are not delayed. With no value set, nothing changes.
+const SLOW_MS = Number(process.env.EXPO_PUBLIC_SLOW_MS ?? 0) || 0;
+
 // What went wrong, in a form the app can turn into a plain message.
 // "cancelled" means we stopped the request on purpose, so nothing is shown.
 export class MuseumApiError extends Error {
@@ -136,6 +143,15 @@ async function getJson(
   }, timeoutMs);
 
   try {
+    if (SLOW_MS > 0) {
+      await new Promise<void>((resolve) => {
+        const wait = setTimeout(resolve, SLOW_MS);
+        controller.signal.addEventListener("abort", () => {
+          clearTimeout(wait);
+          resolve(); // the fetch below then fails at once, and the normal abort handling runs
+        });
+      });
+    }
     const response = await fetch(url, { signal: controller.signal });
     if (response.status === 404) throw new MuseumApiError("notFound");
     if (!response.ok) throw new MuseumApiError("server");
@@ -162,6 +178,7 @@ export async function searchArtworks(
   limit: number = PAGE_SIZE,
   options: RequestOptions = {}
 ) {
+  console.log("[D4] request skip=" + skip + " limit=" + limit + " t=" + Date.now());
   const url =
     BASE +
     "?q=" +

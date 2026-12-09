@@ -18,6 +18,11 @@ import { useColors } from "../theme/useColors";
 import type { Artwork } from "../types/artwork";
 import { countLabel, errorMessage, normalizeQuery } from "../utils/text";
 
+// TEMPORARY, only on the branch experiment/infinite-scroll (never merged into main).
+// Test aid for the D4 comparison. EXPO_PUBLIC_D4_MODE=infinite loads the next page by itself
+// when the user scrolls near the end. Without it, the normal "Load more" button is used.
+const INFINITE = process.env.EXPO_PUBLIC_D4_MODE === "infinite";
+
 type Props = {
   onOpenArtwork: (artwork: Artwork) => void; // the route file decides where this goes
 };
@@ -75,6 +80,7 @@ export default function SearchScreen({ onOpenArtwork }: Props) {
       <Text style={styles.title} accessibilityRole="header">
         Pocket Gallery
       </Text>
+      <Text style={styles.shown}>{INFINITE ? "D4 test version: infinite scrolling" : "D4 test version: Load more button"}</Text>
 
       <TextInput
         ref={inputRef}
@@ -147,11 +153,20 @@ export default function SearchScreen({ onOpenArtwork }: Props) {
               retryLabel="Try loading more again"
             />
           ) : canLoadMore ? (
-            <AccessibleButton
-              label={state.loadingMore ? "Loading more artworks..." : "Load more artworks"}
-              onPress={loadMore}
-              busy={state.loadingMore}
-            />
+            INFINITE ? (
+              <Text style={styles.shown} accessibilityLiveRegion="polite">
+                {state.loadingMore ? "Loading more artworks..." : "Scroll down for more artworks."}
+              </Text>
+            ) : (
+              <AccessibleButton
+                label={state.loadingMore ? "Loading more artworks..." : "Load more artworks"}
+                onPress={() => {
+                  console.log("[D4] load more button pressed t=" + Date.now());
+                  loadMore();
+                }}
+                busy={state.loadingMore}
+              />
+            )
           ) : (
             <Text style={styles.shown}>That is every artwork for this search.</Text>
           )}
@@ -189,6 +204,15 @@ export default function SearchScreen({ onOpenArtwork }: Props) {
         }}
         ListHeaderComponent={header}
         ListFooterComponent={footer}
+        onEndReached={
+          INFINITE
+            ? () => {
+                console.log("[D4] onEndReached t=" + Date.now());
+                if (canLoadMore) loadMore();
+              }
+            : undefined
+        }
+        onEndReachedThreshold={0.5}
         contentContainerStyle={styles.content}
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"
