@@ -10,7 +10,7 @@ export default function ArtworkRoute() {
   return (
     <ArtworkDetailScreen
       id={Number(id)}
-      onBack={() => (router.canGoBack() ? router.back() : router.replace("/(tabs)/index"))}
+      onBack={() => (router.canGoBack() ? router.back() : router.replace("/(tabs)"))}
       onViewFullScreen={(artwork) =>
         router.push({
           pathname: "/comfort-view",
