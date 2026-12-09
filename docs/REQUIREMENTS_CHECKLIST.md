@@ -1,6 +1,6 @@
 # Requirements checklist
 
-Source: the assignment slides (`Graded_UI_Exercise.pptx`, kept outside this repository). Status values: Not started, In progress, Complete, Not tested. Evidence stays empty until it exists. Nothing below has been implemented or tested yet.
+Source: the assignment slides (`Graded_UI_Exercise.pptx`, kept outside this repository). Status values: Not started, In progress, Complete, Not tested. Evidence stays empty until it exists. 
 
 ## Programming requirements (slide 10, "Every app must do this")
 
@@ -8,7 +8,7 @@ Source: the assignment slides (`Graded_UI_Exercise.pptx`, kept outside this repo
 |---|---|---|---|---|
 | C1 | Search with picture, title, artist; load more | api/museum.ts, hooks/useArtworkSearch.ts, screens/SearchScreen.tsx | Initial demo shown on iPhone by Khaled. Search screen tested on iPhone: results, titles, artists, 84 total, Load more (manually confirmed); search results screenshot. See docs/TEST_RESULTS.md | Implemented. iPhone checks passed. VoiceOver not tested |
 | C2 | Detail: big picture, all facts, missing facts hidden | screens/ArtworkDetailScreen.tsx, hooks/useArtworkDetail.ts, utils/text.ts | Tested on iPhone: detail opens from a card, portrait and landscape pictures keep their shape, missing facts hidden, Back works (manually confirmed; screenshots 08, 09, 11). VoiceOver not tested. See docs/TEST_RESULTS.md | Implemented. iPhone checks passed |
-| C3 | Save/remove in SQLite with Drizzle; survives restart; opens offline | db/, services/offlineImages.ts, hooks/useSavedArtworks.ts | | Not started |
+| C3 | Save/remove in SQLite with Drizzle; survives restart; opens offline | db/, services/savedArtworksService.ts, services/imageStore.ts, context/SavedArtworksProvider.tsx, screens/SavedScreen.tsx | Screenshots 12 (saved list), 13 (offline artwork), 14 (Undo bar on detail). Manually confirmed: survives force-close, offline open, remove/Undo, save without internet. VoiceOver not tested (Phase 7). Automated tests pass | Complete (VoiceOver pending) |
 | C4 | Loading, empty, error, success for everything; no raw errors; no crashes | components/LoadingState, EmptyState, ErrorState | Search states: empty, validation and network error screenshots; retry after reconnecting and success confirmed manually. Detail and saved states not built yet | Partly implemented (search only). Search states passed on iPhone |
 | C5 | High Contrast and Data Saver: control, state, style; saved in DB | hooks/useSettings.ts, theme/, db/ | | Not started |
 | C6 | Folders: screens, components, hooks, api, db; no fetch or SQL in screens | whole src/ | | Not started |

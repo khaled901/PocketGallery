@@ -31,3 +31,10 @@ export type ArtworkDetail = Artwork & {
 
 // The detail screen has one more reason for failure: the artwork does not exist.
 export type DetailErrorKind = SearchErrorKind | "notFound";
+
+// A work saved on the phone. It has everything the detail screen needs, so it can open
+// without a network. imageFile is the name of the stored picture file (not a full path).
+export type SavedArtwork = ArtworkDetail & {
+  imageFile: string | null;
+  savedAt: number; // milliseconds since 1970
+};

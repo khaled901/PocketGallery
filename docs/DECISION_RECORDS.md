@@ -2,20 +2,22 @@
 
 Course terms follow docs/COURSE_REFERENCE.md (UX1 to UX5 from Lecture 3, the seven design principles from Lecture 2, ISO 25010 terms from Lecture 1). Each record has the seven required fields. Evidence is split into three kinds: **screenshot** (captured by Khaled on his iPhone, stored outside the repository for now), **manually confirmed** (Khaled reported the result, no screenshot) and **automated** (a script on the computer, not a phone). Details are in docs/TEST_RESULTS.md. Where a field says Pending, no evidence exists.
 
-Written so far (Phases 3 and 4, Search, detail and Comfort View): D2, D3, D4, D5, D9, E1, and the parts of D1, D8, D10 and D13 that these screens cover. The other records will be written when their features are built.
+Written so far (Phases 3 to 5): D2, D3, D4, D5, D6, D9, D12, E1, and the parts of D1, D8, D10 and D13 that the built screens cover. The other records will be written when their features are built.
 
 | Record | Status |
 |---|---|
-| D1 Navigation | Not written. Phase 4 uses a stack (Search, detail, Comfort View) with text Back and Close buttons. The bottom tabs are built later |
+| D1 Navigation | Partly written (Phase 5): bottom tabs Search and Saved (labels are words), detail and Comfort View on a stack above the tabs. Settings tab comes in Phase 6. Evidence pending |
 | D2 Search timing | Written, evidence pending |
 | D3 Results layout | Written, evidence pending |
 | D4 Page size and loading more (comparison decision) | Written, comparison not yet measured |
 | D5 Detail hierarchy and missing data | Written, evidence pending |
-| D6, D7 | Not written |
+| D6 Save, remove, Undo | Written, tested on iPhone (VoiceOver deferred, crash recovery not tested) |
+| D7 | Not written |
 | D8 Feedback | Started (Search screen only) |
 | D9 Errors | Written for search, evidence pending |
 | D10 Accessibility | Started (Search screen only) |
-| D11, D12 | Not written |
+| D11 | Not written |
+| D12 Data storage | Written, tested on iPhone |
 | D13 Architecture | Started |
 | E1 Comfort View | Written, evidence pending |
 | E2, E3 | Not written |
@@ -128,7 +130,7 @@ Khaled chose D4 as the decision to compare. No measurements exist yet and none m
 | Code | `src/screens/ArtworkDetailScreen.tsx`, `src/utils/text.ts` (`buildFacts`), `src/api/museum.ts` (`getArtwork`, `toArtworkDetail`, `clean`, `plainText`), `src/hooks/useArtworkDetail.ts`, `src/types/artwork.ts` (`ArtworkDetail`). |
 | Evidence | Screenshots (iPhone): `08-detail-portrait.jpeg`, `09-detail-landscape.jpeg`, `11-detail-artwork-facts.jpeg`. Manually confirmed (no screenshot): artwork with missing facts shows no empty rows, a very long title works (P4-1 to P4-3, P4-10). Khaled approved the design. Automated (`npm test`): missing facts become null and are left out, culture is joined, simple HTML is reduced to plain text, a missing artwork gives "not found". Live: artwork 152829 loads with its artist, web-size picture and date 1788. |
 
-The sketch also showed a fixed "Save to favourites" bar. It is not built yet because saving belongs to Phase 5, so the detail screen has no fixed bottom bar at the moment.
+The fixed Save bar from the sketch was added in Phase 5 (see D6).
 
 ## E1: Comfort View (Raili)
 
@@ -141,3 +143,55 @@ The sketch also showed a fixed "Save to favourites" bar. It is not built yet bec
 | Cost | The web-size picture may look soft when stretched to a large screen. There is no zoom. A dark screen differs from the light palette of the rest of the app. The Close button uses some picture height, more at the largest font size. |
 | Code | `src/screens/ComfortViewScreen.tsx`, `src/app/comfort-view.tsx` (route), `src/components/ArtworkImage.tsx` (`dark`, `height="100%"`), `src/screens/ArtworkDetailScreen.tsx` ("View full screen"). |
 | Evidence | Screenshot (iPhone): `10-comfort-view.png`. Manually confirmed: View full screen opens Comfort View, Close returns, and the detail screen and Comfort View work at the largest system font size (P4-5, P4-6; no screenshot recorded for the large font). Khaled approved the design. Formal task TT1 (taps, time and aspect ratio check on a screenshot) has not been run. |
+
+## D6: Save, remove and Undo
+
+| Field | Content |
+|---|---|
+| Need | Raili wants to keep works and find them again. Mikko may lose the connection at any moment. A removal by mistake (a large thumb, a screen reader user) must be cheap to take back. Requirement C3. |
+| Options | A) Confirm dialog before every removal ("Are you sure?"). B) Remove at once, with an Undo bar. C) Remove at once, no way back. |
+| Choice | Option B (UX5: Undo is better than a confirmation). The Undo bar is the same on the Saved screen and on the detail screen, and stays 10 seconds. If a screen reader is on, it does not disappear by itself: the user taps Undo or Dismiss. It is announced when it appears. Remove only **hides** the work. The row and the picture are deleted when the 10 seconds end, the user leaves the screen, the app goes to the background, or another work is removed (then the first removal is finished at once and only the latest can be undone). Undo just shows the hidden work again, so nothing has to be restored. Closing the app normally, or force-closing it, sends it to the background first, so the removal is finished at that moment and the work does not come back (revised after test P5-7, accepted by Khaled; the earlier design said the work would come back). Only an unexpected crash or power loss while the work is hidden would leave the row in the database, so it would return; this was not tested. If the database delete fails, the work is shown again with an error message. Saving: the picture is downloaded to a temp file first, then renamed, then the row is inserted. A failed download or insert leaves no row and no file. A second tap while saving does nothing, and saving a work twice never touches the existing picture. The Save bar is fixed at the bottom of the detail screen, but when it (with the Undo bar) would fill more than a third of the screen (largest fonts) it scrolls with the content. |
+| Why | UX5 and UX3 (every action gets feedback: "Saving...", "Saved on this phone", the Undo bar). ISO 25010 **Interaction Capability: user error protection**, and **Reliability: fault tolerance and recoverability** (a failed save or delete never leaves a half-saved work). Fixed bar: a thumb reaches the bottom easily (Mikko); the adaptive rule protects Raili's large text. |
+| Cost | The Undo bar takes space and covers part of the bottom of the screen for 10 seconds. A removal is not final for 10 seconds, but leaving the app finishes it at once, so Undo is not possible after a force-close. A screen reader user must dismiss the bar (one more action). Only one removal can be undone. |
+| Code | `src/hooks/savedReducer.ts` (hidden/pending state), `src/context/SavedArtworksProvider.tsx` (timer, screen reader rule, background), `src/components/FeedbackBar.tsx`, `src/components/SaveBar.tsx`, `src/services/savedArtworksService.ts` (save and remove order), `src/utils/mutex.ts`, `src/utils/bottomBar.ts`. |
+| Evidence | Screenshot: `14-remove-undo.jpeg` (Undo bar on the detail screen). Manually confirmed on iPhone (no screenshot): remove and Undo on Saved, removal after 10 seconds, two quick removals, remove and Undo from detail, double tap on Save, largest font size. Test P5-7 (force-close during the Undo time) did not give the original expectation; the behaviour is accepted and the design above is revised. Crash recovery is **not tested**. VoiceOver is **not tested** (deferred to Phase 7). Automated (computer only): reducer, service and mutex tests. See P5-* in docs/TEST_RESULTS.md. |
+
+## D12: Data storage (offline saved artworks)
+
+| Field | Content |
+|---|---|
+| Need | A saved work must open with no network (C3). Mikko has a bad network, Raili wants her works back every time. Saved data must survive an app restart. |
+| Options | A) Store only the artwork id and fetch it again when opened. B) Store all detail fields in SQLite and the picture as a file on the phone. C) Store the picture inside the database as a blob. |
+| Choice | Option B, with SQLite (expo-sqlite) and Drizzle ORM. One table, `saved_artworks`; the primary key is the museum's artwork id, so the same work cannot be saved twice. Only the picture's **file name** is stored (not the full path, because the app folder path can change). Pictures are files in the app's document folder (`saved-images`), written with the modern Expo FileSystem API. A saved work opens from its local copy and sends **no network request**. Migrations: numbered steps, the number kept in `PRAGMA user_version`, each step in one transaction. A step may only add things and never deletes user data. A database from a newer app version is not changed. After the database is open, files in the picture folder without a row (and temp files) are deleted. This runs in the same mutex as saving, so it cannot delete a download in progress. In CAP terms the app chooses availability on the phone: the saved copy may be older than the museum's current data, and is not updated. |
+| Why | Reliability (availability: saved works open offline; recoverability: leftovers are cleaned). Functional Suitability (correctness: the stored facts are exactly what the museum sent). Performance Efficiency (no request for a saved work). Maintainability: schema and SQL are checked against each other by a test. |
+| Cost | Saving uses data (one picture, about 100 to 300 KB) and phone storage. A saved copy never updates. A crash between the database delete and the file delete can leave a file until the next start. Table changes in future versions need a new numbered migration. |
+| Code | `src/db/schema.ts`, `src/db/migrations.ts`, `src/db/database.ts`, `src/db/mappers.ts`, `src/db/repositories/savedArtworks.ts`, `src/services/imageStore.ts`, `src/services/savedArtworksService.ts`, `src/services/appServices.ts`. |
+| Evidence | Screenshots: `12-saved-artworks.png` (saved list), `13-offline-artwork.jpeg` (a saved work opened in airplane mode). Manually confirmed on iPhone (no screenshot): the work survives force-closing the app, saving without internet gives a plain message and saves nothing. Automated (computer only, `npm test`): migrations on a real SQLite database, schema.ts and the SQL match, duplicate id rejected. |
+
+### ER diagram
+
+There is one table, so there are no relations yet. Settings (Phase 6) will add a second, separate table.
+
+```mermaid
+erDiagram
+    SAVED_ARTWORKS {
+        integer id PK "museum artwork id"
+        text title "required"
+        text creator
+        text date
+        text type
+        text technique
+        text culture
+        text department
+        text measurements
+        text location
+        text credit_line
+        text caption
+        text description
+        text museum_url
+        text remote_image_url
+        text image_file "file name in saved-images, not a path"
+        real aspect_ratio
+        integer saved_at "required, milliseconds"
+    }
+```

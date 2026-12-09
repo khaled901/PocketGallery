@@ -13,6 +13,7 @@ type Props = {
   disabled?: boolean;
   busy?: boolean; // shows a spinner and ignores taps, for example while loading
   accessibilityHint?: string;
+  accessibilityLabel?: string; // when a screen reader needs more than the visible word
 };
 
 export function AccessibleButton({
@@ -22,6 +23,7 @@ export function AccessibleButton({
   disabled = false,
   busy = false,
   accessibilityHint,
+  accessibilityLabel,
 }: Props) {
   const primary = variant === "primary";
   const inactive = disabled || busy;
@@ -31,7 +33,7 @@ export function AccessibleButton({
     <Pressable
       onPress={inactive ? undefined : onPress}
       accessibilityRole="button"
-      accessibilityLabel={label}
+      accessibilityLabel={accessibilityLabel ?? label}
       accessibilityHint={accessibilityHint}
       accessibilityState={{ disabled: inactive, busy }}
       style={({ pressed }) => [

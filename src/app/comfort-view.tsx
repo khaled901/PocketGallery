@@ -10,7 +10,7 @@ export default function ComfortViewRoute() {
       imageUrl={imageUrl ? imageUrl : null}
       title={title || "Artwork"}
       creator={creator ? creator : null}
-      onClose={() => (router.canGoBack() ? router.back() : router.replace("/"))}
+      onClose={() => (router.canGoBack() ? router.back() : router.replace("/(tabs)/index"))}
     />
   );
 }

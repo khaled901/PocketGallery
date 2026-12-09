@@ -55,6 +55,10 @@ Built: navigation from a search card to the detail screen, loading one artwork b
 
 Automated (computer only): 37 deterministic tests and 5 live API checks pass, TypeScript, ESLint and an iOS bundle export are clean.
 
+## Phase 5: saved artworks and offline: tested on iPhone and approved
+
+Implemented: SQLite and Drizzle, numbered migrations, local picture files, Saved tab, Save bar, Undo bar (10 seconds, no auto-dismiss with a screen reader), one mutex for save/remove/cleanup, cleanup after database start, saved works open without a network request. Automated checks pass (67 tests, TypeScript, ESLint, iOS export). Khaled tested 12 of 13 checks on his iPhone (screenshots 12 to 14, the rest manually confirmed). VoiceOver is deferred to Phase 7. Force-closing during the Undo time finishes the removal (accepted, design revised); crash recovery is not tested. Decision records D6 and D12 (with ER diagram) written. See docs/TEST_RESULTS.md (P5-1 to P5-13).
+
 ## Tests
 
 All tests are planned. None has been run. See docs/USER_ANALYSIS.md (TT1 to TT3, X1) and the planned break-it tests in the master prompt (T1 to T5).
@@ -63,6 +67,7 @@ All tests are planned. None has been run. See docs/USER_ANALYSIS.md (TT1 to TT3,
 
 - Savonia report template (Khaled will provide).
 - Khaled to rewrite personas and scenarios in his own words.
-- Database migration approach: proposal only, decide before Phase 5.
+- Database migration approach: decided (numbered steps with PRAGMA user_version), built in Phase 5.
+- expo-doctor: 19 of 20. Older package versions differ from the SDK (not from Phase 5). Decide whether to run npx expo install --check.
 - D4 comparison (Load more versus endless scrolling): measure under comparable conditions later. No results yet.
 - npm audit: 3 moderate findings, not yet reviewed (Phase 7).

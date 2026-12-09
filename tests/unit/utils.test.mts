@@ -60,3 +60,10 @@ test("the not-found message is plain language", () => {
   const { title, hint } = errorMessage("notFound");
   assert.doesNotMatch(title + " " + hint, /error|404|status|http/i);
 });
+
+test("a bottom bar scrolls with the content only when it fills over a third of the screen", async () => {
+  const { shouldScrollWithContent } = await import("../../src/utils/bottomBar.ts");
+  assert.equal(shouldScrollWithContent(200, 800), false);
+  assert.equal(shouldScrollWithContent(300, 800), true);
+  assert.equal(shouldScrollWithContent(100, 0), false);
+});

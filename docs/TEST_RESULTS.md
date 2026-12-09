@@ -68,3 +68,29 @@ Observation: the Back button scrolls with the page, because the detail screen is
 Automated checks for Phase 4 (computer only): `npm test` 37 passed, `npm run test:live` 5 passed, TypeScript and ESLint clean, iOS bundle export succeeds.
 
 Design approval: Khaled approved the detail screen and Comfort View design after testing.
+
+## Phase 5: saved artworks (database and offline), planned iPhone checks
+
+Tested by Khaled on his iPhone (Expo Go). He reported 12 of the 13 checks as done and VoiceOver (P5-12) as deferred to Phase 7. Screenshots 12 to 14 exist; every other result is manually confirmed without a screenshot. Khaled approved Phase 5 after testing.
+
+| ID | Check | Result | Evidence |
+|---|---|---|---|
+| P5-1 | Open an artwork, tap "Save to my gallery": "Saved on this phone" appears. The Saved tab lists it with its picture | Pass | Screenshot `12-saved-artworks.png` (Saved tab with the work) |
+| P5-2 | Force-close Expo Go and reopen the project: the work is still in Saved | Pass | Manually confirmed. No screenshot |
+| P5-3 | Airplane mode: open Saved, open the work: facts and picture show, no loading or error | Pass | Screenshot `13-offline-artwork.jpeg` |
+| P5-4 | Tap Remove on Saved: the work disappears, the Undo bar shows, Undo brings it back in the same place | Pass | Manually confirmed on the Saved screen. No screenshot of the Saved screen. Screenshot `14-remove-undo.jpeg` shows the Undo bar on the **detail** screen, not on Saved |
+| P5-5 | Remove, wait 10 seconds: the bar goes away and the work stays removed after a restart | Pass | Manually confirmed. No screenshot |
+| P5-6 | Remove two works quickly: only the second can be undone, the first is gone | Pass | Manually confirmed. No screenshot |
+| P5-7 | Force-close during the 10 seconds: the work is back at the next start | Expected result not met (behaviour accepted, see note) | Manually reported. No screenshot |
+| P5-8 | Remove from the detail screen: same Undo bar and behaviour as on Saved | Pass | Screenshot `14-remove-undo.jpeg` (Undo bar on the detail screen) |
+| P5-9 | Tap Save twice quickly: one saved work only | Pass | Manually confirmed. No screenshot |
+| P5-10 | Save in airplane mode: plain message, nothing saved, saving works after reconnecting | Pass | Manually confirmed. No screenshot |
+| P5-11 | Largest system font: Save bar and Undo bar do not hide content (bar scrolls with the page when it is too big) | Pass | Manually confirmed. No screenshot (screenshot 15 was planned, not taken) |
+| P5-12 | VoiceOver: Save, Remove, Undo announced, Undo bar stays until Undo or Dismiss | Not tested (deferred to Phase 7) | None |
+| P5-13 | Empty Saved tab shows an explanation | Pass | Manually confirmed. No screenshot |
+
+**P5-7 note (honest record).** Expected result when the test was written: force-closing the app within the 10 seconds brings the work back at the next start. Actual result: Khaled removed a work, force-closed the app within 10 seconds, and after reopening the work was permanently removed. Reason: the app finishes a pending removal as soon as it leaves the foreground (the design rule "the app goes to the background finishes the removal", and the same rule the code follows). A force-close from the app switcher first sends the app to the background, so the removal was finished before the app was closed. The original expectation of the test was wrong for this case, not the code. Khaled accepted the behaviour, so the design is revised: a normal close (leaving the app, force-closing it from the switcher) finishes the removal. A real crash or power loss while the work is hidden (before the background step) would leave the row in the database, so it would reappear, but this **has not been tested** and crash recovery is not claimed to work.
+
+Automated checks for Phase 5 (computer only): `npm test` 67 passed (migrations, schema/SQL match, reducer, mutex, save/remove/cleanup rules), TypeScript and ESLint clean, iOS bundle export succeeds. These do not prove anything about the phone: real SQLite on the phone, real file downloads and the tab layout are only checked by the iPhone test.
+
+Dependency checks: `npx expo-doctor` 19 of 20 passed. The failing check is older version drift of expo, expo-router, react-native, react-native-screens, @expo/ui and expo-status-bar, not caused by the three new packages. Not upgraded without approval. `npm audit` shows 5 moderate findings (minimatch/uuid in Expo and ngrok tooling), none from the new packages.

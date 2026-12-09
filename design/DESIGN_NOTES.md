@@ -44,10 +44,10 @@ Approved by Khaled. The bar appears after a work is removed from the Saved list.
 2. When the 10 seconds end, or the user leaves the screen or the app goes to the background, the removal is finished: the database row is deleted first, then the image file.
 3. If the user removes a second work while the first bar is still showing, the first removal is finished immediately and the bar now offers Undo for the second one. Only the latest removal can be undone.
 4. Undo simply shows the hidden work again. Nothing was deleted, so nothing has to be restored.
-5. If the app is closed or crashes during the 10 seconds, the row is still in the database, so the work is back in the list next time. No data is lost.
+5. Revised after test P5-7: leaving the app (including a force-close) finishes the removal, so the work does not come back. Only an unexpected crash would leave the row, and that case is untested.
 6. If deleting the image file fails after the row is gone, the file is an orphan. On app start, files in the image folder that have no database row are deleted.
 
-Status: designed, not built and not tested. Planned tests: rapid removal of two works, force-closing during the Undo time, VoiceOver, largest font size.
+Status: built and tested on iPhone (phase 5), except VoiceOver (Phase 7) and crash recovery (not tested).
 
 ## Visual theme (D7)
 

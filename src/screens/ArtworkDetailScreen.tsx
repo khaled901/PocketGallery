@@ -5,6 +5,10 @@
 // The page scrolls as one piece, so nothing is hidden behind a fixed bar at large font sizes.
 
 import { useState } from "react";
+import { FeedbackBar } from "../components/FeedbackBar";
+import { SaveBar } from "../components/SaveBar";
+import { useSavedArtworks } from "../context/SavedArtworksProvider";
+import { shouldScrollWithContent } from "../utils/bottomBar";
 import { Linking, ScrollView, StyleSheet, Text, useWindowDimensions, View } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { AccessibleButton } from "../components/AccessibleButton";
@@ -23,7 +27,11 @@ type Props = {
 };
 
 export default function ArtworkDetailScreen({ id, onBack, onViewFullScreen }: Props) {
-  const { state, retry } = useArtworkDetail(id);
+  const saved = useSavedArtworks();
+  // A saved artwork opens from its local copy (no request). Taken once, when the screen opens.
+  const [savedCopy] = useState(() => saved.getSaved(id));
+  const { state, retry } = useArtworkDetail(id, savedCopy);
+  const [barHeight, setBarHeight] = useState(0);
   const { width, height: windowHeight } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const [linkFailed, setLinkFailed] = useState(false);
@@ -43,6 +51,11 @@ export default function ArtworkDetailScreen({ id, onBack, onViewFullScreen }: Pr
     if (!artwork.aspectRatio) return 240;
     const naturalHeight = (width - 2 * spacing.lg) / artwork.aspectRatio;
     return Math.min(naturalHeight, windowHeight * 0.6);
+  }
+
+  // A saved copy shows its own file on the phone. Otherwise the museum's picture is used.
+  function pictureUri(artwork: ArtworkDetail): string | null {
+    return savedCopy ? saved.imageUri(savedCopy) : artwork.imageUrl;
   }
 
   function content() {
@@ -65,15 +78,15 @@ export default function ArtworkDetailScreen({ id, onBack, onViewFullScreen }: Pr
     return (
       <>
         <ArtworkImage
-          uri={artwork.imageUrl}
+          uri={pictureUri(artwork)}
           label={`Picture of the artwork: ${describeArtwork(artwork)}`}
           height={imageHeight(artwork)}
         />
-        {artwork.imageUrl ? (
+        {pictureUri(artwork) ? (
           <AccessibleButton
             label="View full screen"
             variant="secondary"
-            onPress={() => onViewFullScreen(artwork)}
+            onPress={() => onViewFullScreen({ ...artwork, imageUrl: pictureUri(artwork) })}
             accessibilityHint="Shows the picture as large as the screen allows"
           />
         ) : null}
@@ -133,17 +146,43 @@ export default function ArtworkDetailScreen({ id, onBack, onViewFullScreen }: Pr
     );
   }
 
+  // The bottom area: Undo / error message, and the Save bar. It stays fixed at the bottom,
+  // unless it would fill more than a third of the screen (largest fonts): then it scrolls.
+  const artworkForSave = state.status === "success" ? state.artwork : null;
+  const bottomArea = artworkForSave ? (
+    <View
+      style={styles.bottomArea}
+      onLayout={(event) => setBarHeight(event.nativeEvent.layout.height)}
+    >
+      <FeedbackBar />
+      <SaveBar
+        saved={saved.isSaved(id)}
+        saving={saved.saving}
+        onSave={() => saved.save(artworkForSave)}
+        onRemove={() => {
+          const item = saved.getSaved(id);
+          if (item) saved.requestRemove(item);
+        }}
+      />
+    </View>
+  ) : null;
+  const scrolls = shouldScrollWithContent(barHeight, windowHeight);
+
   return (
     <SafeAreaView style={styles.screen} edges={["top", "left", "right"]}>
       <ScrollView
-        contentContainerStyle={[styles.content, { paddingBottom: spacing.xl + insets.bottom }]}
+        contentContainerStyle={[styles.content, { paddingBottom: spacing.xl + (scrolls ? insets.bottom : 0) }]}
         keyboardShouldPersistTaps="handled"
       >
         <View style={styles.backRow}>
           <AccessibleButton label="Back" variant="secondary" onPress={onBack} accessibilityHint="Returns to the previous screen" />
         </View>
         {content()}
+        {scrolls ? bottomArea : null}
       </ScrollView>
+      {scrolls ? null : (
+        <View style={[styles.fixedBar, { paddingBottom: spacing.md + insets.bottom }]}>{bottomArea}</View>
+      )}
     </SafeAreaView>
   );
 }
@@ -151,6 +190,14 @@ export default function ArtworkDetailScreen({ id, onBack, onViewFullScreen }: Pr
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
   content: { padding: spacing.lg, gap: spacing.md },
+  fixedBar: {
+    backgroundColor: colors.surface,
+    borderTopColor: colors.border,
+    borderTopWidth: 1,
+    paddingHorizontal: spacing.lg,
+    paddingTop: spacing.md,
+  },
+  bottomArea: { gap: spacing.md },
   backRow: { alignItems: "flex-start" },
   titleBlock: { gap: spacing.xs },
   title: { fontSize: typography.title - 4, fontWeight: "bold", color: colors.text },
