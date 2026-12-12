@@ -61,3 +61,10 @@ test("all 16 decision records exist and each has the seven fields", () => {
     }
   }
 });
+
+test("the Search button stays pressable while a search loads, so a new search can cancel the old one (A2a)", () => {
+  const screen = readFileSync("src/screens/SearchScreen.tsx", "utf8");
+  const button = screen.slice(screen.indexOf('label="Search"'));
+  const tag = button.slice(0, button.indexOf("/>"));
+  assert.ok(!/busy=|disabled=/.test(tag), "the Search button must not be busy or disabled while loading");
+});

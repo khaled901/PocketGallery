@@ -102,7 +102,7 @@ export default function SearchScreen({ onOpenArtwork }: Props) {
       <AccessibleButton
         label="Search"
         onPress={handleSearch}
-        busy={state.status === "loading"}
+        // Not "busy" while loading: a new search must be possible at once, and it cancels the old one (A2a).
         accessibilityHint="Searches the Cleveland Museum of Art collection"
       />
 

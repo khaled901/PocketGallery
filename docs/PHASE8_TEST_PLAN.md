@@ -113,3 +113,8 @@ Notes: the tasks are split two for Raili and one for Mikko because the assignmen
 - Whether Network Link Conditioner is available on the iPhone for A2.
 - Approval to build the temporary version B for D4.
 - Approval of the baseline (this plan and the Phase 7 commit) before the `before-test` tag.
+
+
+## Outcome of the D4 comparison (2026-12-12)
+
+The comparison was stopped after one run of each version because of the submission deadline. The locked rule was not applied. See D4 in docs/DECISION_RECORDS.md and Block 10 in docs/TEST_RESULTS.md.

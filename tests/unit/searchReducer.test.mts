@@ -84,3 +84,14 @@ test("an empty page stops the Load more button", () => {
 test("load more is ignored when there is no successful search", () => {
   assert.equal(searchReducer(initialSearchState, { type: "moreStarted", requestId: 1 }).loadingMore, false);
 });
+
+test("a newer search replaces a running one: the older answer is ignored and the newer one is shown (A2a)", () => {
+  let state = searchReducer(initialSearchState, { type: "searchStarted", requestId: 1, query: "cat" });
+  state = searchReducer(state, { type: "searchStarted", requestId: 2, query: "horse" });
+  state = searchReducer(state, { type: "searchSucceeded", requestId: 1, page: page([1, 2], 2) });
+  assert.equal(state.status, "loading");
+  assert.equal(state.query, "horse");
+  state = searchReducer(state, { type: "searchSucceeded", requestId: 2, page: page([7], 1) });
+  assert.equal(state.status, "success");
+  assert.equal(state.query, "horse");
+});

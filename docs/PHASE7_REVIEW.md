@@ -112,7 +112,7 @@ The original proposal follows.
 
 ## 9. Result of the Phase 7 device round and what is still open
 
-Manually confirmed by Khaled on his iPhone after the package alignment (no screenshots; planned screenshots 18 and 19 do not exist in the evidence folder): P7-1, P7-2, P7-3, P7-5 (VoiceOver on Search, detail, Saved with Undo, Comfort View), P7-6 (largest font), P7-7 (largest font with High Contrast), P7-8 (High Contrast), P7-9 (rapid taps), P7-10 (airplane mode), P7-11 (last search), P7-12 (smoke test). **Not confirmed: P7-4 (VoiceOver on Settings and "Load picture").**
+Manually confirmed by Khaled on his iPhone after the package alignment (screenshots 18 and 19 support P7-6 and P7-7; the rest have none): P7-1, P7-2, P7-3, P7-5 (VoiceOver on Search, detail, Saved with Undo, Comfort View), P7-6 (largest font), P7-7 (largest font with High Contrast), P7-8 (High Contrast), P7-9 (rapid taps), P7-10 (airplane mode), P7-11 (last search), P7-12 (smoke test). **Not confirmed: P7-4 (VoiceOver on Settings and "Load picture").**
 
 ### Assignment requirements that are still incomplete
 

@@ -113,8 +113,8 @@ Tested by Khaled on his iPhone (Expo Go). He reported that all 12 checks of his 
 | P6-10 | Same, but with airplane mode on before reopening: the box holds "cat" and a plain message with "Try again" shows. After reconnecting, "Try again" works | Pass | Manually confirmed: the error handling (Phase 6) and "Try again" after reconnecting (P7-10, Phase 7). No screenshot |
 | P6-11 | Typing without pressing Search does not change the restored search | Pass (covered by P7-11) | Manually confirmed in the Phase 7 round. No screenshot |
 | P6-12 | An update from the Phase 5 build keeps saved artworks (the app was already installed with saved works) | Not tested | None |
-| P6-13 | Both settings at the largest system font | Not tested separately | The largest font was confirmed in P7-6 and P7-7 (with High Contrast), but a run with Data Saver on was not reported |
-| P6-14 | VoiceOver on the switches and "Load picture" | Not tested | Same as P7-4, not confirmed |
+| P6-13 | Both settings at the largest system font | **Closed 2026-12-12: Passed** (manually confirmed in Phase 8, Block 6, A14) | High Contrast at the largest font was confirmed in P7-7 (screenshot 19); Data Saver with Load picture at the largest font was confirmed in A14. No screenshot shows Data Saver at the largest font |
+| P6-14 | VoiceOver on the switches and "Load picture" | **Closed 2026-12-12: Passed** (manually confirmed in Phase 8, Block 7, A9) | Same check as P7-4. No screenshot, no recorded spoken phrases |
 | P6-15 | Added by Khaled's report: after turning Data Saver off, pictures load automatically again | Pass | Manually confirmed. No screenshot |
 
 Automated checks for Phase 6 (computer only): see PROJECT_PROGRESS.md for the latest counts. They cover: settings and last search stored and restored in a new service, damaged values, failed writes, migration 2 on a version 1 database keeping saved artworks, schema and SQL agreement for both tables, calculated contrast of both themes. They do not prove anything about the phone.
@@ -123,17 +123,17 @@ Automated checks for Phase 6 (computer only): see PROJECT_PROGRESS.md for the la
 
 ## Phase 7: accessibility and reliability, planned iPhone checks
 
-Tested by Khaled on his iPhone (Expo Go) after the package alignment (3d77d3e). He reported 11 of 12 checks as passed. P7-4 (VoiceOver on Settings and Load picture) is **not confirmed** and stays open. All passes are manually confirmed; there is **no screenshot for Phase 7**. Screenshots 18 and 19 now exist in the evidence folder. I viewed them: by background colour, 18 shows the High Contrast theme and 19 the standard theme, which is the reverse of their file names, and the font size cannot be seen in a screenshot. They are therefore **not linked** to P7-6 or P7-7 until Khaled says which test each belongs to (docs/EVIDENCE_INDEX.md). The next screenshot number for Phase 8 is 20. The review behind these checks is docs/PHASE7_REVIEW.md. VoiceOver is the only screen reader available (no TalkBack).
+Tested by Khaled on his iPhone (Expo Go) after the package alignment (3d77d3e). He reported 11 of 12 checks as passed. P7-4 (VoiceOver on Settings and Load picture) is **not confirmed** and stays open. All passes are manually confirmed; there is **no screenshot for Phase 7**. Screenshots 18 and 19 exist. Khaled confirmed that their original file names were reversed by mistake: **18** is the Saved screen (standard theme) for P7-6, and **19** is the Dog detail screen (High Contrast) for P7-7, both taken during his large-font testing. The originals were left as they are, and the repo-ready copies have the correct names (docs/EVIDENCE_INDEX.md). A screenshot cannot prove the system font size, so the large-font results stay **manually confirmed**; the screenshots only show the layout. The next screenshot number for Phase 8 is 20.
 
 | ID | Check | Result | Evidence |
 |---|---|---|---|
 | P7-1 | VoiceOver, Search: the search box and button are named, a result card reads "Title, by Artist, button", the result count is announced | Pass | Manually confirmed by Khaled on his iPhone. No per-check detail was given. No screenshot |
 | P7-2 | VoiceOver, detail: order is Back, picture, View full screen, title, facts, text, Save. Saving announces "Saved on this phone". Can Save be reached without too much effort? | Pass | Manually confirmed by Khaled on his iPhone. No per-check detail was given, so whether "Save is too hard to reach" was a problem is not recorded. No screenshot |
 | P7-3 | VoiceOver, Saved and Undo: "Remove <title> from saved" is read, the Undo message is announced, the bar stays until Undo or Dismiss | Pass | Manually confirmed by Khaled on his iPhone. No per-check detail was given. No screenshot |
-| P7-4 | VoiceOver, Settings and Data Saver: each switch says its name and on or off, the change is announced, "Load picture" names the artwork and announces "Loading the picture" | Not confirmed | Khaled did not confirm it. Stays open (see P6-14) |
+| P7-4 | VoiceOver, Settings and Data Saver: each switch says its name and on or off, the change is announced, "Load picture" names the artwork and announces "Loading the picture" | **Closed 2026-12-12: Passed** | Confirmed by Khaled in Phase 8, Block 7 (A9). Manually confirmed; no screenshot; the exact spoken phrases were not recorded |
 | P7-5 | VoiceOver, Comfort View: the picture is labelled and Close works | Pass | Manually confirmed by Khaled on his iPhone. No per-check detail was given. No screenshot |
-| P7-6 | Largest system font: the three tab labels are readable, not clipped (Search, Saved, Settings). The Save bar and Undo bar do not hide content | Pass | Manually confirmed by Khaled on his iPhone. No per-check detail was given. Screenshot 18 or 19 may belong here; not linked yet (see the note above) |
-| P7-7 | Largest font with High Contrast on the detail screen | Pass | Manually confirmed by Khaled on his iPhone. No per-check detail was given. Screenshot 18 or 19 may belong here; not linked yet (see the note above) |
+| P7-6 | Largest system font: the three tab labels are readable, not clipped (Search, Saved, Settings). The Save bar and Undo bar do not hide content | Pass | Manually confirmed by Khaled on his iPhone. No per-check detail was given. Manually confirmed, and supported by screenshot 18 (Saved tab, tab labels visible; original file name `19-largest-font-high-contrast.jpg`). The font setting itself is not visible in the screenshot |
+| P7-7 | Largest font with High Contrast on the detail screen | Pass | Manually confirmed by Khaled on his iPhone. No per-check detail was given. Manually confirmed, and supported by screenshot 19 (Dog detail with the Save bar in High Contrast; original file name `18-largest-font.jpg`). The font setting itself is not visible in the screenshot |
 | P7-8 | High Contrast: tab bar, Saved, Settings, detail and the Comfort View Close button (white edge) are all clear | Pass | Manually confirmed by Khaled on his iPhone. No per-check detail was given. No screenshot |
 | P7-9 | Rapid taps: Save then Remove then Undo quickly; two Search presses; Remove two works and Undo; tap Undo just as the 10 seconds end | Pass | Manually confirmed by Khaled on his iPhone. No per-check detail was given. No screenshot |
 | P7-10 | Airplane mode: Search error then "Try again" works after reconnecting (P6-10 rest); unsaved artwork error; Save fails with a plain message | Pass | Manually confirmed by Khaled on his iPhone. No per-check detail was given. No screenshot |
@@ -148,4 +148,102 @@ Automated checks for Phase 7 (computer only), run after the Phase 7 device test:
 
 ## Phase 8: formal testing
 
-**Not started.** The plan is docs/PHASE8_TEST_PLAN.md and the step-by-step device checklist is docs/DEVICE_TEST_CHECKLIST.md. Baseline: tag `before-test` (commit 3b0c8b2). The tests T1a, T1b, T2, T3, T4, T5, A1 to A14, TT1, TT2, TT3 and X1 are all **Not tested**. The result table (with actual result, issues, fixes and retest) will be written from Khaled's reported results. Screenshots from number 20.
+**In progress.** The plan is docs/PHASE8_TEST_PLAN.md and the step-by-step device checklist is docs/DEVICE_TEST_CHECKLIST.md. Baseline: tag `before-test` (commit 3b0c8b2). The device tests are run one block at a time and recorded only after Khaled reports them. Screenshots from number 20.
+
+**Test device (reported by Khaled):** iPhone, iOS 27.2.1; Expo Go SDK 58.0.0 (Expo Go app version not given). iOS only; no Android or TalkBack testing.
+
+### Block 1 (normal settings, online), reported by Khaled on 2026-12-12
+
+| ID | Result | Evidence | Notes |
+|---|---|---|---|
+| T2 | **Passed** (manually confirmed) | Screenshot 20 (`20-T2-empty-search.jpg`) | Khaled searched `jahs` instead of the planned `zzzqqxx`. The screenshot shows "No artworks found for "jahs"" with "Try a different word, or check the spelling." and the "Clear and search again" button. This is still an empty-result search, so the check is valid, but the search word differs from the plan. The follow-up search for `cat` is covered by his manual confirmation |
+| A13 | **Passed** (manually confirmed) | None | End of list for `sphinx` and `cat` (counts, end message, no duplicates), as reported by Khaled |
+| A11 | **Passed** (manually confirmed) | None | Missing artist ("Cat Coffin") on card and detail, as reported by Khaled |
+| T3 | **Passed** (manually confirmed) | Screenshot 21 (`21-T3-long-title.jpg`) | Detail of id 160829: the long title wraps over four lines, the facts below are readable and the Save bar does not cover content. Scroll, Back, reopen and full screen/Close are manually confirmed only |
+
+### Block 2 (rapid tapping), reported by Khaled on 2026-12-12
+
+| ID | Result | Evidence | Notes |
+|---|---|---|---|
+| T5 | **Passed** (manually confirmed) | Screenshot 28 (`28-T5-saved-after-rapid-taps.jpg`) | No crash, no duplicate saved work, no stuck saving state; Save, Remove and Undo worked; the Saved list and detail screens stayed consistent. **The rapid tapping behaviour itself is manually confirmed only.** The screenshot shows just the final Saved list: the Psalter leaf and Cat Coffin, each once (the list is scrolled, so the top is not visible) |
+
+### Block 3 (restart persistence), reported by Khaled on 2026-12-12
+
+| ID | Result | Evidence | Notes |
+|---|---|---|---|
+| T1b | **Passed** (manually confirmed) | Screenshot 22 (`22-T1b-saved-after-restart.jpg`) | After force-closing Expo Go and reopening the project, both saved works were still there with pictures, titles and artist information, without duplicates. **The restart procedure is manually confirmed only.** The screenshot shows the Saved list afterwards (Psalter leaf and Cat Coffin, each once, clock 8:25 against 8:20 in screenshot 28); it cannot show that the app was force-closed. It is scrolled to the same position as screenshot 28 |
+| A8 | **Passed** (manually confirmed) | Screenshot 22 (same) | Same restart as T1b |
+
+### Block 4 (settings persistence and last search), reported by Khaled on 2026-12-12
+
+| ID | Result | Evidence | Notes |
+|---|---|---|---|
+| A3 | **Passed** (manually confirmed) | None | High Contrast stayed On after force-closing and reopening Expo Go |
+| A4 | **Passed** (manually confirmed) | None | Data Saver stayed On after the same restart |
+| A7 | **Passed** (manually confirmed) | None | The last search "cat" was restored and the results appeared without pressing Search. The restart was done online; a restart offline is not a valid test in Expo Go (see docs/DEVICE_TEST_CHECKLIST.md) |
+
+
+### Block 5 (Data Saver, saving, airplane mode), reported by Khaled on 2026-12-12
+
+| ID | Result | Evidence | Notes |
+|---|---|---|---|
+| A5 | **Passed** (manually confirmed) | Screenshot 24 (partly) | No picture loaded by itself with Data Saver On while scrolling; the scrolling itself is manually confirmed |
+| A6 | **Passed** (manually confirmed) | Screenshot 24 (`24-A6-one-picture-loaded.png`, note: PNG, not JPG) | Only Cat Coffin loaded after tapping Load picture. The screenshot shows Cat Coffin with its picture and the next card with "Picture not loaded. Data Saver is on." Only two cards are visible, so "all others grey" is manually confirmed, not shown |
+| A12 | **Passed** (manually confirmed) | None | Outcome: saving **finished before** airplane mode was switched on, and the work was saved; no half picture, no crash. The other outcome (a plain message with nothing saved) was **not observed**, so the failed-save path stays untested by hand |
+| T1a | **Passed** (manually confirmed and screenshot) | Screenshot 23 (`23-T1a-saved-in-airplane-mode.jpg`) | Cat Coffin opened in airplane mode with picture and facts. The screenshot shows the airplane symbol and the text "Saved on this phone. It opens without internet." It cannot show that the work was opened from the Saved tab |
+| TT2 | **Passed, with a caveat** (manually confirmed) | Screenshot 23 (partly) | Khaled reported it as passed "assuming one tap" from the Saved tab to the open work. The tap count was **assumed, not counted**, so it is recorded as one tap (assumed). Limit is 3 taps |
+| A1 | **Passed** (manually confirmed) | None | Search and pagination recovered after reconnecting. The exact error texts ("No connection to the museum", "Try loading more again") were not itemised in the report |
+
+Airplane mode was Off at the end of the block (not reported; assumed from the later steps).
+
+
+### Block 6 (largest font), reported by Khaled on 2026-12-12
+
+| ID | Result | Evidence | Notes |
+|---|---|---|---|
+| TT1 | **Passed** (manually confirmed; timing is Khaled's) | Screenshot 27 (`27-TT1-comfort-view.jpg`) | **6 taps, 13 seconds** (limits: 6 taps, 90 seconds; the tap count is exactly at the limit). Screenshot 27 shows the full-screen picture (a light ink painting of a fluffy animal and a butterfly) filling the width, not cropped or stretched, with a large Close button at the largest font. The artwork title is not visible in the screenshot, so that it was "Cat and Butterfly" is Khaled's report |
+| T4 | **Passed** (manually confirmed and screenshots) | Screenshots 25 (`25-T4-detail-with-save-bar.jpg`) and 26 (`26-T4-saved-with-tabs.png`, PNG) | 25: a detail screen at the largest font with the picture, a wrapped "View full screen" button and the Save bar "Save to my gallery" visible, no clipped text. 26: the Saved tab with the "Marsh Scene with Cat and Birds" card (title wraps to four lines, "Artist unknown"), the Remove button and all three tab labels (Search, Saved, Settings). The journey (search, Save, Remove, Undo, High Contrast On and Off) is manually confirmed only |
+| A14 | **Passed** (manually confirmed) | None | Data Saver and Load picture at the largest font: usable layout |
+| P6-13 | **Passed: closed** (manually confirmed) | See A14 and P7-7 | Both settings were tried at the largest font (High Contrast in P7-7, Data Saver in A14) |
+
+The font size itself cannot be seen in a screenshot, but the large text in 25 to 27 matches the setting. The system font setting rests on Khaled's confirmation.
+
+### Block 7 (VoiceOver), reported by Khaled on 2026-12-12
+
+| ID | Result | Evidence | Notes |
+|---|---|---|---|
+| A9 | **Passed** (manually confirmed) | None | VoiceOver announced the setting names, the switch states, the state changes and the Load picture function. **The exact spoken phrases were not recorded**, so the wording ("Load the picture of Cat Coffin", "Loading the picture") is the designed text, not a transcript. Closes P7-4 and P6-14 |
+| TT3 | **Passed** (manually confirmed) | None | With High Contrast On, Khaled opened Saved and a saved work using VoiceOver without looking at the screen. **No specific difficulties were recorded**, and no tap or time count was taken. A screen reader cannot be shown in a screenshot |
+
+VoiceOver on iPhone only. **No Android or TalkBack testing was done.**
+
+### Block 8 (X1: last search, formal), reported by Khaled on 2026-12-12
+
+| ID | Result | Evidence | Notes |
+|---|---|---|---|
+| X1 | **Passed** (manually confirmed) | None | After force-closing Expo Go and reopening the project, the query "cat" was restored and the results appeared without typing or pressing Search. Done online; the offline case cannot be tested in Expo Go. This repeats A7 as a separate formal test. (This X1 is the test ID from docs/USER_ANALYSIS.md, not requirement X1 "packages work in Expo Go" in the requirements checklist) |
+
+### Block 9 (slow answers and timeout, A2), reported by Khaled on 2026-12-12
+
+Run on the temporary branch `experiment/infinite-scroll` with a 5 second delay on museum data requests only (not a slow network; airplane mode is not a slow network). Network Link Conditioner was **not checked**.
+
+| ID | Result | Evidence | Notes |
+|---|---|---|---|
+| A2a | **Failed at first, then fixed and Passed on retest** (both manually confirmed) | None | The loading indicator appeared and the text could be changed from "cat" to "horse", but the **Search button was disabled until the first request finished**, so Khaled had to press Search again to get the horse results. Whether the first request was cancelled could not be verified on the device. **Cause (found in code):** `SearchScreen.tsx` passed `busy={state.status === "loading"}` to the Search button, and a busy `AccessibleButton` ignores taps. The hook `useArtworkSearch` already cancelled the older request (`runSearch` aborts the previous controller) and the reducer already ignored an answer for an older request id, so only the button blocked it. **Fix:** the Search button is no longer busy while loading (the "Searching the collection..." state still shows). **Tests added (computer only):** a reducer test that a newer search replaces a running one and the older answer is ignored, and a source check that the Search button has no busy or disabled prop. **Device retest (2026-12-12, manually confirmed by Khaled, main branch, normal speed, no screenshot):** the Search button works during loading and the second search ("horse") shows the horse results. The retest did not use the 5 second delay build and did not check the cancelled request separately; cancellation of the old request rests on the code and the computer tests. The first run stays recorded as a failure |
+| A2b | **Passed** (manually confirmed) | None | Back to the list before the detail finished loading: no error, no crash |
+| A2c | **Passed** (manually confirmed) | **Screenshot not found** | The timeout message and Try again appeared. **The duration was not measured.** Khaled reported saving `31-A2-timeout-message.png`, but no such file exists in `Desktop\PocketGallery_Evidence` (checked 2026-12-12), so it is **not linked**. The result rests on manual confirmation |
+
+### Block 10 (D4 comparison): limited exploratory comparison, ended early
+
+Khaled ended the experiment early because of the submission deadline. **The planned six runs (A, B, B, A, A, B) were not done, and the locked decision rule (B at least 25% faster over several runs) was not applied.** Only one run of each version was reported:
+
+| Version | Seconds (search to Apis Bull open) | API requests | Unwanted page loaded |
+|---|---|---|---|
+| A, Load more button | 11 | 3 | No (as reported) |
+| B, infinite scrolling | 8 | 3 | No (as reported) |
+
+Both versions reached the target artwork. Gestures, the footer check, retry clarity, feelings and screenshots 29 and 30 were **not reported** and are **not recorded**. One run per version is too little to judge speed (the difference of 3 seconds is within what one person's timing can vary by), so it is **exploratory only**, not a result. See D4 in docs/DECISION_RECORDS.md.
+
+**Extra observations reported with Block 4 (manually confirmed, informal):** with Data Saver On, saved works still showed their pictures while unsaved works showed placeholders; Khaled also opened a saved work in airplane mode once. These were not done as the Block 5 procedure, so they **do not count** as formal results for A5, A6, T1a or TT2, which stay **Not tested** until Block 5 (no screenshot, no tap count, no airplane-symbol evidence).
+
+A10 remains **Not tested**. P7-4, P6-13 and P6-14 are closed (see Blocks 6 and 7). The Phase 7 summary above is the state on the day of that round.

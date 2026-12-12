@@ -1,6 +1,6 @@
 # Evidence index
 
-Screenshots are stored **outside the repository** in `C:\Users\khale\Desktop\PocketGallery_Evidence` (checked 2026-12-09). They are not committed yet. Before they are copied into the repository, each one must be checked for private details (Phase 9). The "File on disk" column is the real name found in the folder. Documents elsewhere sometimes use a different extension (`.jpeg`), but the numbers are the same.
+Screenshots are stored **outside the repository** in `C:\Users\khale\Desktop\PocketGallery_Evidence` (checked 2026-12-09). They are not committed yet. Before they are copied into the repository, each one must be checked for private details (Phase 9). The "File on disk" column is the real name found in the folder (for 18 and 19 see the correction below). Documents elsewhere sometimes use a different extension (`.jpeg`), but the numbers are the same.
 
 | No. | File on disk | What it shows | Used for |
 |---|---|---|---|
@@ -21,12 +21,33 @@ Screenshots are stored **outside the repository** in `C:\Users\khale\Desktop\Poc
 | 15 | `15-settings.png` | Settings tab | P6-1, D11 |
 | 16 | `16-high-contrast.jpeg.jpg` | High Contrast (double extension in the file name) | P6-2, D7 |
 | 17 | `17-data-saver.png.png` | Data Saver grey boxes (double extension in the file name) | P6-4, E2 |
-| 18 | `18-largest-font.jpg` | Detail screen "Dog" with the Save bar ("Saved on this phone", "Remove from saved"). By pixel colour the background is pure white (#FFFFFF), which is the **High Contrast** theme | Phase 7. **Not linked to a test yet** (see below) |
-| 19 | `19-largest-font-high-contrast.jpg` | Saved tab with two works and the three tab labels. By pixel colour the background is the cream standard theme (#FAF7F0), so it is **not** High Contrast | Phase 7. **Not linked to a test yet** (see below) |
+| 18 | original `19-largest-font-high-contrast.jpg`; repo-ready copy `18-largest-font-saved.jpg` | Saved tab with two works and the three tab labels (Search, Saved, Settings) readable, standard theme (cream background #FAF7F0) | P7-6 (largest font). Khaled confirmed the number and test |
+| 19 | original `18-largest-font.jpg`; repo-ready copy `19-largest-font-high-contrast-detail.jpg` | Detail screen "Dog" with the fixed Save bar, High Contrast theme (white background #FFFFFF) | P7-7 (largest font with High Contrast). Khaled confirmed the number and test |
+| 20 | `20-T2-empty-search.jpg` | Search for "jahs": "No artworks found" message with "Clear and search again" | T2 (Phase 8, Block 1) |
+| 21 | `21-T3-long-title.jpg` (repo-ready copy has a black box over the Dynamic Island) | Detail of id 160829 with the long title wrapped, Save bar visible | T3 (Phase 8, Block 1) |
+| 28 | `28-T5-saved-after-rapid-taps.jpg` (repo-ready copy has a black box over the Dynamic Island) | Final Saved list after rapid tapping: Psalter leaf and Cat Coffin, each once | T5 (Phase 8, Block 2). Shows only the end state; the rapid tapping is manually confirmed |
+| 22 | `22-T1b-saved-after-restart.jpg` (repo-ready copy has a black box over the Dynamic Island) | Saved list after the restart: Psalter leaf and Cat Coffin, each once | T1b, A8 (Phase 8, Block 3). Shows only the end state; the force-close is manually confirmed |
+| 23 | `23-T1a-saved-in-airplane-mode.jpg` | Cat Coffin detail in airplane mode (airplane symbol visible), with "Saved on this phone. It opens without internet." | T1a (Phase 8, Block 5); TT2 partly. The screenshot does not show the route taken or the tap count |
+| 24 | `24-A6-one-picture-loaded.png` (PNG, not JPG) | Search "cat" with Data Saver On: Cat Coffin loaded, next card shows "Picture not loaded. Data Saver is on." | A6, A5 partly (Phase 8, Block 5) |
+| 25 | `25-T4-detail-with-save-bar.jpg` | Detail screen at the largest font with the Save bar | T4 (Phase 8, Block 6) |
+| 26 | `26-T4-saved-with-tabs.png` (PNG, not JPG) | Saved tab at the largest font with "Marsh Scene with Cat and Birds", Remove and the three tab labels | T4 (Block 6) |
+| 27 | `27-TT1-comfort-view.jpg` | Comfort view (full screen) at the largest font with the Close button | TT1 (Block 6; 6 taps, 13 s are Khaled's report) |
 
-## Check of screenshots 18 and 19 (2026-12-09)
+**Missing files (checked 2026-12-12):** Khaled reported `29-D4-version-A`, `30-D4-version-B` (not reported as taken) and `31-A2-timeout-message.png` (reported as saved), but none of them is in `Desktop\PocketGallery_Evidence`. They are **not linked**. If the file for 31 is found later, it must be checked for privacy before it is used.
 
-Both files exist and were viewed. **Their content does not match their file names:** 18 is called "largest-font" but looks like High Contrast; 19 is called "largest-font-high-contrast" but shows the standard theme. The file times (19 at 9:24, 18 at 9:25) suggest the names may have been swapped, but I cannot tell from the files. The font size setting itself cannot be seen in a screenshot. So I have **not** linked 18 or 19 to P7-6 or P7-7. Khaled should say which test each one was taken for, or retake them. The passes of P7-6 and P7-7 were reported manually and do not depend on these files.
+**Privacy check, 25, 26 and 27:** no Dynamic Island content or personal data is visible; plain copies are in repo-ready and stay outside the repository until Khaled approves them.
+
+**Privacy check, 23 and 24:** no Dynamic Island content, notifications or personal data are visible (status bar shows time, silent bell, airplane or Wi-Fi, battery). The repo-ready copies are plain copies and stay outside the repository until Khaled approves them.
+
+**Privacy check, 20, 21, 22 and 28:** 22 and 28 have the same Live Activity icon as 21 and is redacted the same way. 20 shows no personal information. The original of 21 shows a Live Activity icon in the Dynamic Island and a location arrow next to the clock, so the repo-ready copy has the Dynamic Island covered with a black box (the location arrow and the time remain). The redacted copy stays **outside the repository** until Khaled approves it. Original files are unchanged.
+
+## Screenshots 18 and 19: filenames were reversed (corrected 2026-12-09)
+
+Khaled confirmed that the original files were given reversed names by mistake. This matches what the files show (checked by viewing and by pixel colour): the Saved screen with the standard background is screenshot **18** (P7-6), and the Dog detail screen with the High Contrast background is screenshot **19** (P7-7). Both were taken during his large-font device testing.
+
+- **Originals are preserved unchanged** in `Desktop\PocketGallery_Evidence` under their old names (`18-largest-font.jpg` is really 19, and `19-largest-font-high-contrast.jpg` is really 18). Nothing was renamed or moved there.
+- **The repo-ready copies carry the correct names:** `18-largest-font-saved.jpg` and `19-largest-font-high-contrast-detail.jpg` (byte-identical to the originals, checked by file hash).
+- **What the screenshots show and do not show:** 18 shows the three tab labels fully visible. 19 shows the Save bar not hiding any content in High Contrast. A screenshot cannot show the system font setting, so the **large font itself rests on Khaled's manual confirmation** (P7-6, P7-7). The screenshots are supporting evidence for the layout, not proof of the font size.
 
 ## Notes on the earlier screenshots
 

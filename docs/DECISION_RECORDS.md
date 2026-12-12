@@ -2,26 +2,26 @@
 
 Course terms follow docs/COURSE_REFERENCE.md (UX1 to UX5 from Lecture 3, the seven design principles from Lecture 2, ISO 25010 terms from Lecture 1). Each record has the seven required fields. Evidence is split into three kinds: **screenshot** (captured by Khaled on his iPhone, stored outside the repository for now), **manually confirmed** (Khaled reported the result, no screenshot) and **automated** (a script on the computer, not a phone). Details are in docs/TEST_RESULTS.md. Where a field says Pending, no evidence exists.
 
-All 16 records (D1 to D13, E1 to E3) are written and each has the seven fields (checked by `tests/unit/architecture.test.mts`). They were reviewed against the code in Phase 7 (docs/PHASE7_REVIEW.md). D4 still needs its measured comparison (Phase 8), and evidence stays marked Pending or Not tested where no test has been done.
+All 16 records (D1 to D13, E1 to E3) are written and each has the seven fields (checked by `tests/unit/architecture.test.mts`). They were reviewed against the code in Phase 7 (docs/PHASE7_REVIEW.md). D4's comparison was ended early as a limited exploratory test (see D4), and evidence stays marked Pending or Not tested where no test has been done.
 
 | Record | Status |
 |---|---|
 | D1 Navigation | Written, used in all device tests; tab bar at the largest font confirmed (P7-6) |
 | D2 Search timing | Written, evidence pending |
 | D3 Results layout | Written, evidence pending |
-| D4 Page size and loading more (comparison decision) | Written, comparison not yet measured |
+| D4 Page size and loading more (comparison decision) | Written. Limited exploratory comparison only (one run per version); button kept |
 | D5 Detail hierarchy and missing data | Written, evidence pending |
 | D6 Save, remove, Undo | Written, tested on iPhone including VoiceOver and rapid taps (P7-3, P7-9). Crash recovery not tested |
-| D7 Theme and High Contrast | Written, tested on iPhone including largest font. VoiceOver on the switches not confirmed |
-| D8 Feedback | Written for all screens, with the state table and state diagram (VoiceOver confirmed except Settings) |
+| D7 Theme and High Contrast | Written, tested on iPhone including largest font. VoiceOver on the switches confirmed in Phase 8 (A9) |
+| D8 Feedback | Written for all screens, with the state table and state diagram (VoiceOver confirmed on all screens; Settings in Phase 8, A9) |
 | D9 Errors | Written for search, detail, saving, removing, settings and the database |
-| D10 Accessibility | Written for all screens. VoiceOver confirmed except Settings (P7-4) |
+| D10 Accessibility | Written for all screens. VoiceOver confirmed on all screens (Settings: P7-4, closed in Phase 8, A9). iPhone only, no TalkBack |
 | D11 Settings and defaults | Written, tested on iPhone |
 | D12 Data storage | Written, tested on iPhone |
 | D13 Architecture | Written, layer rules checked by a test |
 | E1 Comfort View | Written, evidence pending |
-| E2 Data Saver | Written, tested on iPhone. VoiceOver on "Load picture" not confirmed |
-| E3 Continue last search | Written, tested on iPhone |
+| E2 Data Saver | Written, tested on iPhone. VoiceOver on "Load picture" confirmed in Phase 8 (A9) |
+| E3 Continue last search | Written, tested on iPhone (A7 and formal test X1 in Phase 8, online) |
 
 ---
 
@@ -47,7 +47,7 @@ All 16 records (D1 to D13, E1 to E3) are written and each has the seven fields (
 | Why | Course: UX3 feedback (the user starts the action and sees the response) and the design principle of Proximity (button next to the box). ISO 25010 **Performance Efficiency: resource utilization** (fewer requests and less data) and **Interaction Capability: operability** (the user stays in control). |
 | Cost | One extra tap compared with search-as-you-type. A user who forgets to press Search sees nothing happen, so the box also reacts to the keyboard Search key. |
 | Code | `src/screens/SearchScreen.tsx` (`handleSearch`, `AccessibleButton` "Search"), `src/hooks/useArtworkSearch.ts` (`search`, ignores an identical search that is already running), `src/utils/text.ts` (`normalizeQuery`). |
-| Evidence | Screenshot: the empty-input validation message (iPhone, check P3-5). Manually confirmed: search runs only after pressing Search (P3-1). Automated: `normalizeQuery` removes extra spaces (`npm test`). Change after testing: the old "no results" message is now hidden while the validation message is shown (retest pending). |
+| Evidence | Screenshot: the empty-input validation message (iPhone, check P3-5). Manually confirmed: search runs only after pressing Search (P3-1). Automated: `normalizeQuery` removes extra spaces (`npm test`). Change after testing: the old "no results" message is now hidden while the validation message is shown (retest pending). Phase 8 (A2a): the first device run showed the Search button blocked while a search was loading, against this choice (a new search must replace a running one). Fixed in `SearchScreen.tsx`, with computer tests; the device retest passed (manually confirmed, 2026-12-12, no screenshot). |
 
 ## D3: Search results layout
 
@@ -73,15 +73,17 @@ All 16 records (D1 to D13, E1 to E3) are written and each has the seven fields (
 | Code | `src/api/museum.ts` (`PAGE_SIZE`, `searchArtworks`), `src/hooks/useArtworkSearch.ts` (`loadMore`), `src/hooks/searchReducer.ts` (`moreStarted`, `moreSucceeded`, `hasMore`), `src/screens/SearchScreen.tsx` (footer). |
 | Evidence | Manually confirmed on the iPhone: 84 total results, Load more works, rapid repeated Load more taps were handled (P3-1, P3-3, P3-9; no screenshots recorded). Automated (live, `npm run test:live`): page 1 and page 2 each returned 20 different artworks. Comparison with infinite scrolling: not measured yet. |
 
-### Comparison of two versions (planned, not yet run)
+### Comparison of two versions: limited exploratory comparison (ended early)
 
-Khaled chose D4 as the decision to compare. No measurements exist yet and none may be invented.
+Khaled chose D4 as the decision to compare. The full plan (six runs in the order A, B, B, A, A, B, with a locked rule: keep the button unless B is at least 25% faster with no loss in accessibility or error recovery) is in docs/PHASE8_TEST_PLAN.md. **Because of the submission deadline the experiment was stopped after one run of each version. The planned experiment was not completed and the locked rule was not applied.**
 
-- **Versions:** A = Load more button (built). B = automatic loading at the end of the list (to be built later in a temporary branch or toggle, only for the experiment).
-- **Same conditions:** same phone, same network type, same query ("cat"), same page size (20), same starting screen, Data Saver off, app freshly started.
-- **Task:** scroll until about 60 artworks have been seen, as a typical browsing session.
-- **Measurements to record:** number of requests sent, total data downloaded (from the museum's `filesize` fields for pictures that were shown, or from a network inspector if available), time to reach 60 artworks, and whether the user lost their place. Plus Khaled's own observations and, if possible, one other tester's.
-- **Result:** pending.
+- **Versions:** A = Load more button (the app). B = automatic loading at the end of the list, built only on the temporary branch `experiment/infinite-scroll` (not merged).
+- **Task:** from a fresh search for "cat", reach "Apis Bull" (position 45) and open it. Same phone, query and page size (20).
+- **Reported by Khaled (manual timing, one run each):** Version A 11 seconds, 3 API requests. Version B 8 seconds, 3 API requests. Both reached the target without unnecessary page requests.
+- **Not measured, not claimed:** number of gestures, data downloaded, whether the user lost their place, retry after a failed page load, footer access, VoiceOver and largest-font behaviour, screenshots 29 and 30. Network speed was normal and no delay was used.
+- **What the data allows:** B was 3 seconds quicker in one run each and both sent the same number of requests. One run per version cannot show a reliable difference, so this is exploratory.
+- **Decision:** the **Load more button (option A) stays**. The evidence is too limited to justify switching, and the reasons in "Why" (the user decides when data is used, a predictable footer, no surprise page loads, a clear retry) were not tested against B. This follows UX4: break convention only when needed.
+- **Effect on the original record:** none. The design, code and cost of D4 are unchanged.
 
 ## D8: Feedback for every action (started: Search screen)
 
@@ -169,7 +171,7 @@ stateDiagram-v2
 | Why | Design principle: Contrast (colours in the theme). UX1: no mystery icons. ISO 25010 **Interaction Capability: inclusivity and user assistance**. |
 | Cost | A picture that fails to load in a search card cannot offer a retry button (a button inside a button cannot be reached by a screen reader), so the card says to open the artwork. The detail screen is one scrolling page, so Back scrolls out of view (confirmed by Khaled as normal). For a screen reader the Save button is the last stop on the detail screen, so the user passes all the text first. The tab bar has a fixed height set by the navigation library. The largest-font check (P7-6) passed, so no clipping was reported; no per-label detail was given. Not every sentence is tuned for screen reader pauses. |
 | Code | `src/components/AccessibleButton.tsx`, `SettingToggle.tsx`, `ArtworkCard.tsx`, `ArtworkImage.tsx`, `FeedbackBar.tsx`, `SaveBar.tsx`, `src/screens/*.tsx`, `src/utils/text.ts` (`describeArtwork`), `src/utils/bottomBar.ts`, `src/theme/theme.ts` (`touchTarget`, `highContrastColors`), `src/utils/contrast.ts`. |
-| Evidence | Manually confirmed on iPhone: the Search, detail and Comfort View screens at the largest system font size (P3-8, P4-6; no screenshots); Phase 5 largest font check (P5-11). Screenshot 16 shows High Contrast. Automated: contrast pairs of both themes are calculated by a test; a test checks that no screen or component draws a fixed colour apart from the dark Comfort View and Undo bar. Phase 7 device round (manually confirmed by Khaled, no screenshots): VoiceOver on Search (P7-1), detail (P7-2), Saved and Undo (P7-3) and Comfort View (P7-5) passed; the largest system font (P7-6) and the largest font with High Contrast (P7-7) passed; High Contrast across screens (P7-8) passed. **VoiceOver on Settings and "Load picture" (P7-4) is not confirmed.** TalkBack is not available on the iPhone and is not claimed. |
+| Evidence | Manually confirmed on iPhone: the Search, detail and Comfort View screens at the largest system font size (P3-8, P4-6; no screenshots); Phase 5 largest font check (P5-11). Screenshot 16 shows High Contrast. Automated: contrast pairs of both themes are calculated by a test; a test checks that no screen or component draws a fixed colour apart from the dark Comfort View and Undo bar. Phase 7 device round (manually confirmed by Khaled; screenshots only for P7-6 and P7-7): VoiceOver on Search (P7-1), detail (P7-2), Saved and Undo (P7-3) and Comfort View (P7-5) passed; the largest system font (P7-6, screenshot 18) and the largest font with High Contrast (P7-7, screenshot 19) passed (manually confirmed; the screenshots show the layout, not the font setting); High Contrast across screens (P7-8) passed. **VoiceOver on Settings and "Load picture" (P7-4) is not confirmed.** TalkBack is not available on the iPhone and is not claimed. |
 
 ## D13: Code structure (started)
 
@@ -311,7 +313,7 @@ erDiagram
 | Why | UX2 (the app is where the user left it), UX3. ISO 25010 **Reliability: recoverability**. Storing the query is small and needs no extra storage. This is a trade-off in the CAP sense: the app favours availability of the query over fresh results. |
 | Cost | The app sends a search request at every start, which uses data. This also happens when Data Saver is on, but Data Saver still prevents pictures from loading. The restored search may show different results from last time. Results are not stored for offline use. |
 | Code | `src/screens/SearchScreen.tsx` (restore once after start, `rememberQuery`), `src/context/SettingsProvider.tsx`, `src/services/settingsService.ts` (`saveLastQuery`, `load`). |
-| Evidence | Manually confirmed on iPhone (no screenshot): the last submitted search is restored after a restart, and the offline error is handled. Not reported: "Try again" after reconnecting, typing without submitting (P6-11). Automated: query stored trimmed, replaced, cleared. |
+| Evidence | Manually confirmed on iPhone (no screenshot): the last submitted search is restored after a restart, and the offline error is handled. Phase 8: restored again after a force-close with the results shown without pressing Search (A7 and X1, online only; the offline restart cannot be tested in Expo Go). Not reported: "Try again" after reconnecting, typing without submitting (P6-11). Automated: query stored trimmed, replaced, cleared. |
 
 ## Updates to earlier records in Phase 6
 
