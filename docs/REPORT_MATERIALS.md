@@ -33,3 +33,10 @@ Not the report itself. It maps the report order from the assignment (users, sket
 | Confirmation that the work is his own and that he can explain the code | Khaled |
 | PDF (at most 15 pages, GitHub link on page 1) | after the above |
 | Tag `v1-final` | after Khaled approves the final submission |
+
+## Draft report (prepared 2026-12-12)
+- `report/Pocket-Gallery-Report.pdf` is a **draft** report built from this project's documents: summary, users, sketches, the 16 decision records (table, state diagram, ER diagram), tests, reflection and status, then Appendices A (decision records), B (test results) and C (evidence index). The main part is about 5 pages; the appendices are not counted in the 15 page limit.
+- `report/report.html` is the editable source. To change the text, edit the HTML file (the diagrams are already drawn into it), open it in a browser and print it to PDF (A4, no headers). The yellow DRAFT line at the top must be removed first.
+- **Sections 1.1 to 1.3 (personas, scenarios) and 5 (reflection) are written from the project documents, not from the author's own thinking.** The assignment wants them in the author's own words, so they must be read, corrected and rewritten by Khaled.
+- The Savonia template was not supplied, so the layout does not follow it. The date, lecturer and author lines should be checked.
+- The diagrams were drawn with Mermaid from the diagram code in docs/USER_ANALYSIS.md and docs/DECISION_RECORDS.md.
