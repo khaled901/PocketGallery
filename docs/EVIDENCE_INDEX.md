@@ -1,6 +1,6 @@
 # Evidence index
 
-Screenshots are stored **outside the repository** in `C:\Users\khale\Desktop\PocketGallery_Evidence` (checked 2026-12-09). They are not committed yet. Before they are copied into the repository, each one must be checked for private details (Phase 9). The "File on disk" column is the real name found in the folder (for 18 and 19 see the correction below). Documents elsewhere sometimes use a different extension (`.jpeg`), but the numbers are the same.
+**Update (2026-12-12):** with Khaled's approval, the privacy-checked **repo-ready copies of screenshots 01 to 28 are in `docs/screenshots/`** (clean file names, redactions applied). The originals stay unchanged in `C:\Users\khale\Desktop\PocketGallery_Evidence`. The "File on disk" column below is the name of the **original** file there; the file in `docs/screenshots/` has the clean name given in the "Used for" notes and in this document (for example `16-high-contrast.jpg`, `17-data-saver.png`, `18-largest-font-saved.jpg`). Screenshots **29, 30 and 31 do not exist** (D4 versions and the A2 timeout message) and are not in the repository.
 
 | No. | File on disk | What it shows | Used for |
 |---|---|---|---|
@@ -35,11 +35,11 @@ Screenshots are stored **outside the repository** in `C:\Users\khale\Desktop\Poc
 
 **Missing files (checked 2026-12-12):** Khaled reported `29-D4-version-A`, `30-D4-version-B` (not reported as taken) and `31-A2-timeout-message.png` (reported as saved), but none of them is in `Desktop\PocketGallery_Evidence`. They are **not linked**. If the file for 31 is found later, it must be checked for privacy before it is used.
 
-**Privacy check, 25, 26 and 27:** no Dynamic Island content or personal data is visible; plain copies are in repo-ready and stay outside the repository until Khaled approves them.
+**Privacy check, 25, 26 and 27:** no Dynamic Island content or personal data is visible; copies are in docs/screenshots/.
 
-**Privacy check, 23 and 24:** no Dynamic Island content, notifications or personal data are visible (status bar shows time, silent bell, airplane or Wi-Fi, battery). The repo-ready copies are plain copies and stay outside the repository until Khaled approves them.
+**Privacy check, 23 and 24:** no Dynamic Island content, notifications or personal data are visible (status bar shows time, silent bell, airplane or Wi-Fi, battery). The copies are in docs/screenshots/.
 
-**Privacy check, 20, 21, 22 and 28:** 22 and 28 have the same Live Activity icon as 21 and is redacted the same way. 20 shows no personal information. The original of 21 shows a Live Activity icon in the Dynamic Island and a location arrow next to the clock, so the repo-ready copy has the Dynamic Island covered with a black box (the location arrow and the time remain). The redacted copy stays **outside the repository** until Khaled approves it. Original files are unchanged.
+**Privacy check, 20, 21, 22 and 28:** 22 and 28 have the same Live Activity icon as 21 and is redacted the same way. 20 shows no personal information. The original of 21 shows a Live Activity icon in the Dynamic Island and a location arrow next to the clock, so the repo-ready copy has the Dynamic Island covered with a black box (the location arrow and the time remain). The redacted copy is in docs/screenshots/ (Khaled approved the upload on 2026-12-12). Original files are unchanged.
 
 ## Screenshots 18 and 19: filenames were reversed (corrected 2026-12-09)
 
@@ -66,5 +66,4 @@ For the next screenshots: close apps with a Live Activity before taking them.
 
 ## Repo-ready copies
 
-`Desktop\PocketGallery_Evidence\repo-ready` holds copies with clean names (no leading "- ", no double extensions, one real extension each: `09-detail-landscape.jpg`, `16-high-contrast.jpg`, `17-data-saver.png`) and the three redactions. **They are not in the repository yet.** They will be committed only after Khaled has looked at the redacted copies and agreed, because a public repository cannot easily take images back.
-
+`docs/screenshots/` holds 28 files, one for each number 01 to 28, in the repository. They are copies: no leading "- ", no double extensions, and black boxes over the Dynamic Island on 12, 13, 14, 21, 22 and 28 (a Live Activity icon). The originals are unchanged. 04 and 06 show behaviour before later small fixes (see the notes above). The system font size cannot be seen in any screenshot.

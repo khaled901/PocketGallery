@@ -116,6 +116,8 @@ Manually confirmed by Khaled on his iPhone after the package alignment (screensh
 
 ### Assignment requirements that are still incomplete
 
+*Status note (2026-12-12): this table is the Phase 7 state. Since then the README was rewritten, Phase 8 tests were run and P7-4 was closed. See docs/REQUIREMENTS_CHECKLIST.md for the current status.*
+
 | Area | What is missing | Planned in |
 |---|---|---|
 | C7 | VoiceOver on Settings and Data Saver "Load picture" (P7-4). Also P6-13 with Data Saver on at the largest font | Re-test in Phase 8 |
@@ -129,6 +131,6 @@ Manually confirmed by Khaled on his iPhone after the package alignment (screensh
 | Report grade 1 | Personas and scenarios are DRAFT until Khaled rewrites them in his own words | Khaled |
 | Report | The Savonia template is not supplied. Reflection needs Khaled's own observations | Khaled, Phase 9 |
 | Report grades 4 and 5 | The check that all seven design principles and five UX rules are used, and the ISO 9241-210 reflection | Phase 9 |
-| Evidence | Screenshots are in `DesktopPocketGallery_Evidence`, outside the repository. The assignment wants appropriate evidence in the repository, so the screenshots must be checked for private details and copied. File names differ slightly from the documents (see docs/EVIDENCE_INDEX.md) | Phase 9, with Khaled |
+| Evidence | Screenshots were outside the repository at the time of this review; they are now in docs/screenshots/ (2026-12-12). The assignment wants appropriate evidence in the repository, so the screenshots must be checked for private details and copied. File names differ slightly from the documents (see docs/EVIDENCE_INDEX.md) | Phase 9, with Khaled |
 | Platforms | Only an iPhone was used. TalkBack and Android are not tested and must not be claimed | Report |
 | Gate | "Own work" is for Khaled to confirm | Khaled |

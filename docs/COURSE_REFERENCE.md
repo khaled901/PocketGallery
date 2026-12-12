@@ -81,7 +81,7 @@ Proposal only. Each record must still match the final code and have real evidenc
 | E2 Data Saver | Space | UX2 (customization) | Performance Efficiency (resource utilization) |
 | E3 Continue last search | Repetition | UX2 | Reliability (recoverability) |
 
-Coverage: all seven principles and all five UX rules appear at least once.
+Coverage (checked 2026-12-12 against the "Why" field of the final records in docs/DECISION_RECORDS.md): Alignment (D1, D3), Hierarchy (D5, D8), Contrast (D7, D10, E1), Repetition (D3, D7), Proximity (D2, D5), Balance (D1), Space (D3, D5, E1, E2) and UX1 to UX5 (UX1: D1, D10, E1; UX2: D3, D5, D7, D11, E2, E3; UX3: D2, D6, D8, E2; UX4: D1, D4; UX5: D6, D9) all appear at least once. Every record names an ISO 25010 characteristic. Balance is used only once, and some principles in the proposal table above were not kept in the final records; the records are the final word.
 
 ## Technical lectures: what to reuse (read again when implementing)
 

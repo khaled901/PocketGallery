@@ -2,7 +2,7 @@
 
 > **DRAFT.** The personas (section 1) and scenarios (section 2) were written by Claude from the assignment slides. They stay drafts until Khaled has rewritten them in his own words and approved them. The assignment requires the personas and scenarios to be in the student's own words.
 
-**Status of tests in this document:** every test below is **planned**. None has been run yet. Results will be recorded in docs/TEST_RESULTS.md with real evidence.
+**Status of tests in this document:** the tests below were run in Phase 8 and their results are in docs/TEST_RESULTS.md (Blocks 1 to 8), with the kind of evidence for each. This file keeps the test descriptions and success criteria as planned.
 
 ## 1. Personas (DRAFT)
 
@@ -72,7 +72,7 @@ journey
 | Save | A big button with a word | A button he can reach with a thumb | A fixed bottom bar uses space (D6) |
 | Open saved works | Large text, screen reader | Works offline | Images must be stored on the phone (C3) |
 
-## 4. Test tasks (planned, not yet run)
+## 4. Test tasks (results in docs/TEST_RESULTS.md)
 
 The slides ask for 3 tasks "one per persona", but there are only two personas. The three tasks below are split two for Raili and one for Mikko. Mikko's task is the longest because it covers Data Saver, saving and offline use.
 
@@ -84,7 +84,7 @@ The targets (taps and seconds) are proposals, set before building as the slides 
 | TT2 | Mikko | With Data Saver on, search "cat", load one picture, save that artwork, then switch to airplane mode and open it from Saved. | No result picture loads by itself. Exactly one picture loads when asked. The saved artwork opens in airplane mode with its picture, within 3 taps. | Planned, not run |
 | TT3 | Raili | Turn on High Contrast, then find a saved artwork using the screen reader. | The setting is applied on every screen and stays after restart. The screen reader reads each control with a clear label. The task can be done without looking at the screen. | Planned, not run |
 
-### Planned additional test: restoring the last search (not one of the three required tasks)
+### Additional test: restoring the last search (not one of the three required tasks)
 
 | ID | Persona | Preconditions | Steps | Expected result | Status |
 |---|---|---|---|---|---|

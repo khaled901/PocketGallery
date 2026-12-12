@@ -23,20 +23,20 @@ Source: the assignment slides (`Graded_UI_Exercise.pptx`, kept outside this repo
 | Grade | Needs (summary) | Status |
 |---|---|---|
 | 0 gate | Public repository; history starts from an empty Expo project; own work | Public repo and first commit done. Own work: Khaled to confirm |
-| 1 | Runs from README; search shows picture, title, artist; tap opens detail | App works on iPhone. README still the template (Phase 9) |
+| 1 | Runs from README; search shows picture, title, artist; tap opens detail | App works on iPhone. README rewritten (Phase 9) |
 | 2 | SQLite and Drizzle favourites survive restart; load more; missing data handled; layered folders | Done and tested on iPhone |
-| 3 | Loading, empty, error, success with recovery; saved works open offline; no crash in break-it tests | Built and tested on iPhone. The formal break-it tests are Phase 8 |
-| 4 | Both personas' features; settings as control, state, style and saved; labels, sizes, contrast, large font; wait or button, cancel, page size, source shown | Built and tested on iPhone, including the tab bar at the largest font and VoiceOver on four screens. Only VoiceOver on Settings is unconfirmed |
-| 5 | Every decision record matches the code | Reviewed in Phase 7 (docs/PHASE7_REVIEW.md). Final check in Phase 9 |
+| 3 | Loading, empty, error, success with recovery; saved works open offline; no crash in break-it tests | Built and tested on iPhone. Formal break-it tests T1 to T5 run in Phase 8 (see docs/TEST_RESULTS.md) |
+| 4 | Both personas' features; settings as control, state, style and saved; labels, sizes, contrast, large font; wait or button, cancel, page size, source shown | Built and tested on iPhone, including the tab bar at the largest font and VoiceOver on four screens. VoiceOver on Settings was confirmed in Phase 8 (A9) |
+| 5 | Every decision record matches the code | Reviewed in Phase 7 (docs/PHASE7_REVIEW.md); status table in docs/DECISION_RECORDS.md updated in Phase 9. A2a (D2/E-level behaviour) fixed to match D2 |
 
 ## Report grade ladder (slide 26)
 
 | Grade | Needs (summary) | Status |
 |---|---|---|
-| 1 | Personas in own words, a scenario each, Mermaid journey (6+ steps), 3 test tasks with success criteria, 3 digital sketches committed before screen code | Design approved by Khaled. Personas and scenarios are still DRAFT until Khaled rewrites them. Sketches in design/ (committed before any screen code). Tests are planned, none run |
+| 1 | Personas in own words, a scenario each, Mermaid journey (6+ steps), 3 test tasks with success criteria, 3 digital sketches committed before screen code | Design approved by Khaled. Personas and scenarios are still DRAFT until Khaled rewrites them. Sketches in design/ (committed before any screen code). Tests were run in Phase 8 (docs/TEST_RESULTS.md) |
 | 2 | Decision records D1 to D7 | Written (evidence gaps marked) |
-| 3 | D8 to D13, state table and state diagram (D8), ER diagram (D12), break-it results with screenshots | Records, state table, state diagram and ER diagram written. Break-it results come in Phase 8 |
-| 4 | E1 to E3; all 7 design principles and all 5 UX rules used; every record names an ISO 25010 characteristic | E1 to E3 written. The principle and rule coverage check is a Phase 9 task |
+| 3 | D8 to D13, state table and state diagram (D8), ER diagram (D12), break-it results with screenshots | Records, state table, state diagram and ER diagram written. Break-it results (T1 to T5) are in docs/TEST_RESULTS.md, with screenshots where taken |
+| 4 | E1 to E3; all 7 design principles and all 5 UX rules used; every record names an ISO 25010 characteristic | E1 to E3 written. Coverage checked in Phase 9: all seven principles and all five UX rules appear (docs/COURSE_REFERENCE.md) |
 | 5 | Reflection: what held up; how ISO 9241-210 principles were followed | Not started |
 
 ## Hand-in checklist (slides 24 and 29)
@@ -45,13 +45,13 @@ Source: the assignment slides (`Graded_UI_Exercise.pptx`, kept outside this repo
 |---|---|
 | Public GitHub repository, first commit is the empty Expo project | Done (f79af87) |
 | At least 8 commits with clear messages | Done (more than 8; see git log) |
-| README with how to run and the Expo SDK version | Template README only; to be rewritten |
+| README with how to run and the Expo SDK version | Done (README.md, Phase 9) |
 | Sketches in design/, committed before the first screen file | Done in commit 4, before any screen code (verify with git log) |
 | Tags before-test and v1-final | Not created |
 | No fetch and no SQL in screen files | Done, checked by an automated test |
 | 16 decision records with all 7 fields | Written; fields checked by an automated test. Evidence gaps marked |
-| All 7 design principles and 5 UX rules used | Not started |
-| Step 1 screenshot of the first artworks on the phone | Done by Khaled: three screenshots captured on iPhone. Still outside the repo; location to be decided |
+| All 7 design principles and 5 UX rules used | Done: coverage checked against the final records (docs/COURSE_REFERENCE.md). Balance appears only once (D1) |
+| Step 1 screenshot of the first artworks on the phone | Done by Khaled: three screenshots captured on iPhone. In the repo: docs/screenshots/01 to 03 |
 | PDF report, at most 15 pages without appendices, GitHub link on page 1 | Not started |
 | Khaled can explain every part of the code and report | Ongoing |
 

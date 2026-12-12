@@ -1,16 +1,16 @@
 # Decision records
 
-Course terms follow docs/COURSE_REFERENCE.md (UX1 to UX5 from Lecture 3, the seven design principles from Lecture 2, ISO 25010 terms from Lecture 1). Each record has the seven required fields. Evidence is split into three kinds: **screenshot** (captured by Khaled on his iPhone, stored outside the repository for now), **manually confirmed** (Khaled reported the result, no screenshot) and **automated** (a script on the computer, not a phone). Details are in docs/TEST_RESULTS.md. Where a field says Pending, no evidence exists.
+Course terms follow docs/COURSE_REFERENCE.md (UX1 to UX5 from Lecture 3, the seven design principles from Lecture 2, ISO 25010 terms from Lecture 1). Each record has the seven required fields. Evidence is split into three kinds: **screenshot** (captured by Khaled on his iPhone, in docs/screenshots/), **manually confirmed** (Khaled reported the result, no screenshot) and **automated** (a script on the computer, not a phone). Details are in docs/TEST_RESULTS.md. Where a field says Pending, no evidence exists.
 
 All 16 records (D1 to D13, E1 to E3) are written and each has the seven fields (checked by `tests/unit/architecture.test.mts`). They were reviewed against the code in Phase 7 (docs/PHASE7_REVIEW.md). D4's comparison was ended early as a limited exploratory test (see D4), and evidence stays marked Pending or Not tested where no test has been done.
 
 | Record | Status |
 |---|---|
 | D1 Navigation | Written, used in all device tests; tab bar at the largest font confirmed (P7-6) |
-| D2 Search timing | Written, evidence pending |
-| D3 Results layout | Written, evidence pending |
+| D2 Search timing | Written, tested on iPhone (P3-1, A2a fixed in Phase 8) |
+| D3 Results layout | Written, tested on iPhone (P3-2, P3-8, T3) |
 | D4 Page size and loading more (comparison decision) | Written. Limited exploratory comparison only (one run per version); button kept |
-| D5 Detail hierarchy and missing data | Written, evidence pending |
+| D5 Detail hierarchy and missing data | Written, tested on iPhone (P4-1 to P4-7, A11, T3) |
 | D6 Save, remove, Undo | Written, tested on iPhone including VoiceOver and rapid taps (P7-3, P7-9). Crash recovery not tested |
 | D7 Theme and High Contrast | Written, tested on iPhone including largest font. VoiceOver on the switches confirmed in Phase 8 (A9) |
 | D8 Feedback | Written for all screens, with the state table and state diagram (VoiceOver confirmed on all screens; Settings in Phase 8, A9) |
@@ -19,7 +19,7 @@ All 16 records (D1 to D13, E1 to E3) are written and each has the seven fields (
 | D11 Settings and defaults | Written, tested on iPhone |
 | D12 Data storage | Written, tested on iPhone |
 | D13 Architecture | Written, layer rules checked by a test |
-| E1 Comfort View | Written, evidence pending |
+| E1 Comfort View | Written, tested on iPhone (screenshots 10 and 27, P4-5, TT1) |
 | E2 Data Saver | Written, tested on iPhone. VoiceOver on "Load picture" confirmed in Phase 8 (A9) |
 | E3 Continue last search | Written, tested on iPhone (A7 and formal test X1 in Phase 8, online) |
 
@@ -32,7 +32,7 @@ All 16 records (D1 to D13, E1 to E3) are written and each has the seven fields (
 | Need | Both personas must reach Search, Saved and Settings from anywhere with one tap. Mikko often uses one hand, so the main places should be at the bottom. Raili needs every destination named in words. |
 | Options | A) A drawer menu behind a three-line icon. B) Bottom tabs with words. C) One long screen with sections and a gear icon in the header for settings. |
 | Choice | Option B. Three tabs: Search, Saved, Settings (`src/app/(tabs)`). The artwork detail and Comfort View are pushed above the tabs on the root stack, so the fixed Save bar on the detail screen does not stack with the tab bar, and each has a text button to go back ("Back", "Close"). The Search tab stays alive when the user switches tabs, so the results and the scroll position are still there on return. All screens draw their own title, so there is no header bar. |
-| Why | UX1: no gimmick navigation (no hidden drawer, no icon-only entries). UX4: bottom tabs are the convention on phones (L7 s3), so we follow it. ISO 25010 **Interaction Capability: operability and self-descriptiveness**. Design principle: Alignment (the same place for the main destinations on every tab screen). |
+| Why | UX1: no gimmick navigation (no hidden drawer, no icon-only entries). UX4: bottom tabs are the convention on phones (L7 s3), so we follow it. ISO 25010 **Interaction Capability: operability and self-descriptiveness**. Design principles: Alignment (the same place for the main destinations on every tab screen) and Balance (three tabs of equal width and weight, evenly spread along the bottom, as in screenshot 26). |
 | Cost | Three tabs use the bottom of the screen at all times. At the largest font size the tab labels could be tight; the largest-font check (P7-6) passed. The tab bar is hidden on the detail screen, so the user must use "Back" to return. Settings is one tap further than a gear icon would be for a user who looks for it in the header, but it has a word. |
 | Code | `src/app/_layout.tsx` (stack and providers), `src/app/(tabs)/_layout.tsx` (tabs), `src/app/(tabs)/index.tsx`, `saved.tsx`, `settings.tsx`, `src/app/artwork/[id].tsx`, `src/app/comfort-view.tsx`. Route files own navigation, screens receive callbacks (D13). |
 | Evidence | Manually confirmed (no separate navigation test was recorded): moving between Search, Saved and Settings and opening the detail screen and Comfort View were part of the Phase 4, 5 and 6 device tests, and all passed. Tab bar at the largest font size: manually confirmed in P7-6 (no screenshot). VoiceOver on the tab bar itself was not reported separately (P7-1 to P7-3 covered the screens). |

@@ -10,9 +10,9 @@
 | 6. Settings and continuity | Complete. Tested on iPhone and approved. Committed and pushed (56f2bf8) |
 | 7. Accessibility and reliability | Complete. VoiceOver on Settings (P7-4) was confirmed later, in Phase 8 (A9). Package alignment 3d77d3e (separate commit) |
 | 8. Formal testing | Device Blocks 0 to 9 reported and recorded in docs/TEST_RESULTS.md (manually confirmed, with screenshots 20 to 28 and 23 to 27 as listed in docs/EVIDENCE_INDEX.md). A2a failed, was fixed and passed the device retest; A10 not tested; D4 comparison ended early as a limited exploratory test (one run per version), button kept. Tag `before-test` on 3b0c8b2. Nothing from Phase 8 is committed yet |
-| 9. Final documentation | Not started |
+| 9. Final documentation | In progress: README rewritten; consistency review done; report not written (needs the Savonia template and Khaled's own personas, scenarios and reflection); `v1-final` not created until Khaled approves |
 
-Estimated completion: about 75 percent. Left: formal testing and the D4 comparison (Phase 8), README, final documentation, report, tags (Phase 9), and Khaled's own personas, scenarios and reflection.
+Estimated completion: about 90 percent. Left: the PDF report, Khaled's own personas, scenarios and reflection, his explanation check of the code, a decision on adding screenshots to the repository, and the `v1-final` tag after his approval.
 
 ## Initial API demonstration (Step 1): tested on iPhone
 
@@ -23,7 +23,7 @@ Tested by Khaled on his iPhone with Expo Go over a 4G connection. Khaled confirm
 - Artist information is displayed when available.
 - The list scrolls.
 
-Khaled captured three screenshots as evidence. They are stored outside the repository for now. Their final location and names are still to be decided.
+Khaled captured three screenshots as evidence. They are in docs/screenshots/ (01 to 03), with the others up to 28.
 
 Development note: the first tunnel connection showed a 502 error. It was fixed by restarting with `npx expo start --tunnel --clear`. This was a development connectivity problem, not an application API error.
 
@@ -33,7 +33,7 @@ Not tested in this demonstration: slow or failing networks inside the app (offli
 
 Built: search box and button, result cards, result count, 20 per page with a Load more button, loading, empty, error and success states, Try again, cancellation of outdated requests, request timeout, source line.
 
-**Screenshot evidence** (captured by Khaled, stored outside the repository for now): search results, empty state, empty input validation, network error state.
+**Screenshot evidence** (captured by Khaled, now in docs/screenshots/): search results, empty state, empty input validation, network error state.
 
 **Manually confirmed by Khaled** (no screenshot recorded): "cat" gives 84 total results, artwork images, titles and artists, Load more, retry after the connection came back, largest system font size, rapid repeated Load more taps.
 
@@ -45,7 +45,7 @@ Built: search box and button, result cards, result count, 20 per page with a Loa
 
 Built: navigation from a search card to the detail screen, loading one artwork by id, large picture with its own aspect ratio, facts (missing ones left out), museum source line, text Back button, Comfort View with a Close button, loading, error and retry states, "artwork not found" state. No SQLite or favourites yet.
 
-**Screenshot evidence** (captured by Khaled, stored outside the repository for now): `08-detail-portrait.jpeg`, `09-detail-landscape.jpeg`, `10-comfort-view.png`, `11-detail-artwork-facts.jpeg`.
+**Screenshot evidence** (captured by Khaled, now in docs/screenshots/): `08-detail-portrait.jpeg`, `09-detail-landscape.jpeg`, `10-comfort-view.png`, `11-detail-artwork-facts.jpeg`.
 
 **Manually confirmed by Khaled** (no screenshot recorded): all non-VoiceOver checks P4-1 to P4-8 and P4-10 passed (tap card opens detail, shapes kept, missing facts hidden, Back, Comfort View and Close, largest font, airplane mode and retry, source line and website button, long title).
 
@@ -75,7 +75,7 @@ Done: tag `before-test` on commit 3b0c8b2 (clean tree, all checks passed, pushed
 
 ## Tests
 
-All tests are planned. None has been run. See docs/USER_ANALYSIS.md (TT1 to TT3, X1) and the planned break-it tests in the master prompt (T1 to T5).
+Formal tests T1 to T5, TT1 to TT3, X1 and A1 to A14 were run on the iPhone in Phase 8. Results and evidence types are in docs/TEST_RESULTS.md; only A10 is not tested. Automated: 89 unit tests and 5 live tests pass.
 
 ## Open items
 
@@ -83,5 +83,5 @@ All tests are planned. None has been run. See docs/USER_ANALYSIS.md (TT1 to TT3,
 - Khaled to rewrite personas and scenarios in his own words.
 - Database migration approach: decided (numbered steps with PRAGMA user_version), built in Phase 5.
 - Package versions: aligned with SDK 58 in commit 3d77d3e. expo-doctor 20 of 20.
-- D4 comparison (Load more versus endless scrolling): measure under comparable conditions later. No results yet.
+- D4 comparison (Load more versus endless scrolling): limited exploratory test, one run per version (A 11 s, B 8 s, 3 requests each); the button stays. Not a full experiment (see D4).
 - npm audit: 3 moderate findings, not yet reviewed (Phase 7).

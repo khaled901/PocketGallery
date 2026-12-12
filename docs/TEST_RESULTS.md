@@ -4,11 +4,11 @@ Only real results are recorded here. "Pending" or "Not tested" means no evidence
 
 **Evidence types used below**
 
-- **Screenshot:** Khaled captured a screenshot on his iPhone. The screenshots are stored outside the repository for now. Their final location and file names are still to be decided.
+- **Screenshot:** Khaled captured a screenshot on his iPhone. The screenshots 01 to 28 are in `docs/screenshots/` (docs/EVIDENCE_INDEX.md lists them).
 - **Manually confirmed:** Khaled told us the result after trying it on his iPhone. No screenshot is mentioned for it.
 - **Automated:** a script ran on the computer (`npm test` or `npm run test:live`). This is not a test on a phone.
 
-The formal break-it tests (T1 to T5) and the task tests (TT1 to TT3, X1) from docs/USER_ANALYSIS.md are still planned. The checks below are the informal checks after building the Search screen.
+The formal break-it tests (T1 to T5) and the task tests (TT1 to TT3, X1) were run in Phase 8 (see the end of this file). The Phase 3 to 7 sections below are the checks made while building each phase.
 
 ## Phase 3: Search screen, manual checks on iPhone (Expo Go)
 
@@ -48,7 +48,7 @@ Issues found by Khaled during these checks, and what was done:
 
 Device: Khaled's iPhone, Expo Go over a tunnel. Khaled reported that the nine checks that do not need VoiceOver passed. He did not give per-check detail, so the table below only records what he reported.
 
-Screenshots captured by Khaled (stored outside the repository for now): `08-detail-portrait.jpeg`, `09-detail-landscape.jpeg`, `10-comfort-view.png`, `11-detail-artwork-facts.jpeg`.
+Screenshots captured by Khaled (now in docs/screenshots/): `08-detail-portrait.jpeg`, `09-detail-landscape.jpeg`, `10-comfort-view.png`, `11-detail-artwork-facts.jpeg`.
 
 | ID | Check | Result | Evidence |
 |---|---|---|---|
@@ -101,18 +101,18 @@ Tested by Khaled on his iPhone (Expo Go). He reported that all 12 checks of his 
 
 | ID | Check | Result | Evidence |
 |---|---|---|---|
-| P6-1 | The Settings tab shows High Contrast and Data Saver, both off on a first start, each with "Off" in words | Not tested | Screenshot 15 planned |
-| P6-2 | Turn on High Contrast: every tab (Search, Saved, Settings) and the detail screen change to black on white at once | Not tested | Screenshot 16 planned |
-| P6-3 | Force-close Expo Go and reopen: High Contrast is still on from the first screen | Not tested | None |
-| P6-4 | Turn on Data Saver, search: cards show grey boxes with "Picture not loaded. Data Saver is on." and a "Load picture" button | Not tested | Screenshot 17 planned |
-| P6-5 | Tap "Load picture" on one card: only that picture loads | Not tested | None |
-| P6-6 | With Data Saver on, open an unsaved artwork: no picture until "Load picture" is tapped | Not tested | None |
-| P6-7 | With Data Saver on, a saved artwork shows its picture without a button (also in airplane mode) | Not tested | None |
-| P6-8 | Force-close and reopen: Data Saver is still on | Not tested | None |
-| P6-9 | Search "cat", force-close, reopen: the box holds "cat" and the results appear without typing (test X1) | Not tested | None |
+| P6-1 | The Settings tab shows High Contrast and Data Saver, both off on a first start, each with "Off" in words | Pass | Manually confirmed in the Phase 6 round (Khaled reported all 12 checks of his list as passed; mapped by description). Screenshot 15. |
+| P6-2 | Turn on High Contrast: every tab (Search, Saved, Settings) and the detail screen change to black on white at once | Pass | Manually confirmed in the Phase 6 round (Khaled reported all 12 checks of his list as passed; mapped by description). Screenshot 16. |
+| P6-3 | Force-close Expo Go and reopen: High Contrast is still on from the first screen | Pass | Manually confirmed in the Phase 6 round (Khaled reported all 12 checks of his list as passed; mapped by description). No screenshot. |
+| P6-4 | Turn on Data Saver, search: cards show grey boxes with "Picture not loaded. Data Saver is on." and a "Load picture" button | Pass | Manually confirmed in the Phase 6 round (Khaled reported all 12 checks of his list as passed; mapped by description). Screenshot 17. |
+| P6-5 | Tap "Load picture" on one card: only that picture loads | Pass | Manually confirmed in the Phase 6 round (Khaled reported all 12 checks of his list as passed; mapped by description). No screenshot. |
+| P6-6 | With Data Saver on, open an unsaved artwork: no picture until "Load picture" is tapped | Pass | Manually confirmed in the Phase 6 round (Khaled reported all 12 checks of his list as passed; mapped by description). No screenshot. |
+| P6-7 | With Data Saver on, a saved artwork shows its picture without a button (also in airplane mode) | Pass | Manually confirmed in the Phase 6 round (Khaled reported all 12 checks of his list as passed; mapped by description). No screenshot. |
+| P6-8 | Force-close and reopen: Data Saver is still on | Pass | Manually confirmed in the Phase 6 round (Khaled reported all 12 checks of his list as passed; mapped by description). No screenshot. |
+| P6-9 | Search "cat", force-close, reopen: the box holds "cat" and the results appear without typing (test X1) | Pass | Manually confirmed in the Phase 6 round (Khaled reported all 12 checks of his list as passed; mapped by description). No screenshot. Repeated in Phase 8 (A7 and X1). |
 | P6-10 | Same, but with airplane mode on before reopening: the box holds "cat" and a plain message with "Try again" shows. After reconnecting, "Try again" works | Pass | Manually confirmed: the error handling (Phase 6) and "Try again" after reconnecting (P7-10, Phase 7). No screenshot |
 | P6-11 | Typing without pressing Search does not change the restored search | Pass (covered by P7-11) | Manually confirmed in the Phase 7 round. No screenshot |
-| P6-12 | An update from the Phase 5 build keeps saved artworks (the app was already installed with saved works) | Not tested | None |
+| P6-12 | An update from the Phase 5 build keeps saved artworks (the app was already installed with saved works) | Pass | Manually confirmed in the Phase 6 round (Khaled reported all 12 checks of his list as passed; mapped by description). No screenshot. |
 | P6-13 | Both settings at the largest system font | **Closed 2026-12-12: Passed** (manually confirmed in Phase 8, Block 6, A14) | High Contrast at the largest font was confirmed in P7-7 (screenshot 19); Data Saver with Load picture at the largest font was confirmed in A14. No screenshot shows Data Saver at the largest font |
 | P6-14 | VoiceOver on the switches and "Load picture" | **Closed 2026-12-12: Passed** (manually confirmed in Phase 8, Block 7, A9) | Same check as P7-4. No screenshot, no recorded spoken phrases |
 | P6-15 | Added by Khaled's report: after turning Data Saver off, pictures load automatically again | Pass | Manually confirmed. No screenshot |
