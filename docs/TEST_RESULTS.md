@@ -97,7 +97,7 @@ Dependency checks: `npx expo-doctor` 19 of 20 passed. The failing check is older
 
 ## Phase 6: settings and search continuity, planned iPhone checks
 
-Tested by Khaled on his iPhone (Expo Go). He reported that all 12 checks of his own practical checklist passed. His list did not use these IDs, so the results are mapped by description. Checks he did not report stay Not tested: P6-11, P6-13 (largest font) and P6-14 (VoiceOver, Phase 7). Screenshots: 15, 16, 17. Everything else is manually confirmed. Khaled approved Phase 6 and the current UI design.
+Tested by Khaled on his iPhone (Expo Go). He reported that all 12 checks of his own practical checklist passed. His list did not use these IDs, so the results are mapped by description. Checks he did not report were Not tested on that day: P6-11, P6-13 (largest font) and P6-14 (VoiceOver, Phase 7). Later status: P6-11 passed in Phase 7 (P7-11); P6-13 and P6-14 were closed in Phase 8 (A14 and A9). Screenshots: 15, 16, 17. Everything else is manually confirmed. Khaled approved Phase 6 and the current UI design.
 
 | ID | Check | Result | Evidence |
 |---|---|---|---|
@@ -123,7 +123,7 @@ Automated checks for Phase 6 (computer only): see PROJECT_PROGRESS.md for the la
 
 ## Phase 7: accessibility and reliability, planned iPhone checks
 
-Tested by Khaled on his iPhone (Expo Go) after the package alignment (3d77d3e). He reported 11 of 12 checks as passed. P7-4 (VoiceOver on Settings and Load picture) is **not confirmed** and stays open. All passes are manually confirmed; there is **no screenshot for Phase 7**. Screenshots 18 and 19 exist. Khaled confirmed that their original file names were reversed by mistake: **18** is the Saved screen (standard theme) for P7-6, and **19** is the Dog detail screen (High Contrast) for P7-7, both taken during his large-font testing. The originals were left as they are, and the repo-ready copies have the correct names (docs/EVIDENCE_INDEX.md). A screenshot cannot prove the system font size, so the large-font results stay **manually confirmed**; the screenshots only show the layout. The next screenshot number for Phase 8 is 20.
+Tested by Khaled on his iPhone (Expo Go) after the package alignment (3d77d3e). He reported 11 of 12 checks as passed. P7-4 (VoiceOver on Settings and Load picture) was **not confirmed on the day of this round**; it was closed in Phase 8 (A9, 2026-12-12). All passes are manually confirmed; there is **no screenshot for Phase 7**. Screenshots 18 and 19 exist. Khaled confirmed that their original file names were reversed by mistake: **18** is the Saved screen (standard theme) for P7-6, and **19** is the Dog detail screen (High Contrast) for P7-7, both taken during his large-font testing. The originals were left as they are, and the repo-ready copies have the correct names (docs/EVIDENCE_INDEX.md). A screenshot cannot prove the system font size, so the large-font results stay **manually confirmed**; the screenshots only show the layout. The next screenshot number for Phase 8 is 20.
 
 | ID | Check | Result | Evidence |
 |---|---|---|---|
@@ -191,7 +191,7 @@ Automated checks for Phase 7 (computer only), run after the Phase 7 device test:
 | A6 | **Passed** (manually confirmed) | Screenshot 24 (`24-A6-one-picture-loaded.png`, note: PNG, not JPG) | Only Cat Coffin loaded after tapping Load picture. The screenshot shows Cat Coffin with its picture and the next card with "Picture not loaded. Data Saver is on." Only two cards are visible, so "all others grey" is manually confirmed, not shown |
 | A12 | **Passed** (manually confirmed) | None | Outcome: saving **finished before** airplane mode was switched on, and the work was saved; no half picture, no crash. The other outcome (a plain message with nothing saved) was **not observed**, so the failed-save path stays untested by hand |
 | T1a | **Passed** (manually confirmed and screenshot) | Screenshot 23 (`23-T1a-saved-in-airplane-mode.jpg`) | Cat Coffin opened in airplane mode with picture and facts. The screenshot shows the airplane symbol and the text "Saved on this phone. It opens without internet." It cannot show that the work was opened from the Saved tab |
-| TT2 | **Passed, with a caveat** (manually confirmed) | Screenshot 23 (partly) | Khaled reported it as passed "assuming one tap" from the Saved tab to the open work. The tap count was **assumed, not counted**, so it is recorded as one tap (assumed). Limit is 3 taps |
+| TT2 | **Behaviour passed (manually confirmed); the 3-tap criterion is unverified** | Screenshot 23 (partly) | Khaled reported it as passed "assuming one tap" from the Saved tab to the open work. The tap count was **assumed, not counted**, so the criterion "within 3 taps" is **unverified**; no tap count is recorded as a result |
 | A1 | **Passed** (manually confirmed) | None | Search and pagination recovered after reconnecting. The exact error texts ("No connection to the museum", "Try loading more again") were not itemised in the report |
 
 Airplane mode was Off at the end of the block (not reported; assumed from the later steps).

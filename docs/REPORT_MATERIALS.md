@@ -4,7 +4,7 @@ Not the report itself. It maps the report order from the assignment (users, sket
 
 ## 1. Users
 - Source: docs/USER_ANALYSIS.md (two personas, scenarios, journey as a Mermaid diagram, three test tasks TT1 to TT3 with success criteria, additional test X1).
-- **Missing:** the personas and scenarios are **drafts written from the slides**. Khaled must rewrite them in his own words (report grade 1). The Mermaid diagram must be shown as an image or code in the PDF.
+- The personas and scenarios were first drafted from the slides with AI help and were reviewed and approved by Khaled in his final review of the report. The Mermaid journey code is in docs/USER_ANALYSIS.md; the report shows it as a figure.
 - Note for the text: the slides mention "three personas" once and "two" elsewhere. The project follows two (docs/REQUIREMENTS_CHECKLIST.md, gap 1). Ask the lecturer if unsure.
 
 ## 2. Sketches
@@ -34,9 +34,8 @@ Not the report itself. It maps the report order from the assignment (users, sket
 | PDF (at most 15 pages, GitHub link on page 1) | after the above |
 | Tag `v1-final` | after Khaled approves the final submission |
 
-## Draft report (prepared 2026-12-12)
-- `report/Pocket-Gallery-Report.pdf` is a **draft** report built from this project's documents: summary, users, sketches, the 16 decision records (table, state diagram, ER diagram), tests, reflection and status, then Appendices A (decision records), B (test results) and C (evidence index). The main part is about 5 pages; the appendices are not counted in the 15 page limit.
-- `report/report.html` is the editable source. To change the text, edit the HTML file (the diagrams are already drawn into it), open it in a browser and print it to PDF (A4, no headers). The yellow DRAFT line at the top must be removed first.
-- **Sections 1.1 to 1.3 (personas, scenarios) and 5 (reflection) are written from the project documents, not from the author's own thinking.** The assignment wants them in the author's own words, so they must be read, corrected and rewritten by Khaled.
-- The Savonia template was not supplied, so the layout does not follow it. The date, lecturer and author lines should be checked.
-- The diagrams were drawn with Mermaid from the diagram code in docs/USER_ANALYSIS.md and docs/DECISION_RECORDS.md.
+## Final report (2026-12-12)
+- `report/Pocket-Gallery-Report.docx` (editable, built from the official Savonia reporting template) and `report/Pocket-Gallery-Report.pdf` are the submitted report. The main report is 14 pages (limit 15, appendices excluded), followed by Appendix 1 (the 16 decision records with all seven fields), Appendix 2 (test results) and Appendix 3 (evidence index).
+- Khaled reviewed and approved the report layout and content in his final review. The personas, scenarios and reflection were first drafted from the project documents with AI help; he reviewed and approved them.
+- The report text uses simplified or re-drawn figures: the user journey (Figure 1) is drawn as cards from the Mermaid journey and the state diagram (Figure 3) is split in two with shortened labels. The original Mermaid code is kept in docs/USER_ANALYSIS.md (journey) and docs/DECISION_RECORDS.md (state diagram and ER diagram).
+- AI use is disclosed under REFERENCES in the report (ChatGPT and Claude Code).

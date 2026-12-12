@@ -61,7 +61,8 @@ Rules kept by the layers: screens only show state; hooks decide; services and re
 
 | File | Content |
 |---|---|
-| [docs/USER_ANALYSIS.md](docs/USER_ANALYSIS.md) | Personas, scenarios, journey and test tasks (draft until the author's own rewrite) |
+| [docs/USER_ANALYSIS.md](docs/USER_ANALYSIS.md) | Personas, scenarios, journey (Mermaid) and test tasks |
+| [report/Pocket-Gallery-Report.pdf](report/Pocket-Gallery-Report.pdf) | The learning assignment report (Word source: report/Pocket-Gallery-Report.docx) |
 | [design/DESIGN_NOTES.md](design/DESIGN_NOTES.md) | Sketches and design notes |
 | [docs/DECISION_RECORDS.md](docs/DECISION_RECORDS.md) | 16 decision records (D1 to D13, E1 to E3), state table and diagram, ER diagram |
 | [docs/TEST_RESULTS.md](docs/TEST_RESULTS.md) | Test results by phase, with the kind of evidence for each |

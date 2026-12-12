@@ -59,7 +59,7 @@ All 16 records (D1 to D13, E1 to E3) are written and each has the seven fields (
 | Why | Design principles: Alignment (shared left edge), Repetition (every result is the same card), Space (gaps between cards). UX2 consistency: learning one card teaches all. ISO 25010 **Interaction Capability: inclusivity**. A side-by-side row would break at the largest font size, a column grows with the text. |
 | Cost | Fewer results fit on screen, which is the conflict with Mikko. The sketch used a flatter picture box (about 100 units). After testing, Khaled found portrait pictures hard to see at 180 dp, so the box is now 240 dp. This is a small change from the approved sketch. Tall pictures are still shown narrower than the card. "Artist unknown" on every card without an artist repeats a missing fact, the price of a consistent card. |
 | Code | `src/components/ArtworkCard.tsx`, `src/components/ArtworkImage.tsx`, `src/screens/SearchScreen.tsx` (`FlatList`). |
-| Evidence | Screenshot: search results list (iPhone, P3-2). Manually confirmed: titles and artists shown, largest system font size worked (P3-2, P3-8; no screenshot recorded for the large font). The 240 dp box and "Artist unknown" are not yet retested on the iPhone. |
+| Evidence | Screenshot: search results list (iPhone, P3-2). Manually confirmed: titles and artists shown, largest system font size worked (P3-2, P3-8; no screenshot recorded for the large font). Phase 8 (manually confirmed): a missing artist ("Cat Coffin") on the card and detail passed (A11), a 209-character title wrapped correctly (T3, screenshot 21), and the main journey at the largest font passed (T4, screenshots 25, 26). The 240 dp picture box was not retested on its own. |
 
 ## D4: Page size and how more results load (the comparison decision)
 
@@ -71,7 +71,7 @@ All 16 records (D1 to D13, E1 to E3) are written and each has the seven fields (
 | Why | Course: **UX4 break convention only when needed**. Infinite scrolling is the convention (the lecture uses it). The reasons for a button are (1) the user decides when data is used (Mikko, **Performance Efficiency: resource utilization and capacity**), and (2) the list does not grow while Raili is reading and the end of the page is a clear stopping point (**Interaction Capability: operability**). The measurable value is checked in the comparison below. |
 | Cost | One extra tap per 20 results. Option B would feel more natural to users who know it. |
 | Code | `src/api/museum.ts` (`PAGE_SIZE`, `searchArtworks`), `src/hooks/useArtworkSearch.ts` (`loadMore`), `src/hooks/searchReducer.ts` (`moreStarted`, `moreSucceeded`, `hasMore`), `src/screens/SearchScreen.tsx` (footer). |
-| Evidence | Manually confirmed on the iPhone: 84 total results, Load more works, rapid repeated Load more taps were handled (P3-1, P3-3, P3-9; no screenshots recorded). Automated (live, `npm run test:live`): page 1 and page 2 each returned 20 different artworks. Comparison with infinite scrolling: not measured yet. |
+| Evidence | Manually confirmed on the iPhone: 84 total results, Load more works, rapid repeated Load more taps were handled (P3-1, P3-3, P3-9; no screenshots recorded). Automated (live, `npm run test:live`): page 1 and page 2 each returned 20 different artworks. Phase 8: the end of the list for 33 and 84 results, with no duplicates, passed (A13, manually confirmed). A limited exploratory comparison with infinite scrolling was done once per version (see below): A 11 s and B 8 s, 3 requests each; the planned six runs were not completed and the locked rule was not applied. |
 
 ### Comparison of two versions: limited exploratory comparison (ended early)
 
@@ -85,7 +85,7 @@ Khaled chose D4 as the decision to compare. The full plan (six runs in the order
 - **Decision:** the **Load more button (option A) stays**. The evidence is too limited to justify switching, and the reasons in "Why" (the user decides when data is used, a predictable footer, no surprise page loads, a clear retry) were not tested against B. This follows UX4: break convention only when needed.
 - **Effect on the original record:** none. The design, code and cost of D4 are unchanged.
 
-## D8: Feedback for every action (started: Search screen)
+## D8: Feedback for every action
 
 | Field | Content |
 |---|---|
@@ -95,7 +95,7 @@ Khaled chose D4 as the decision to compare. The full plan (six runs in the order
 | Why | UX3: every action gets a visible, timely response, and silence is the wrong kind of feedback. Design principle: Hierarchy (the state message sits between the button and the list). ISO 25010 **Interaction Capability: self-descriptiveness**. |
 | Cost | More screen states to build and test. |
 | Code | `src/hooks/searchReducer.ts` (`SearchState`), `src/hooks/savedReducer.ts`, `src/components/LoadingState.tsx`, `EmptyState.tsx`, `ErrorState.tsx`, `FeedbackBar.tsx`, `SaveBar.tsx`, `src/screens/*.tsx`. |
-| Evidence | Screenshots: empty state, network error state, validation message (iPhone, P3-4, P3-5, P3-6), Undo bar (`14-remove-undo.jpeg`), Settings (`15`), High Contrast (`16`), Data Saver (`17`). Manually confirmed: search success and Load more, detail states (P4-1 to P4-7), saving and removing (P5-*), settings (P6-*). Automated: the search and saved reducers move between states as designed. VoiceOver announcements on Search, detail and Undo were confirmed in the Phase 7 round (P7-1 to P7-3, manually); Settings announcements (P7-4) were not confirmed. |
+| Evidence | Screenshots: empty state, network error state, validation message (iPhone, P3-4, P3-5, P3-6), Undo bar (`14-remove-undo.jpeg`), Settings (`15`), High Contrast (`16`), Data Saver (`17`). Manually confirmed: search success and Load more, detail states (P4-1 to P4-7), saving and removing (P5-*), settings (P6-*). Automated: the search and saved reducers move between states as designed. VoiceOver announcements on Search, detail and Undo were confirmed in the Phase 7 round (P7-1 to P7-3, manually); Settings announcements were confirmed in Phase 8 (A9, closes P7-4; manually confirmed, the spoken phrases were not recorded). Phase 8 also tried the error and recovery states on the phone: offline search and Load more recovered (A1), leaving the detail page while loading caused no error (A2b), and the timeout message and Try again appeared (A2c). A2a first failed (the Search button was disabled) and passed after the fix (record D2). The failed-save path was not seen on the phone (A12). |
 
 ### Application state table (D8)
 
@@ -149,7 +149,7 @@ stateDiagram-v2
     Removed --> [*]
 ```
 
-## D9: Error messages and recovery (search)
+## D9: Error messages and recovery
 
 | Field | Content |
 |---|---|
@@ -159,9 +159,9 @@ stateDiagram-v2
 | Why | UX5: errors are the system's problem. Say what went wrong and how to fix it in plain language. ISO 25010 **Reliability: fault tolerance and recoverability**. The lecture example (L9 s24 to 25) shows the technical message; we replace it because the assignment forbids raw error text. |
 | Cost | The message is less exact than a technical one. The wording needs testing with real people. |
 | Code | `src/api/museum.ts` (`MuseumApiError`, timeout, abort), `src/utils/text.ts` (`errorMessage`), `src/components/ErrorState.tsx`, `src/components/FeedbackBar.tsx`, `src/hooks/useArtworkSearch.ts`, `src/hooks/useArtworkDetail.ts`, `src/context/SavedArtworksProvider.tsx`, `src/context/SettingsProvider.tsx`, `src/services/savedArtworksService.ts`. |
-| Evidence | Screenshot: the network error message in airplane mode (iPhone, P3-6). Manually confirmed: Try again worked after the connection came back (P3-7). Automated with a fake network (`npm test`): no connection, HTTP 503, invalid JSON and unexpected JSON map to the right kind, a slow request times out, a cancelled request shows nothing, and messages contain no technical words. The timeout message has not been seen on a phone. The detail screen uses the same messages, plus "This artwork could not be found" (HTTP 404 or a bad id) with a Go back button, because trying again cannot help. On the iPhone, the airplane-mode message and Try again on the detail screen worked (manually confirmed, P4-7, no screenshot). The "not found" state is checked by automated tests only. |
+| Evidence | Screenshot: the network error message in airplane mode (iPhone, P3-6). Manually confirmed: Try again worked after the connection came back (P3-7). Automated with a fake network (`npm test`): no connection, HTTP 503, invalid JSON and unexpected JSON map to the right kind, a slow request times out, a cancelled request shows nothing, and messages contain no technical words. The timeout message and Try again were seen on the phone in Phase 8 (A2c, manually confirmed; the duration was not measured). The detail screen uses the same messages, plus "This artwork could not be found" (HTTP 404 or a bad id) with a Go back button, because trying again cannot help. On the iPhone, the airplane-mode message and Try again on the detail screen worked (manually confirmed, P4-7, no screenshot). The "not found" state is checked by automated tests only. |
 
-## D10: Accessibility (started: Search screen)
+## D10: Accessibility
 
 | Field | Content |
 |---|---|
@@ -171,9 +171,9 @@ stateDiagram-v2
 | Why | Design principle: Contrast (colours in the theme). UX1: no mystery icons. ISO 25010 **Interaction Capability: inclusivity and user assistance**. |
 | Cost | A picture that fails to load in a search card cannot offer a retry button (a button inside a button cannot be reached by a screen reader), so the card says to open the artwork. The detail screen is one scrolling page, so Back scrolls out of view (confirmed by Khaled as normal). For a screen reader the Save button is the last stop on the detail screen, so the user passes all the text first. The tab bar has a fixed height set by the navigation library. The largest-font check (P7-6) passed, so no clipping was reported; no per-label detail was given. Not every sentence is tuned for screen reader pauses. |
 | Code | `src/components/AccessibleButton.tsx`, `SettingToggle.tsx`, `ArtworkCard.tsx`, `ArtworkImage.tsx`, `FeedbackBar.tsx`, `SaveBar.tsx`, `src/screens/*.tsx`, `src/utils/text.ts` (`describeArtwork`), `src/utils/bottomBar.ts`, `src/theme/theme.ts` (`touchTarget`, `highContrastColors`), `src/utils/contrast.ts`. |
-| Evidence | Manually confirmed on iPhone: the Search, detail and Comfort View screens at the largest system font size (P3-8, P4-6; no screenshots); Phase 5 largest font check (P5-11). Screenshot 16 shows High Contrast. Automated: contrast pairs of both themes are calculated by a test; a test checks that no screen or component draws a fixed colour apart from the dark Comfort View and Undo bar. Phase 7 device round (manually confirmed by Khaled; screenshots only for P7-6 and P7-7): VoiceOver on Search (P7-1), detail (P7-2), Saved and Undo (P7-3) and Comfort View (P7-5) passed; the largest system font (P7-6, screenshot 18) and the largest font with High Contrast (P7-7, screenshot 19) passed (manually confirmed; the screenshots show the layout, not the font setting); High Contrast across screens (P7-8) passed. **VoiceOver on Settings and "Load picture" (P7-4) is not confirmed.** TalkBack is not available on the iPhone and is not claimed. |
+| Evidence | Manually confirmed on iPhone: the Search, detail and Comfort View screens at the largest system font size (P3-8, P4-6; no screenshots); Phase 5 largest font check (P5-11). Screenshot 16 shows High Contrast. Automated: contrast pairs of both themes are calculated by a test; a test checks that no screen or component draws a fixed colour apart from the dark Comfort View and Undo bar. Phase 7 device round (manually confirmed by Khaled; screenshots only for P7-6 and P7-7): VoiceOver on Search (P7-1), detail (P7-2), Saved and Undo (P7-3) and Comfort View (P7-5) passed; the largest system font (P7-6, screenshot 18) and the largest font with High Contrast (P7-7, screenshot 19) passed (manually confirmed; the screenshots show the layout, not the font setting); High Contrast across screens (P7-8) passed. VoiceOver on Settings and "Load picture" (P7-4) was not confirmed on the day of Phase 7 and was **closed in Phase 8** (A9, manually confirmed; the spoken phrases were not recorded). Data Saver with Load picture at the largest font also passed (A14). TalkBack is not available on the iPhone and is not claimed. |
 
-## D13: Code structure (started)
+## D13: Code structure
 
 | Field | Content |
 |---|---|
@@ -277,7 +277,7 @@ erDiagram
 | Why | Design principles Contrast and Repetition (the same colour roles on every screen), UX2 (consistency). ISO 25010 **Interaction Capability: inclusivity**. The setting is explicit because the system cannot know the user's need for contrast. |
 | Cost | Every component builds its styles from the palette, which is more code than fixed colours. High Contrast is a second look to maintain. The phone's own dark mode is not followed. |
 | Code | `src/theme/theme.ts`, `src/theme/useColors.ts`, `src/utils/contrast.ts`, `src/components/SettingToggle.tsx`, all components and screens (`createStyles(colors)`). |
-| Evidence | Screenshot: `16-high-contrast.jpeg`. Manually confirmed on iPhone: High Contrast applies across the screens, returns to normal when turned off, and stays after restarting Expo Go. Automated (computer only): `tests/unit/theme.test.mts` calculates every pair of both themes. Largest font with High Contrast: manually confirmed (P7-7, no screenshot). VoiceOver on the Settings switches: not confirmed (P7-4). |
+| Evidence | Screenshot: `16-high-contrast.jpeg`. Manually confirmed on iPhone: High Contrast applies across the screens, returns to normal when turned off, and stays after restarting Expo Go. Automated (computer only): `tests/unit/theme.test.mts` calculates every pair of both themes. Largest font with High Contrast: manually confirmed (P7-7, no screenshot). VoiceOver on the Settings switches passed in Phase 8 (A9, closes P7-4; manually confirmed, the spoken phrases were not recorded). |
 
 ## D11: Settings and defaults
 
@@ -301,7 +301,7 @@ erDiagram
 | Why | UX2 (customisation) and UX3 (the state is visible in words). ISO 25010 **Performance Efficiency: resource utilisation** (fewer bytes) and **Interaction Capability** (the user stays in control of data use). Space principle: boxes keep the layout stable. |
 | Cost | One more tap per picture. Titles and artists still load, so Data Saver saves picture data only, not all data. The user cannot see what a work looks like before loading it. |
 | Code | `src/components/ArtworkImage.tsx` (`held`), `src/components/ArtworkCard.tsx` (`imageHeld`), `src/screens/SearchScreen.tsx`, `src/screens/ArtworkDetailScreen.tsx`, `src/context/SettingsProvider.tsx`. |
-| Evidence | Screenshot: `17-data-saver.png`. Manually confirmed on iPhone: individual pictures load on request, an unsaved artwork's picture loads on request, saved artworks keep their local picture, pictures load automatically again after Data Saver is turned off, the setting persists. Not confirmed: VoiceOver on "Load picture" (P7-4). Data use was not measured. |
+| Evidence | Screenshot: `17-data-saver.png`. Manually confirmed on iPhone: individual pictures load on request, an unsaved artwork's picture loads on request, saved artworks keep their local picture, pictures load automatically again after Data Saver is turned off, the setting persists. VoiceOver on "Load picture" passed in Phase 8 (A9, closes P7-4 and P6-14; manually confirmed, the spoken phrases were not recorded). Phase 8 also confirmed that no picture loaded by itself and one loaded on request (A5, A6, screenshot 24) and that Data Saver with Load picture works at the largest font (A14). Data use was not measured. |
 
 ## E3: Continue the last search (Mikko)
 
